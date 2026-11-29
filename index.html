@@ -251,6 +251,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pp-sol .sl-eq{display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin:4px 0 10px 4px;padding:5px 14px;background:#f1e8d4;border-left:3px solid var(--marigold);border-radius:3px 8px 8px 3px;font-family:'STIX Two Math','Cambria Math',Cambria,'Source Serif 4',serif;font-size:18px;letter-spacing:.01em;white-space:normal}
 .pp-parts.sl li{text-indent:0;padding-left:34px;position:relative;margin:14px 0}
 .pp-parts.sl li > b:first-child{position:absolute;left:0;top:6px}
+.pp-sol .sl-lab{font-family:var(--f-struct);font-weight:700;color:var(--cocoa);margin-right:4px}
+.pp-sol .sl-lab.warn{color:#b0573a}
 .pp-sol .sl-sub{font-family:var(--f-struct);font-weight:600;color:var(--ink-faint)}
 .pp-sol p{margin:0 0 8px}
 .pp-ans{display:inline-block;background:#f1ead9;border-radius:8px;padding:8px 14px;font-family:var(--f-body);font-size:16px}
@@ -353,8 +355,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="kedr-auth.js?v=20261124c"></script>
-<script src="course.js?v=20261129c"></script>
-<script src="cards/ru/T04_problems.js?v=20261124c"></script>
+<script src="course.js?v=20261130a"></script>
+<script src="cards/ru/T04_problems.js?v=20261130a"></script>
 <script src="home.js?v=20261124j"></script>
 <script src="feedback.js?v=20261118b"></script>
 <script src="kedr-lang.js?v=20261124e"></script>
@@ -610,23 +612,24 @@ function partsHtml(text, fig, sol){
 }
 /* Solution layout (Pavel, 29.11.2026): every formula on its own line in a tinted box, explanations as plain text between them.
    A line counts as a formula if it starts with = or ≈, or if nothing before its first = ≈ < > is a word (sin, cos… allowed). */
-const SOLSTYLE = new Set(['A3-P044']);
+/* 30.11: formula boxes for ALL problems; the detailed 'What we know / What we choose' layout is written into the text of selected problems */
 const EQWORDS = /^(sin|cos|tan|ln|log|max|min|top|net|after|before|bounce|in|out|tot|total|avg)$/i;
 function isEq(l){
   const t = l.trim(); if (!t) return false; if (/^[=≈]/.test(t)) return true;
-  const k = t.search(/[=≈<>]/); if (k < 0) return false;
+  const k = t.search(/[=≈<>≤≥]/); if (k < 0) return false;
   const head = t.slice(0, k);
   if (/[.:;,]\s|[.:]$/.test(head.trim())) return false;
   return !(head.match(/[A-Za-z]{2,}/g) || []).some(w => !EQWORDS.test(w));
 }
 function solBody(t){
   t = String(t || '').trim(); if (!t) return '';
-  if (/(^|\n)\s*\|/.test(t)) return md(t);
+  if (/(^|\n)\s*\|[^\n]*\|\s*(\n|$)/.test(t)) return md(t);
   return t.split('\n').filter(l => l.trim()).map(l => {
     let lab = ''; const m = l.match(/^\s*\(((?:i{1,3}|iv|v|vi))\)\s*/);
     if (m) { lab = `<b class="sl-sub">(${m[1]})</b> `; l = l.slice(m[0].length); }
-    const h = md(l).replace(/<\/?p[^>]*>/g, '');
-    return isEq(l) ? `${lab ? '<div class="sl-tx">' + lab + '</div>' : ''}<div class="sl-eq">${h}</div>` : `<div class="sl-tx">${lab}${h}</div>`;
+    let h = md(l.replace(/^\s*\|/, '\u200B|')).replace(/<\/?p[^>]*>/g, '');
+    h = h.replace(/^(What is happening|What we (?:know|choose|see|compare|need)|What it means|What the graph (?:gives|looks like)|The key idea|Watch out|Answer|Check(?: by energy| — [^.?]*)?|Step \d+(?: — [^.?]*)?|Что происходит|Что знаем|Что выбираем|Что это значит|Осторожно|Ответ|Проверка(?: — [^.?]*)?|Шаг \d+(?: — [^.?]*)?)([.?!:]?)/, (m, a, b) => `<span class="sl-lab${/^(Watch|Осторожно)/.test(a) ? ' warn' : ''}">${a}${b}</span>`);
+    return isEq(l) ? `${lab ? '<div class="sl-tx">' + lab + '</div>' : ''}<div class="sl-eq">${h.replace(/½/g, '<span class="frac"><span>1</span><span>2</span></span>')}</div>` : `<div class="sl-tx">${lab}${h}</div>`;
   }).join('');
 }
 /* exam marks at the end of a part, e.g. "… [2]" → small grey [2] on the right (booklet problems, 17.11.2026) */
@@ -683,7 +686,7 @@ function problemPage(p, pv, nx){
   </div>
   ${p.sketch ? `<div class="pp-block pp-sketch" id="xSketch" hidden><div class="pp-h">How I would sketch it</div><img src="${esc(p.sketch)}" alt="sketch"><div class="pp-check">Compare it with yours: is the start and the end there? what is given, what is asked? and what did you draw that isn’t needed?</div></div>` : ''}
   <div class="pp-block" id="xAns" hidden><div class="pp-h">Answer</div><div class="pp-ans">${md(p.answer)}</div></div>
-  <div class="pp-block" id="xSol" hidden><div class="pp-h">Solution</div>${p.solutionFig ? `<figure class="pp-fig"><img src="${esc(p.solutionFig + BUST)}" alt="solution picture for problem ${esc(p.id)}"></figure>` : ''}<div class="pp-sol">${partsHtml(p.solution, null, SOLSTYLE.has(p.id))}</div>
+  <div class="pp-block" id="xSol" hidden><div class="pp-h">Solution</div>${p.solutionFig && !/\[Solution figure\]/.test(p.solution) ? `<figure class="pp-fig"><img src="${esc(p.solutionFig + BUST)}" alt="solution picture for problem ${esc(p.id)}"></figure>` : ''}<div class="pp-sol">${partsHtml(p.solution, null, true).replace(/(?:<div class="sl-tx">|<p[^>]*>)?\[Solution figure\](?:<\/div>|<\/p>)?/, p.solutionFig ? `<figure class="pp-fig"><img src="${esc(p.solutionFig + BUST)}" alt="solution picture for problem ${esc(p.id)}"></figure>` : '')}</div>
     ${p.meaning ? `<details><summary>Think further</summary>${md(p.meaning)}${p.meaningFig ? `<figure class="pp-fig"><img src="${esc(p.meaningFig + BUST)}" alt="picture for problem ${esc(p.id)}"></figure>` : ''}</details>` : ''}
     ${whatIfHtml(p.whatIf, p.whatFig)}
   </div>
