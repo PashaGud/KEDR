@@ -253,6 +253,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pp-parts.sl li > b:first-child{position:absolute;left:0;top:6px}
 .pp-sol .sl-lab{font-family:var(--f-struct);font-weight:700;color:var(--cocoa);margin-right:4px}
 .pp-sol .sl-lab.warn{color:#b0573a}
+.pp-sol .sl-v{font-family:'STIX Two Math','Cambria Math',Cambria,'Source Serif 4',serif;font-style:italic;color:#8a3f22;font-size:1.06em;padding:0 1px}
 .pp-sol .sl-sub{font-family:var(--f-struct);font-weight:600;color:var(--ink-faint)}
 .pp-sol p{margin:0 0 8px}
 .pp-ans{display:inline-block;background:#f1ead9;border-radius:8px;padding:8px 14px;font-family:var(--f-body);font-size:16px}
@@ -355,8 +356,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="kedr-auth.js?v=20261124c"></script>
-<script src="course.js?v=20261130a"></script>
-<script src="cards/ru/T04_problems.js?v=20261130a"></script>
+<script src="course.js?v=20261130b"></script>
+<script src="cards/ru/T04_problems.js?v=20261130b"></script>
 <script src="home.js?v=20261124j"></script>
 <script src="feedback.js?v=20261118b"></script>
 <script src="kedr-lang.js?v=20261124e"></script>
@@ -613,22 +614,43 @@ function partsHtml(text, fig, sol){
 /* Solution layout (Pavel, 29.11.2026): every formula on its own line in a tinted box, explanations as plain text between them.
    A line counts as a formula if it starts with = or ≈, or if nothing before its first = ≈ < > is a word (sin, cos… allowed). */
 /* 30.11: formula boxes for ALL problems; the detailed 'What we know / What we choose' layout is written into the text of selected problems */
-const EQWORDS = /^(sin|cos|tan|ln|log|max|min|top|net|after|before|bounce|in|out|tot|total|avg)$/i;
+const EQWORDS = /^(sin|cos|tan|tg|ctg|ln|log|max|min|top|net|after|before|bounce|in|out|tot|total|avg|под|пад|зв|з|с|в|max|min|ср|общ|нач|кон)$/i;
+function eqTailOk(b){ return !/[A-Za-zА-яЁё]{2,}[,;.]?\s+[A-Za-zА-яЁё]{2,}/.test(b) && !(b.match(/[A-Za-zА-яЁё]{4,}/g) || []).some(w => !EQWORDS.test(w)); }
 function isEq(l){
   const t = l.trim(); if (!t) return false; if (/^[=≈]/.test(t)) return true;
   const k = t.search(/[=≈<>≤≥]/); if (k < 0) return false;
   const head = t.slice(0, k);
   if (/[.:;,]\s|[.:]$/.test(head.trim())) return false;
-  return !(head.match(/[A-Za-z]{2,}/g) || []).some(w => !EQWORDS.test(w));
+  const words = (head.match(/[A-Za-zА-яЁё]{2,}/g) || []).filter(w => !EQWORDS.test(w));
+  if (!words.length) return true;
+  /* 30.11: a short name before the formula is fine — "Average speed = S/t = πr/t", "Gap = S_1 − S_2" */
+  return words.length <= 3 && head.length <= 25 && t.length < 100 && !/\b(?:at|from|the|so|is|are|of|to|on|by|with|for|when|then|and|but|we|it|its|this|that|has|have|after|before|до|от|при|за|это|так|и|но|на|по)\b/i.test(t.replace(/^(?:[A-Za-zА-яЁё]+\s+){0,2}/, '')) && !/:\s*$/.test(t) && eqTailOk(t.slice(k)) && !/^(The|A|An|If|When|So|Here|Now|Then|At|In|For|Each|This|That|It|We|You|She|He|They|But|And|Only|From|Since|Because|With|As|Both|All|Its|His|Her|Their|One|Two)\b/.test(t) && !/^(Значит|Тогда|Здесь|Теперь|Если|Когда|Так|Это|Но|И|А|При|За|В|На|Без|Там)(?![А-яЁё])/.test(t);
+}
+/* 30.11 (Pavel): physical quantities inside explanation text (m, J, E, 2m, v_x, Δt, υ_0y…) are set in the formula font, so they do not merge with the words.
+   Not marked: the article "a", "A", "I", and units right after a number (5.0 m, 9.0 m s⁻¹, 2.7 g). */
+function markVars(l){
+  return l.replace(/(^|[^\p{L}\p{N}_'’])((?:½|\d*)Δ?[A-Za-zα-ωΔυ](?:_[A-Za-z0-9А-яЁё]{1,4})?[²³′']?|½[A-Za-z]{1,3}[²³]?|\d*[A-Za-z]{2,3}[²³])(?=$|[^\p{L}\p{N}_⁻])/gu, (all, pre, tok, off, str) => {
+    if (/^[a-h]$/.test(tok) && /\($/.test(pre) && /^\)/.test(str.slice(off + all.length))) return all;   // part references (a), (b)…
+    if (tok === 'a') {   // acceleration, not the article: "a is", "a = …", "without a:", "u, a and t"
+      const nx = str.slice(off + all.length), pv = str.slice(0, off + pre.length);
+      if (!(/^\s*(?:=|is\b|:|,|;|\.|\)|and\b|$)/.test(nx) || /(?:without|with|and|find|,)\s*$/.test(pv))) return all;
+    } else if (/^[AI]$/.test(tok)) return all;
+    if (/^[A-D]$/.test(tok) && /^\s*(?:\(|—|\.\s|$)/.test(str.slice(off + all.length))) return all;   // answer options A–D
+    const before = str.slice(Math.max(0, off - 8), off) + pre;
+    if (/\d[\s\u00a0]*(?:(?:m|s|kg|g|N|J|W|km|h|cm|mm|Pa|K|V|Hz|rad)[\s\u00a0/·]*)?$/.test(before) && !/^\d/.test(tok)) return all;   // a unit after a number
+    return pre + '\uE000' + tok + '\uE001';
+  });
 }
 function solBody(t){
   t = String(t || '').trim(); if (!t) return '';
   if (/(^|\n)\s*\|[^\n]*\|\s*(\n|$)/.test(t)) return md(t);
-  return t.split('\n').filter(l => l.trim()).map(l => {
+  /* 30.11: "Some words: formula" → the words on their own line, the formula in a box below */
+  const sp = l => { if (isEq(l)) return [l]; const k = l.indexOf(': '); if (k > 0) { const a = l.slice(0, k + 1), b = l.slice(k + 2); if (isEq(b) && /[A-Za-zА-яЁё]{3,}/.test(a) && !/[A-Za-zА-яЁё]{2,}[,;.]?\s+[A-Za-zА-яЁё]{2,}/.test(b) && !(b.match(/[A-Za-zА-яЁё]{4,}/g) || []).some(w => !EQWORDS.test(w))) return [a, b]; } return [l]; };
+  return t.split('\n').filter(l => l.trim()).flatMap(sp).map(l => {
     let lab = ''; const m = l.match(/^\s*\(((?:i{1,3}|iv|v|vi))\)\s*/);
     if (m) { lab = `<b class="sl-sub">(${m[1]})</b> `; l = l.slice(m[0].length); }
-    let h = md(l.replace(/^\s*\|/, '\u200B|')).replace(/<\/?p[^>]*>/g, '');
-    h = h.replace(/^(What is happening|What we (?:know|choose|see|compare|need)|What it means|What the graph (?:gives|looks like)|The key idea|Watch out|Answer|Check(?: by energy| — [^.?]*)?|Step \d+(?: — [^.?]*)?|Что происходит|Что знаем|Что выбираем|Что это значит|Осторожно|Ответ|Проверка(?: — [^.?]*)?|Шаг \d+(?: — [^.?]*)?)([.?!:]?)/, (m, a, b) => `<span class="sl-lab${/^(Watch|Осторожно)/.test(a) ? ' warn' : ''}">${a}${b}</span>`);
+    let h = md((isEq(l) ? l : markVars(l)).replace(/^\s*\|/, '\u200B|')).replace(/<\/?p[^>]*>/g, '').replace(/\uE000/g, '<span class="sl-v">').replace(/\uE001/g, '</span>');
+    h = h.replace(/^(What is happening|Velocity|Acceleration|Equation|What we (?:know|choose|see|compare|need)|What it means|What the graph (?:gives|looks like)|The key idea|Watch out|Answer|Check(?: by energy| — [^.?]*)?|Step \d+(?: — [^.?]*)?|Что происходит|Что знаем|Что выбираем|Что это значит|Осторожно|Ответ|Проверка(?: — [^.?]*)?|Шаг \d+(?: — [^.?]*)?)([.?!:]?)/, (m, a, b) => `<span class="sl-lab${/^(Watch|Осторожно)/.test(a) ? ' warn' : ''}">${a}${b}</span>`);
     return isEq(l) ? `${lab ? '<div class="sl-tx">' + lab + '</div>' : ''}<div class="sl-eq">${h.replace(/½/g, '<span class="frac"><span>1</span><span>2</span></span>')}</div>` : `<div class="sl-tx">${lab}${h}</div>`;
   }).join('');
 }
@@ -640,7 +662,7 @@ function whatIfHtml(w, fig){
   const k = w.indexOf('?');
   // no question mark yet (text not rewritten as "question? answer"): hide the whole text behind the button
   const q = k > 0 ? w.slice(0, k + 1) : 'Change one thing in this problem — what happens? Predict first.', a = k > 0 ? w.slice(k + 1).trim() : w;
-  return `<div class="pp-what"><div class="pp-h">What if…?</div><div class="pp-sol">${md(q)}</div>${a ? `<button class="pp-btn g" id="bWhat">Think first — then show</button><div class="pp-sol pp-what-a" id="xWhat" hidden>${fig ? `<img class="pp-whatfig" src="${esc(fig)}" alt="what if">` : ''}${md(a)}</div>` : ''}</div>`;
+  return `<div class="pp-what"><div class="pp-h">What if…?</div><div class="pp-sol">${solBody(q)}</div>${a ? `<button class="pp-btn g" id="bWhat">Think first — then show</button><div class="pp-sol pp-what-a" id="xWhat" hidden>${fig ? `<img class="pp-whatfig" src="${esc(fig)}" alt="what if">` : ''}${solBody(a)}</div>` : ''}</div>`;
 }
 /* Highlight what matters (Pavel, 04.11.2026): the story fades, the key phrases light up with their physics symbol.
    Database field "Key info": one line per phrase — exact words from the statement → symbol, e.g.  dropped → u = 0 */
@@ -687,7 +709,7 @@ function problemPage(p, pv, nx){
   ${p.sketch ? `<div class="pp-block pp-sketch" id="xSketch" hidden><div class="pp-h">How I would sketch it</div><img src="${esc(p.sketch)}" alt="sketch"><div class="pp-check">Compare it with yours: is the start and the end there? what is given, what is asked? and what did you draw that isn’t needed?</div></div>` : ''}
   <div class="pp-block" id="xAns" hidden><div class="pp-h">Answer</div><div class="pp-ans">${md(p.answer)}</div></div>
   <div class="pp-block" id="xSol" hidden><div class="pp-h">Solution</div>${p.solutionFig && !/\[Solution figure\]/.test(p.solution) ? `<figure class="pp-fig"><img src="${esc(p.solutionFig + BUST)}" alt="solution picture for problem ${esc(p.id)}"></figure>` : ''}<div class="pp-sol">${partsHtml(p.solution, null, true).replace(/(?:<div class="sl-tx">|<p[^>]*>)?\[Solution figure\](?:<\/div>|<\/p>)?/, p.solutionFig ? `<figure class="pp-fig"><img src="${esc(p.solutionFig + BUST)}" alt="solution picture for problem ${esc(p.id)}"></figure>` : '')}</div>
-    ${p.meaning ? `<details><summary>Think further</summary>${md(p.meaning)}${p.meaningFig ? `<figure class="pp-fig"><img src="${esc(p.meaningFig + BUST)}" alt="picture for problem ${esc(p.id)}"></figure>` : ''}</details>` : ''}
+    ${p.meaning ? `<details><summary>Think further</summary><div class="pp-sol">${solBody(p.meaning)}</div>${p.meaningFig ? `<figure class="pp-fig"><img src="${esc(p.meaningFig + BUST)}" alt="picture for problem ${esc(p.id)}"></figure>` : ''}</details>` : ''}
     ${whatIfHtml(p.whatIf, p.whatFig)}
   </div>
   <div class="pp-block pp-rate" id="xRate" ${r == null ? 'hidden' : ''}>How well did you understand it?
