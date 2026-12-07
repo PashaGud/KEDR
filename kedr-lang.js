@@ -6,7 +6,7 @@
 const MODE = (()=>{ try { return localStorage.getItem('kedr-mode') || 'ib'; } catch(e){ return 'ib'; } })();
 window.KEDR_MODE = MODE;
 const RU = {
- 'Kinematics':'Кинематика','Forces & momentum':'Силы и импульс','Energy':'Энергия','Thermodynamics':'Термодинамика',
+ 'Kinematics':'Кинематика','Forces & momentum':'Силы и импульс','Energy':'Энергия','Thermal energy':'Тепловая энергия','Thermodynamics':'Термодинамика',
  'Waves':'Волны','Fields':'Поля','Quantum & nuclear':'Квантовая и ядерная',
  'Physics Course':'Курс физики','Kedr Physics':'Кедр · физика','Kedr':'Кедр',
  'Your cedar':'Твой кедр','My cedar':'Мой кедр','Map':'Карта','The map':'Карта','← Prev':'← Назад','Next →':'Дальше →','next →':'дальше →','← previous':'← назад',
@@ -54,7 +54,7 @@ const RU = {
  "Here's a seedling of the most majestic tree there is, if you ask me: a cedar. You, me and Archik will plant it together, and you'll look after it.":"Вот саженец самого красивого дерева на свете — по-моему, конечно. Это кедр. Мы с тобой и Арчиком посадим его вместе, а ухаживать за ним будешь ты.",
  "Here's how we look after it. Read a theory card, solve a problem, tick it. Every problem you truly solve helps your cedar grow.":"Ухаживать за ним просто: прочитай карточку теории, реши задачу и отметь её. Каждая задача, которую ты решил по-настоящему, помогает кедру расти."
 };
-const UNIT = '(Kinematics|Forces & momentum|Energy|Thermodynamics|Waves|Fields|Quantum & nuclear)';
+const UNIT = '(Kinematics|Forces & momentum|Energy|Thermal energy|Thermodynamics|Waves|Fields|Quantum & nuclear)';
 const u = x => RU[x] || x;
 const RULES = [
  [/^(\d+) of (\d+) problems solved$/, (m,a,b)=>`решено ${a} из ${b} задач`],

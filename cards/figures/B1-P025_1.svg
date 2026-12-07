@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" font-family="Inter, Helvetica, Arial, sans-serif" font-size="15">
+<rect width="600" height="260" fill="none"/>
+<g fill="#33291f" font-weight="600">
+<text x="40" y="40">A</text><text x="330" y="40">B</text><text x="40" y="160">C</text><text x="330" y="160">D</text></g>
+<!-- A narrow tall 25 -->
+<g><rect x="110" y="48" width="70" height="62" fill="#f1dfb4"/><path d="M110 30 L110 110 L180 110 L180 30" fill="none" stroke="#33291f" stroke-width="1.6"/><line x1="70" y1="110" x2="230" y2="110" stroke="#33291f" stroke-width="1.6"/><text x="145" y="86" text-anchor="middle" fill="#33291f">25 °C</text></g>
+<!-- B wide shallow 40 -->
+<g><rect x="380" y="92" width="170" height="18" fill="#f1dfb4"/><path d="M380 80 L380 110 L550 110 L550 80" fill="none" stroke="#33291f" stroke-width="1.6"/><line x1="360" y1="110" x2="570" y2="110" stroke="#33291f" stroke-width="1.6"/><text x="465" y="106" text-anchor="middle" fill="#33291f" font-size="13">40 °C</text></g>
+<!-- C wide shallow 25 -->
+<g><rect x="90" y="212" width="170" height="18" fill="#f1dfb4"/><path d="M90 200 L90 230 L260 230 L260 200" fill="none" stroke="#33291f" stroke-width="1.6"/><line x1="70" y1="230" x2="280" y2="230" stroke="#33291f" stroke-width="1.6"/><text x="175" y="226" text-anchor="middle" fill="#33291f" font-size="13">25 °C</text></g>
+<!-- D narrow tall 40 -->
+<g><rect x="430" y="168" width="70" height="62" fill="#f1dfb4"/><path d="M430 150 L430 230 L500 230 L500 150" fill="none" stroke="#33291f" stroke-width="1.6"/><line x1="390" y1="230" x2="550" y2="230" stroke="#33291f" stroke-width="1.6"/><text x="465" y="206" text-anchor="middle" fill="#33291f">40 °C</text></g>
+</svg>

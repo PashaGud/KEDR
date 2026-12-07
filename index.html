@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* фон (06.12, Павел): белый по умолчанию; ?bg=warm — прежний бежевый, ?bg=white — вернуть белый */ try{ var q=new URLSearchParams(location.search).get('bg'); if(q) localStorage.setItem('kedr-bg',q); var b=localStorage.getItem('kedr-bg')||'white'; if(b!=='warm') document.documentElement.classList.add('bg-white'); }catch(e){ document.documentElement.classList.add('bg-white'); }</script>
+<style>
+/* вариант 1: белые карточки на очень светлом сером */
+html.bg-white{ --page:#f4f4f2; --card:#ffffff; --card-inner:#ffffff; --border:#e2e2de; --border-inner:#d6d6d0; --shadow:0 2px 18px rgba(0,0,0,.06); --cream:#fafaf8; }
+html.bg-white .pp{ background:#ffffff; box-shadow:0 2px 18px rgba(0,0,0,.06); }
+html.bg-white .pp-ans, html.bg-white .pp-btn.g.on{ background:#f1f1ee; }
+html.bg-white .pp-what-a{ background:#f5f5f2; }
+html.bg-white .pp-sol .sl-eq{ background:#f7f3e8; }
+html.bg-white .ans{ background:#ffffff; }
+html.bg-white .bar2, html.bg-white .status.o{ background:#e6e6e2; }
+html.bg-white .clip .veil{ background:linear-gradient(rgba(255,255,255,0),#ffffff 75%); }
+</style>
 <script>/* ЕГЭ-режим (24.11): класс на <html> сразу, чтобы не мигало */ try{ if(localStorage.getItem('kedr-mode')==='ege') document.documentElement.classList.add('ege'); }catch(e){}</script>
 <style>
 html.ege{ --page:#e6eeec; --card:#f6faf8; --card-inner:#fbfdfc; --border:#cddcd6; --border-inner:#c2d3cc; --shadow:0 2px 24px rgba(30,70,70,.10); --ink:#1d3036; --ink-muted:#476068; --ink-faint:#86a0a2; --marigold:#c8553d; --apricot:#f0b8a6; --cream:#f3f8f6; --cocoa:#1f4e5a; }
@@ -167,6 +179,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .home-title{position:absolute;left:56px;top:14px;pointer-events:none}
 .home-title h1{font-family:var(--f-struct);font-size:84px;font-weight:700;letter-spacing:-.02em;margin:0;line-height:1}
 .home-title .hand{font-size:28px;margin-top:8px}
+.home-title h1.logo svg{height:96px;width:auto;display:block;margin:2px 0 0 -4px}
 #home.night .home-title, #home.night .home-title .kicker, #home.night .home-title .hand{color:#f4ecdc} #home.dusk .home-title h1{text-shadow:0 1px 12px rgba(255,230,200,.6)}
 .ycard{position:absolute;right:32px;top:28px;width:290px;background:rgba(249,244,233,.95);border:1px solid var(--border);
   border-radius:18px;padding:18px 20px 18px;box-shadow:0 8px 30px rgba(90,70,40,.15)}
@@ -301,7 +314,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   #home > svg{height:62vh;bottom:auto}
   .home-title{background:linear-gradient(rgba(239,232,216,.85),rgba(239,232,216,0));padding:0 8px 10px 0}
   .home-title{left:16px;top:18px}
-  .home-title h1{font-size:54px}
+  .home-title h1{font-size:54px} .home-title h1.logo svg{height:60px}
   .home-title .hand{font-size:21px}
   .ycard{position:relative;right:auto;top:auto;width:auto;margin:58vh 16px 0}
   .comic{padding:10px}
@@ -356,11 +369,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="kedr-auth.js?v=20261124c"></script>
-<script src="course.js?v=20261130b"></script>
+<script src="course.js?v=20261207d"></script>
 <script src="cards/ru/T04_problems.js?v=20261130b"></script>
-<script src="home.js?v=20261124j"></script>
+<script src="home.js?v=20261207d"></script>
 <script src="feedback.js?v=20261118b"></script>
-<script src="kedr-lang.js?v=20261124e"></script>
+<script src="kedr-lang.js?v=20261207d"></script>
 <script>
 (function(){
 const K = window.KEDR;
