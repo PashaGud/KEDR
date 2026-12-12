@@ -43,7 +43,7 @@ const STAGES = [
   { share: .15,  name: 'Sapling',       note: 'first real branches' },
   { share: .35,  name: 'Young cedar',   note: 'taller than Archik now' },
   { share: .65,  name: 'Tall cedar',    note: 'the first cones are coming' },
-  { share: 1,    name: 'Kinematics cedar', note: 'every kinematics problem solved — full grown' },
+  { share: 1,    name: 'Full-grown cedar', note: 'every problem solved — full grown' },
 ];
 
 /* ---------- drawing helpers ---------- */
@@ -236,6 +236,32 @@ function snowLeopard(g){
   [[-14,-18],[-4,-21],[6,-17],[14,-20],[-8,-12],[2,-12],[12,-13],[-18,-13],[-34,-17],[-45,-27]].forEach(([cx, cy]) =>
     el('circle', { cx, cy, r: 1.7, fill: 'none', stroke: sp, 'stroke-width': 1 }, L));
   return L;
+}
+// 07.12 (Павел): после BEAR_FROM решённых задач медведь уже сидит у кедра, когда открываешь главную, и через несколько секунд уходит; чем выше кедр, тем дольше сидит; у взрослого кедра остаётся
+const BEAR_FROM = 20;   // решённых задач, с которых медведь начинает приходить
+const BEAR_STAY = [6, 6, 10, 18, 30, 0];   // секунд у кедра после открытия главной, по стадиям; 0 = не уходит совсем (взрослый кедр)
+function bear(g){   // facing left, feet at y = 0, about 90 px long
+  const B = '#5a3b26', D = '#3e2818', L = '#8a6244';
+  el('ellipse', { cx: 6, cy: -30, rx: 42, ry: 26, fill: B }, g);                       // body
+  el('ellipse', { cx: 20, cy: -44, rx: 22, ry: 14, fill: B }, g);                       // hump
+  [[-26, 0], [-12, 2], [18, 0], [32, 2]].forEach(([x, k]) => el('rect', { x: x - 7, y: -22, width: 14, height: 22, rx: 6, fill: k ? D : B }, g));   // legs
+  el('circle', { cx: -36, cy: -40, r: 17, fill: B }, g);                                // head
+  el('circle', { cx: -40, cy: -56, r: 6, fill: B }, g); el('circle', { cx: -26, cy: -55, r: 6, fill: B }, g);   // ears
+  el('circle', { cx: -40, cy: -56, r: 3, fill: D }, g); el('circle', { cx: -26, cy: -55, r: 3, fill: D }, g);
+  el('ellipse', { cx: -50, cy: -36, rx: 9, ry: 7, fill: L }, g);                        // snout
+  el('circle', { cx: -57, cy: -38, r: 3, fill: '#1c120b' }, g);                         // nose
+  el('circle', { cx: -40, cy: -44, r: 2.2, fill: '#1c120b' }, g);                       // eye
+  return g;
+}
+function bearVisit(parent, xNear, xFar, y, s, stay){   // 07.12: медведь уже сидит у кедра, когда ученик открывает главную; через stay секунд уходит в лес (0 — остаётся)
+  const g = el('g', { transform: `translate(${xNear} ${y})` }, parent);
+  const turn = el('g', {}, g); bear(el('g', { transform: `scale(${s})` }, turn));
+  if (!stay) return g;
+  const walk = 7, b = stay + 's';
+  el('animateTransform', { attributeName: 'transform', type: 'translate', from: `${xNear} ${y}`, to: `${xFar} ${y}`, dur: walk + 's', begin: b, fill: 'freeze' }, g);
+  el('animateTransform', { attributeName: 'transform', type: 'scale', from: '-1 1', to: '-1 1', dur: '0.01s', begin: b, fill: 'freeze' }, turn);   // разворачивается к лесу
+  el('animate', { attributeName: 'opacity', from: 1, to: 0, dur: '1.5s', begin: (stay + walk - 1.5) + 's', fill: 'freeze' }, g);
+  return g;
 }
 // walk back and forth between two points (turning round at each end)
 function irbisWalk(parent, x1, y1, x2, y2, s, dur){
@@ -471,22 +497,35 @@ window.KedrHome = function(ctx){
     const TRAIL = PHONE ? 'M150 840 C 300 820, 360 790, 470 770 S 600 730, 650 700 S 760 630, 800 605 S 830 585, 845 578' : 'M170 842 C 450 838, 750 830, 1000 820 C 1085 816, 1090 762, 1000 760 C 780 756, 560 750, 340 742 C 255 739, 250 692, 340 690 C 560 683, 790 672, 1000 660 C 1080 656, 1085 614, 1000 612 C 880 610, 760 612, 650 614';
     const trail = el('path', { d: TRAIL, fill: 'none', stroke: '#efe3c8', 'stroke-width': 5, 'stroke-dasharray': '2 12', 'stroke-linecap': 'round' }, svg);
     const L = trail.getTotalLength();
-    const units = [{ n: 'Kinematics', ready: true, unit: 'Kinematics' }, { n: 'Forces & momentum', ready: true, unit: 'Forces & momentum' }, { n: 'Energy', ready: true, unit: 'Energy' }, { n: 'Thermal energy', ready: true, unit: 'Thermal energy' }, { n: 'Thermodynamics', ready: true, unit: 'Thermodynamics' }, { n: 'Waves' }, { n: 'Fields' }, { n: 'Quantum & nuclear' }];
-    const UNIT_AT = PHONE ? [.12, .22, .32, .42, .52, .63, .75, .88] : [.08, .20, .32, .44, .55, .635, .78, .94];   // places along the trail, away from the bends
-    if (document.documentElement.classList.contains('ege')) units.forEach(u => { if (u.unit !== 'Kinematics') u.ready = false; });
+    let units = [{ n: 'Kinematics', ready: true, unit: 'Kinematics' }, { n: 'Forces & momentum', ready: true, unit: 'Forces & momentum' }, { n: 'Energy', ready: true, unit: 'Energy' }, { n: 'Thermal energy', ready: true, unit: 'Thermal energy' }, { n: 'Thermodynamics', ready: true, unit: 'Thermodynamics' }, { n: 'Waves' }, { n: 'Fields' }, { n: 'Quantum & nuclear' }];
+    let UNIT_AT = PHONE ? [.12, .22, .32, .42, .52, .63, .75, .88] : [.08, .20, .32, .44, .55, .635, .78, .94];   // places along the trail, away from the bends
+    const EGE_MAP = document.documentElement.classList.contains('ege');
+    if (EGE_MAP) {   // 09.12 (Павел): темы ЕГЭ по структуре КИМ ФИПИ-2026 — механика, молекулярная, электродинамика, квантовая; волн отдельно нет
+      units = [{ n: 'Кинематика', ready: true, unit: 'Kinematics' }, { n: 'Динамика' }, { n: 'Статика и гидростатика' }, { n: 'Законы сохранения' },
+        { n: 'Колебания' }, { n: 'МКТ и газовые законы' }, { n: 'Термодинамика' },
+        { n: 'Электростатика', ready: true, unit: 'Электростатика' }, { n: 'Постоянный ток' }, { n: 'Магнитное поле и индукция' }, { n: 'Оптика' },
+        { n: 'Фотоэффект и атом' }, { n: 'Ядро' }];
+      UNIT_AT = PHONE ? units.map((u, i) => .12 + i * .76 / 12) : [.080, .131, .170, .235, .360, .427, .482, .536, .617, .753, .900, .949, .987];   // Кинематика там же, где в IB (ученик перед ней); 1-й участок — механика без колебаний, 2-й — колебания, МКТ, термо, электростатика, ток и магнетизм — 3-й (в обход надписи «место для твоего кедра»), оптика и квантовая — 4-й
+    }
     units.forEach((u, i) => {
       const p = trail.getPointAtLength(L * UNIT_AT[i]), s = el('g', { transform: `translate(${p.x} ${p.y})`, opacity: u.ready ? 1 : .55, class: u.ready ? 'hot' : '' }, svg);
       el('line', { x1: 0, y1: 0, x2: 0, y2: -34, stroke: '#33291f', 'stroke-width': 2 }, s);
       el('path', { d: 'M0 -34 L22 -28 L0 -22 Z', fill: u.ready ? '#d9a032' : '#cdbf9f' }, s);
       if (u.ready) el('circle', { cx: 0, cy: 0, r: 15, fill: '#f2c94c', opacity: .5, class: 'glow' }, s);
       el('circle', { cx: 0, cy: 0, r: 5, fill: u.ready ? '#33291f' : '#9a8c70' }, s);
-      el('text', { x: 10, y: -40, 'font-family': 'Bricolage Grotesque', 'font-weight': 600, 'font-size': u.ready ? 18 : 14, fill: u.ready ? '#33291f' : '#f4ecdc', stroke: u.ready ? '#f4ecdc' : '#3f5440', 'stroke-width': u.ready ? 4 : 3, 'paint-order': 'stroke' }, s, u.n + (u.ready ? '' : ' · soon'));
+      el('text', { x: 10, y: -40, 'font-family': 'Bricolage Grotesque', 'font-weight': 600, 'font-size': u.ready ? 18 : 14, fill: u.ready ? '#33291f' : '#f4ecdc', stroke: u.ready ? '#f4ecdc' : '#3f5440', 'stroke-width': u.ready ? 4 : 3, 'paint-order': 'stroke' }, s, u.n + (u.ready || EGE_MAP ? '' : ' · soon'));
       if (u.ready) s.addEventListener('click', () => { window._kedrUnit = u.unit; try { localStorage.setItem('kedr-unit', u.unit); } catch(e) {} location.hash = '#map'; });
     });
     // the student's cedar at the end of the trail
     const CX = PHONE ? 880 : 640, CY = PHONE ? 572 : 614;
     if (planted){
-      const tree = cedar(svg, CX, CY, st, n);
+      const QS = new URLSearchParams(location.search), stQ = QS.get('stage');
+      if (QS.get('stages') === 'all'){   // просмотр всех стадий: index.html?stages=all
+        STAGES.forEach((S2, i) => { const x = 140 + i * 230, y = 760; cedar(svg, x, y, i, 40); el('text', { x, y: y + 34, 'text-anchor': 'middle', 'font-family': 'Bricolage Grotesque', 'font-weight': 600, 'font-size': 18, fill: '#f9f4e9', stroke: '#33291f', 'stroke-width': 3, 'paint-order': 'stroke' }, svg, i + ' · ' + S2.name); });
+      }
+      const stShow = stQ !== null && STAGES[+stQ] ? +stQ : st;   // ?stage=0..5 — показать кедр нужной стадии
+      const tree = QS.get('stages') === 'all' ? el('g', {}, svg) : cedar(svg, CX, CY, stShow, stQ !== null ? 40 : n);
+      if (QS.get('stages') !== 'all' && (n >= BEAR_FROM || stQ !== null || QS.get('bear') === '1')) bearVisit(svg, CX + 95, CX + (PHONE ? 300 : 420), CY + 8, PHONE ? .8 : .7, BEAR_STAY[stShow]);
       if (animatePlant){ tree.style.transformOrigin = CX + 'px ' + CY + 'px'; tree.style.transform = 'scale(.05)'; requestAnimationFrame(() => requestAnimationFrame(() => { tree.style.transition = 'transform 1.6s cubic-bezier(.2,1.4,.4,1)'; tree.style.transform = 'scale(1)'; })); setTimeout(() => render(false), 1900); }
       el('text', { x: CX, y: CY + 36, 'text-anchor': 'middle', 'font-family': 'Caveat', 'font-size': 24, fill: '#f9f4e9' }, svg, 'your cedar');
     } else {

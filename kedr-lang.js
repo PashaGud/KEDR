@@ -32,7 +32,7 @@ const RU = {
  '• • dots = difficulty':'• • точки = сложность','Draft · text only — card not styled yet':'Черновик · только текст — карточка ещё не свёрстана',
  'start on the left — every card leads somewhere ·':'начни слева — каждая карточка куда-то ведёт ·','✓ opened':'✓ открыта','stuck on the maths? start here':'застрял на математике? начни здесь',
  'Hover a problem to see what it builds on and where it leads. Click anything to open it.':'Наведи на задачу — увидишь, на что она опирается и куда ведёт. Нажми, чтобы открыть.',
- 'Physics Course · Kinematics':'Курс физики · Кинематика','HL':'HL',
+ 'Physics Course · Kinematics':'Курс физики · Кинематика','Physics Course · Электростатика':'Курс физики · Электростатика','HL':'HL',
  'Spotted a mistake? Drag me onto it':'Нашёл ошибку? Перетащи меня на неё','Spotted a mistake? Drag me onto it, or click to write':'Нашёл ошибку? Перетащи меня на неё или нажми, чтобы написать',
  'Cancel':'Отмена','Send':'Отправить','Thank you! Pavel will see it and fix it.':'Спасибо! Павел увидит и исправит.','What is wrong here?':'Что здесь не так?',
  'A mistake, something unclear, a typo… Write it in any language.':'Ошибка, непонятное место, опечатка… Пиши на любом языке.','Your name (optional)':'Твоё имя (необязательно)','Sending…':'Отправляю…','Place: ':'Место: ',

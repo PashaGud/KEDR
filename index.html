@@ -20,7 +20,7 @@ html.ege body{ background:var(--page); }
 html.ege #homeSvg{ filter:hue-rotate(14deg) saturate(1.12) brightness(1.03); }
 /* ЕГЭ: активна только T04 (баллистика); всё остальное видно, но не нажимается */
 html.ege #map a:not(.ege-ok), html.ege #mathsRow a, html.ege #view .side a[href^="#"]:not(.ege-ok):not([href="#map"]):not([href="#home"]){ pointer-events:none; opacity:.35; filter:grayscale(1); }
-html.ege #unitTabs, html.ege #prevBtn, html.ege #nextBtn{ display:none !important; }
+html.ege #prevBtn, html.ege #nextBtn{ display:none !important; }
 </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -79,8 +79,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .maths .hand{font-size:20px;margin-left:auto}
 
 .units{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
-.units a{font-family:var(--f-struct);font-size:14px;font-weight:600;text-decoration:none;color:var(--ink-muted);border:1.4px solid var(--border-inner);border-radius:999px;padding:5px 14px;cursor:pointer}
-.units a.on{color:var(--ink);border-color:var(--ink);background:var(--card)}
+.units a{font-family:var(--f-struct);font-size:13px;font-weight:600;text-decoration:none;color:var(--ink-faint);opacity:.6;border:1.4px solid transparent;border-radius:999px;padding:5px 12px;cursor:pointer}
+.units a:hover{opacity:1}
+.units a.on{color:var(--ink);opacity:1;font-size:15px;border-color:var(--ink);background:var(--card)}  /* 07.12: other units faded */
 .board{position:relative}
 .cols{display:grid;grid-template-columns:repeat(var(--n),minmax(220px,1fr));gap:30px;position:relative;z-index:1}
 #wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
@@ -104,8 +105,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .chip{position:relative;min-width:46px;padding:0 9px;box-sizing:border-box;height:46px;border-radius:23px;display:flex;flex-direction:column;align-items:center;justify-content:center;
   text-decoration:none;font-family:var(--f-prob);font-weight:600;font-size:14px;line-height:1;transition:transform .12s, box-shadow .12s}
-.chip.styled{background:var(--apricot);border:2px solid var(--cocoa);color:var(--cocoa)}
-.chip.draft{background:var(--card-inner);border:2px dashed var(--ink-faint);color:var(--ink-muted)}
+.chip.styled,.chip.draft{background:var(--card-inner);border:2px solid var(--ink-faint);color:var(--ink-muted)}  /* 07.12: no "card vs draft" difference for students */
 .chip .d{display:flex;gap:2px;margin-top:3px}
 .chip .d i{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.75}
 .chip:hover,.chip.hot{transform:scale(1.12);box-shadow:0 0 0 4px rgba(217,160,50,.35)}
@@ -152,7 +152,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pwrap{max-width:900px;margin:0 auto;padding:36px 24px 90px}
 .pwrap img{display:block;width:100%;height:auto;border-radius:16px;margin:0 0 22px;box-shadow:var(--shadow)}
 .pcard{background:var(--cream);border:2px dashed var(--marigold);border-radius:22px;padding:34px 40px 40px;box-shadow:var(--shadow);font-family:var(--f-prob)}
-.pcard .ribbon{display:inline-block;font-family:var(--f-struct);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+.pcard .ribbon{display:none !important;display:inline-block;font-family:var(--f-struct);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
   color:var(--ink-muted);border:1px solid var(--border-inner);border-radius:999px;padding:3px 10px;margin-bottom:14px;background:var(--card-inner)}
 .pcard h2{font-family:var(--f-prob);font-size:30px;font-weight:700;color:var(--cocoa);margin:0 0 4px;line-height:1.15}
 .pcard .concept{font-family:var(--f-struct);color:var(--ink-muted);font-size:15px;margin:0 0 22px}
@@ -344,11 +344,8 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div class="kicker" id="mapKicker">Physics Course · Kinematics</div>
       <h1>The map</h1>
       <div class="units" id="unitTabs"></div>
-      <div class="hand">start on the left — every card leads somewhere · <a href="#home" style="color:inherit">back to your cedar</a></div>
     </div>
     <div class="legend">
-      <span><span class="chip styled" style="width:22px;height:22px;font-size:0"></span>problem card</span>
-      <span><span class="chip draft" style="width:22px;height:22px;font-size:0"></span>problem, text only (draft)</span>
       <span>• • dots = difficulty</span>
       <span><span style="display:inline-flex;width:17px;height:17px;border-radius:50%;background:var(--qty-time);color:#fff;font-size:11px;align-items:center;justify-content:center">✓</span>solved</span>
       <span><span style="display:inline-block;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink-faint)"></span>opened, not solved yet</span>
@@ -369,11 +366,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="kedr-auth.js?v=20261124c"></script>
-<script src="course.js?v=20261207d"></script>
+<script src="course.js?v=20261212a"></script>
 <script src="cards/ru/T04_problems.js?v=20261130b"></script>
-<script src="home.js?v=20261207d"></script>
+<script src="home.js?v=20261212a"></script>
 <script src="feedback.js?v=20261118b"></script>
-<script src="kedr-lang.js?v=20261207d"></script>
+<script src="kedr-lang.js?v=20261212a"></script>
 <script>
 (function(){
 const K = window.KEDR;
@@ -383,9 +380,16 @@ const BUST = '';  // site copy uses ?v=… to defeat caching; not needed for the
 
 /* ---------- index ---------- */
 const EGE = document.documentElement.classList.contains('ege');   // 24.11: ЕГЭ — только T04, по-русски
-const EGE_OK = id => id === 'T04' || !!(window.KEDR_RU && window.KEDR_RU[id]);   // ЕГЭ: доступны T04 и переведённые задачи
+const EGE_OK = id => id === 'T04' || !!(window.KEDR_RU && window.KEDR_RU[id]) || EGE_IDS.has(id);   // ЕГЭ: доступны T04 и переведённые задачи
 if (EGE) K.problems.forEach(p => { const r = window.KEDR_RU && window.KEDR_RU[p.id]; if (!r) return; Object.assign(p, r); ['sketch', 'solutionFig', 'figure'].forEach(k => { if (p[k]) p[k] = p[k].replace(/^cards\//, 'cards/ru/'); }); });   // рисунки ЕГЭ — cards/ru/…
-if (EGE){ const t4 = K.theory.find(t => t.id === 'T04'); if (t4){ t4.title = 'Баллистика'; const RA = { 'vertical-motion':'Вверх и вниз по вертикали', 'independent-motions':'Два независимых движения', 'velocity-components':'Составляющие скорости в полёте', 'time-height-range':'Время, высота и дальность', 'horizontal-launch':'Бросок горизонтально' }; (t4.anchors||[]).forEach(a => { if (RA[a.id]) a.title = RA[a.id]; }); } try { localStorage.setItem('kedr-unit', 'Kinematics'); } catch(e) {} }
+if (EGE){ const t4 = K.theory.find(t => t.id === 'T04'); if (t4){ t4.title = 'Баллистика'; const RA = { 'vertical-motion':'Вверх и вниз по вертикали', 'independent-motions':'Два независимых движения', 'velocity-components':'Составляющие скорости в полёте', 'time-height-range':'Время, высота и дальность', 'horizontal-launch':'Бросок горизонтально' }; (t4.anchors||[]).forEach(a => { if (RA[a.id]) a.title = RA[a.id]; }); } }
+/* 10.12.2026: разделы только для ЕГЭ (Электростатика). В IB их нет; в ЕГЭ — Кинематика (T04) + ЕГЭ-разделы */
+const EGE_UNITS = K.egeOnly || [], EGE_IDS = new Set();
+if (!EGE){ const gone = new Set(K.theory.filter(t => EGE_UNITS.includes(t.unit)).map(t => t.id));
+  K.theory = K.theory.filter(t => !gone.has(t.id)); K.problems = K.problems.filter(p => !gone.has((p.anchors[0]||'').split('#')[0])); K.units = (K.units||[]).filter(u => !EGE_UNITS.includes(u)); }
+else { K.units = (K.units||[]).filter(u => u === 'Kinematics' || EGE_UNITS.includes(u));
+  K.theory.forEach(t => { if (EGE_UNITS.includes(t.unit)) EGE_IDS.add(t.id); }); K.problems.forEach(p => { if (EGE_IDS.has((p.anchors[0]||'').split('#')[0])) EGE_IDS.add(p.id); }); }
+const cardNo = id => /^E\d$/.test(id) ? 'Э' + id.slice(1) : id;   // ЕГЭ-разделы: E1 → Э1
 const T = {}; K.theory.forEach(t => T[t.id] = t);
 const M = {}; (K.maths||[]).forEach(m => M[m.id] = m);
 /* ---------- units (Kinematics, Thermodynamics…): the map shows one unit at a time ---------- */
@@ -430,7 +434,7 @@ K.theory.forEach(t => {
 K.problems.forEach(p => { if (!order.includes(p.id)) order.push(p.id); });
 /* Card numbers for students (Pavel, 04.11.2026): "1.4" = theory card T01, 4th problem of its ladder on the map.
    Internal ids (P108) stay in the database and in file names; #1.4 in the address also works. */
-const LBL = {}; K.theory.forEach(t => { const n = /^T\d+$/.test(t.id) ? parseInt(t.id.slice(1), 10) : t.id; let k = 0; order.forEach(id => { if (P[id] && home(P[id]).card === t.id) LBL[id] = n + '.' + (++k); }); });
+const LBL = {}; K.theory.forEach(t => { const n = /^T\d+$/.test(t.id) ? parseInt(t.id.slice(1), 10) : /^E\d$/.test(t.id) ? 'Э' + t.id.slice(1) : t.id; let k = 0; order.forEach(id => { if (P[id] && home(P[id]).card === t.id) LBL[id] = n + '.' + (++k); }); });
 const lbl = id => LBL[id] || id;
 const BYLBL = {}; Object.keys(LBL).forEach(id => BYLBL[LBL[id]] = id);
 
@@ -452,7 +456,7 @@ function renderMap(){
   const cols = $('#cols');
   const unit = getUnit(), TH = K.theory.filter(t => unitOf(t) === unit);
   $('#mapKicker').textContent = 'Physics Course · ' + unit;
-  $('#unitTabs').innerHTML = UNITS.length > 1 ? UNITS.map(u => `<a class="${u === unit ? 'on' : ''}" data-u="${esc(u)}">${esc(u)}</a>`).join('') : '';
+  $('#unitTabs').innerHTML = UNITS.length > 1 ? UNITS.map(u => `<a class="${u === unit ? 'on' : ''} ege-ok" data-u="${esc(u)}">${esc(u)}</a>`).join('') : '';
   if (K.problems.some(p => p.source === 'booklet' && TH.some(t => t.id === home(p).card))) $('#unitTabs').insertAdjacentHTML('beforeend', '<span class="booklet-legend"><i></i>school booklet</span>');
   $('#unitTabs').querySelectorAll('a').forEach(a => a.onclick = () => { setUnit(a.dataset.u); $('#crumbs').innerHTML = '<b>' + esc(a.dataset.u) + '</b>'; renderMap(); });
   cols.style.setProperty('--n', TH.length);
@@ -469,9 +473,9 @@ function renderMap(){
     return `<div class="col">
       <a class="tnode" href="#${t.id}" id="node-${t.id}">
         ${seen[t.id]?'<span class="seen">✓</span>':''}
-        <span class="num">${t.id}</span>
+        <span class="num">${cardNo(t.id)}</span>
         <h2>${esc(t.title)}</h2>
-        <div class="meta">${mine.length} problem${mine.length===1?'':'s'}${t.after && t.after.length ? ' · after '+t.after.join(', ') : ' · start here'}</div>
+        <div class="meta">${mine.length} problem${mine.length===1?'':'s'}${t.after && t.after.length ? ' · after '+t.after.map(cardNo).join(', ') : ' · start here'}</div>
       </a>
       <div class="anchors">${groups.join('')}</div>
     </div>`;
@@ -683,7 +687,7 @@ function whatIfHtml(w, fig){
    Database text stays plain. Units like m/s, km/h, m/s² stay as they are. */
 const UNIT_NUM = /^(m|km|cm|mm|rad|rev|м|км|см|мм|рад|об)$/, UNIT_DEN = /^(s|h|min|s²|s\^2|с|ч|мин|с²)$/;
 function fracs(h){
-  const tok = '(\\([^()]*\\)[²³]?|(?:[A-Za-z0-9πωθυαβ√²³ₓ_·Δ|\'А-яЁё]|[.,](?=[0-9]))+)';   // 24.11: υ, кириллица в индексах и десятичная запятая (ЕГЭ)
+  const tok = '(\\([^()]*\\)[²³]?|(?:[A-Za-z0-9πωθυαβεℰ√²³ₓ_·Δ|\'А-яЁё]|[.,](?=[0-9]))+)';   // 24.11: υ, кириллица в индексах и десятичная запятая (ЕГЭ)
   const re = new RegExp(tok + '\\s?/\\s?' + tok, 'g');
   return String(h).replace(re, (all, a, b) => {
     if (UNIT_NUM.test(a) && UNIT_DEN.test(b)) return all;
@@ -711,7 +715,7 @@ function problemPage(p, pv, nx){
   const twin = fam.find(q => !solved[q.id]) || fam[0];
   const r = rating[p.id];
   return `<div class="pp">
-  <div class="pp-top"><span><b class="pp-num">${lbl(p.id)}</b>${p.source === 'booklet' ? '<span class="pp-bk">school booklet</span>' : ''}${p.level === 'HL' ? '<span class="pp-bk">HL only</span>' : ''}${card ? `<a href="#${card}">${esc(card)} · ${esc(atitle)}</a>` : ''}</span><span class="pp-dots" title="difficulty ${d} of 4">${'●'.repeat(d)}<i>${'●'.repeat(Math.max(0, 4 - d))}</i><span class="pp-uid">${esc(p.id)}</span></span></div>
+  <div class="pp-top"><span><b class="pp-num">${lbl(p.id)}</b>${p.source === 'booklet' ? '<span class="pp-bk">school booklet</span>' : ''}${p.level === 'HL' ? '<span class="pp-bk">HL only</span>' : ''}${p.ege ? '<span class="pp-bk">ЕГЭ '+esc(p.ege)+'</span> ' : ''}${card ? `<a href="#${card}">${esc(cardNo(card))} · ${esc(atitle)}</a>` : ''}</span><span class="pp-dots" title="difficulty ${d} of 4">${'●'.repeat(d)}<i>${'●'.repeat(Math.max(0, 4 - d))}</i><span class="pp-uid">${esc(p.id)}</span></span></div>
   <div class="pp-st" id="xSt">${partsHtml(p.statement, p.figure ? `<figure class="pp-fig"><img src="${esc(p.figure)}" alt="figure for problem ${esc(p.id)}"></figure>` : '').replace(/(?:<p[^>]*>)?\[Figure (\d)\](?:<\/p>)?/g, (m, n) => p.figures && p.figures[n - 1] ? `<figure class="pp-fig"><img src="${esc(p.figures[n - 1])}" alt="figure ${n}"></figure>` : '')}</div>
   <div class="pp-btns">
     ${p.keyInfo ? '<button class="pp-btn g" id="bKey">Highlight what matters</button>' : ''}
@@ -780,7 +784,7 @@ function show(id){
     side = T[id] ? sideTheory(item) : `<h4>Maths card</h4><div class="big">${esc(item.title)}</div><div class="small">The maths machinery behind every theory card — come back here whenever an equation gets in the way.</div><h4>Theory cards</h4>` + K.theory.map(x => `<a class="link" href="#${x.id}"><span class="tg">${x.id}</span>${esc(x.title)}</a>`).join('');
   } else {
     const c = item.anchors[0] ? item.anchors[0].split('#')[0] : '';
-    $('#crumbs').innerHTML = `<a href="#map">${esc(U)}</a><span>›</span>${c?`<a href="#${c}">${c}</a><span>›</span>`:''}<b>Problem ${lbl(id)}</b>`;
+    $('#crumbs').innerHTML = `<a href="#map">${esc(U)}</a><span>›</span>${c?`<a href="#${c}">${cardNo(c)}</a><span>›</span>`:''}<b>Problem ${lbl(id)}</b>`;
     v.innerHTML = `<div class="pview">${problemPage(item, pv, nx)}</div>`;
     egeMark(v); bindProblemPage(item); window.scrollTo(0,0); return;
   }
@@ -801,7 +805,7 @@ function show(id){
   window.scrollTo(0,0);
 }
 const HOME = window.KedrHome({ K, order, seenMap: () => seen, solvedMap: () => solved, P, T, lbl, UNITS, unitOfId: id => T[id] ? unitOf(T[id]) : P[id] ? unitOf(T[home(P[id]).card]) : null, setUnit });
-const route = () => { let id = (location.hash.replace(/^#\/?/,'') || '').toUpperCase(); if (BYLBL[id]) id = BYLBL[id];
+const route = () => { let id = (location.hash.replace(/^#\/?/,'') || ''); try { id = decodeURIComponent(id); } catch(e) {} id = id.toUpperCase().replace(/^E(\d\.)/, 'Э$1');   // #Э2.9 и #E2.9 — номер ЕГЭ-задачи if (BYLBL[id]) id = BYLBL[id];
   if (id === 'RESET') { try { ['kedr-seen','kedr-solved','kedr-planted','kedr-welcomed','kedr-welcomed-ege','kedr-last-stage','kedr-heard','kedr-rating','kedr-last'].forEach(k => localStorage.removeItem(k)); } catch(e) {}
     seen = {}; solved = {}; location.hash = '#home'; return; }
   show(id); };
