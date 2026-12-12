@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Inter, Helvetica, Arial, sans-serif" font-size="16">
+<defs>
+<marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#33291f"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c15b38"/></marker>
+<linearGradient id="body" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#bfb7a6"/><stop offset="0.35" stop-color="#ece7dc"/><stop offset="1" stop-color="#b3aa97"/></linearGradient>
+</defs>
+<rect width="440" height="300" fill="none"/>
+<!-- table top -->
+<path d="M44 236 L392 236 L362 262 L14 262 Z" fill="#efe6d3" stroke="#33291f" stroke-width="1.2"/>
+<!-- base area A on the table -->
+<ellipse cx="180" cy="236" rx="62" ry="16" fill="#cfe3df" stroke="#2e8a86" stroke-width="1.6"/>
+<!-- cylinder body -->
+<path d="M118 56 L118 236 A62 16 0 0 0 242 236 L242 56 Z" fill="url(#body)" stroke="#33291f" stroke-width="1.5"/>
+<ellipse cx="180" cy="56" rx="62" ry="16" fill="#f4f1ea" stroke="#33291f" stroke-width="1.5"/>
+<!-- weight from the centre of mass -->
+<path d="M118 236 A62 16 0 0 0 242 236" fill="none" stroke="#2e8a86" stroke-width="3.5"/>
+<circle cx="180" cy="146" r="3.5" fill="#33291f"/>
+<line x1="180" y1="146" x2="180" y2="214" stroke="#33291f" stroke-width="2.4" marker-end="url(#ak)"/>
+<text x="190" y="196" fill="#33291f" font-style="italic" font-weight="600">mg</text>
+<!-- pressure on the table: small arrows under the base -->
+<g stroke="#c15b38" stroke-width="1.6" marker-end="url(#ar)">
+<line x1="136" y1="248" x2="136" y2="268"/><line x1="158" y1="251" x2="158" y2="271"/><line x1="180" y1="252" x2="180" y2="272"/><line x1="202" y1="251" x2="202" y2="271"/><line x1="224" y1="248" x2="224" y2="268"/>
+</g>
+<text x="250" y="284" fill="#c15b38" font-style="italic" font-weight="600">p</text>
+<text x="262" y="284" fill="#6b5d43" font-size="14"> = mg / A</text>
+<!-- base area label -->
+<line x1="70" y1="200" x2="124" y2="240" stroke="#9a8c70" stroke-width="1"/>
+<text x="12" y="194" fill="#6b5d43" font-size="14">base area</text>
+<text x="80" y="194" fill="#2e8a86" font-style="italic" font-weight="600">A</text>
+<!-- height -->
+<line x1="282" y1="56" x2="282" y2="236" stroke="#33291f" stroke-width="1.2" marker-start="url(#ak)" marker-end="url(#ak)"/>
+<line x1="244" y1="56" x2="290" y2="56" stroke="#9a8c70" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="244" y1="236" x2="290" y2="236" stroke="#9a8c70" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="292" y="150" fill="#33291f" font-style="italic" font-weight="600">h</text>
+<!-- volume note -->
+<text x="300" y="100" fill="#6b5d43" font-size="14">volume V = A·h</text>
+<text x="300" y="120" fill="#6b5d43" font-size="14">mass m = ρ·A·h</text>
+</svg>

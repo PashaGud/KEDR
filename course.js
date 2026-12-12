@@ -5338,9 +5338,9 @@ window.KEDR = {
       anchors: ["B1.1#density"],
       buildsOn: ["B1-P082"], leadsTo: ["B1-P084"],
       concept: "Pressure of a standing cylinder p = ρgh → density",
-      images: [], figures: ["cards/figures/B1-P083_1.svg"], keyInfo: "in a vacuum → no air pressure, only the weight presses\na pressure of 4.0 kPa → p = 4000 Pa\nheight of the cylinder is 40 cm → h = 0.40 m\nWhat is the density → find ρ",
-      statement: "A solid cylinder stands upright on a horizontal table in a vacuum. It exerts a pressure of 4.0 kPa on the table. The height of the cylinder is 40 cm.\n[Figure 1]\nWhat is the density of the cylinder? [1]\nA. 100 kg m⁻³\nB. 1000 kg m⁻³\nC. 1600 kg m⁻³\nD. 10 000 kg m⁻³",
-      solution: "Pressure = weight/area. For a cylinder of base area A and height h:\np = mg/A = ρAhg/A = ρgh\nρ = p/(gh)\nρ = 4000/(9.8 × 0.40) ≈ 1.0 × 10³ kg m⁻³\nThe base area cancels — any thickness of cylinder gives the same pressure.",
+      images: [], solutionFig: "cards/solutions/B1-P083.svg", keyInfo: "in a vacuum → no air pressure, only the weight presses\na pressure of 4.0 kPa → p = 4000 Pa\nheight of the cylinder is 40 cm → h = 0.40 m\nWhat is the density → find ρ",
+      statement: "A solid cylinder stands upright on a horizontal table in a vacuum. It exerts a pressure of 4.0 kPa on the table. The height of the cylinder is 40 cm.\nWhat is the density of the cylinder? [1]\nA. 100 kg m⁻³\nB. 1000 kg m⁻³\nC. 1600 kg m⁻³\nD. 10 000 kg m⁻³",
+      solution: "Pressure = weight/area. For a cylinder of base area A and height h:\n[Solution figure]\np = mg/A = ρAhg/A = ρgh\nρ = p/(gh)\nρ = 4000/(9.8 × 0.40) ≈ 1.0 × 10³ kg m⁻³\nThe base area cancels — any thickness of cylinder gives the same pressure.",
       answer: "B",
       meaning: "A solid with the density of water: a 40 cm column presses like 40 cm of water.",
       whatIf: "What if the cylinder were steel (7800 kg m⁻³) of the same height? p = 7800 × 9.8 × 0.40 ≈ 31 kPa."
