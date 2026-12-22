@@ -426,7 +426,7 @@ function snowfall(svg){
 /* ---------- home page ---------- */
 window.KedrHome = function(ctx){
   const { K, order, seenMap, solvedMap, P, T, lbl, UNITS, unitOfId, setUnit } = ctx;
-  const root = document.getElementById('home');
+  const root = document.getElementById('home'); let drawnPhone = null;
   const probs = K.problems.map(p => p.id), total = probs.length;
   const solvedCount = () => probs.filter(id => solvedMap()[id]).length;
   const stageOf = n => STAGES.reduce((s, st, i) => (st.share === 'first' ? n >= 1 : n >= Math.ceil(st.share * total)) ? i : s, 0);
@@ -488,7 +488,7 @@ window.KedrHome = function(ctx){
     { const mb = root.querySelector('#unitMapBtn'); if (mb) mb.onclick = () => setUnit(mapUnit); }
     const sayBtn = root.querySelector('.say .next'); if (sayBtn) sayBtn.onclick = () => { heard[speech.id] = true; store.set('kedr-heard', heard); root.querySelector('.say').remove(); };
     const svg = document.getElementById('homeSvg'); landscape(svg);
-    const PHONE = innerWidth < 760;
+    const PHONE = innerWidth < 760; drawnPhone = PHONE;
     if (PHONE) svg.setAttribute('viewBox', '600 130 560 560'); else svg.setAttribute('preserveAspectRatio', 'xMidYMax slice');   // desktop: never crop the bottom (the trail)   // phone: old diagonal trail for now (serpentine is desktop only)
     { const spots = innerWidth < 760 ? IRBIS_HOME_PHONE : IRBIS_HOME, sp = spots[Math.floor(Math.random() * spots.length)];
       const ig = document.createElementNS(NS, 'g'); svg.insertBefore(ig, svg.querySelector('.mist').nextSibling); irbisWalk(ig, ...sp, 1, 46); }
@@ -610,6 +610,12 @@ window.KedrHome = function(ctx){
     };
     draw();
   }
+
+  /* 22.12.2026: если страница открылась в фоне или в узком окне, рисунок остаётся «телефонным» и на компьютере выглядит сильно приближенным.
+     Как только настоящая ширина известна — перерисовать под неё. */
+  const refit = () => { if (drawnPhone === null || !innerWidth || drawnPhone === (innerWidth < 760) || root.style.display === 'none' || document.querySelector('.comic')) return; render(); };
+  let refitT = 0; const refitSoon = () => { clearTimeout(refitT); refitT = setTimeout(refit, 120); };
+  addEventListener('resize', refitSoon); addEventListener('pageshow', refitSoon); document.addEventListener('visibilitychange', refitSoon);
 
   return { render, welcome };
 };

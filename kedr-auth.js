@@ -27,7 +27,7 @@
   #kedr-login{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#f7f5ef;font-family:inherit}
   #kedr-login .box{width:min(360px,90vw);background:#fff;border-radius:14px;padding:28px;box-shadow:0 6px 30px #0002}
   #kedr-login h2{margin:0 0 6px;font-size:22px} #kedr-login p{margin:0 0 16px;color:#555;font-size:14px}
-  #kedr-login input{width:100%;box-sizing:border-box;padding:10px;margin:0 0 8px;border:1px solid #ccc;border-radius:8px;font-size:15px}
+  #kedr-login input{width:100%;box-sizing:border-box;padding:10px;margin:0 0 8px;border:1px solid #ccc;border-radius:8px;font-size:16px}
   #kedr-login button{width:100%;padding:11px;border:0;border-radius:8px;font-size:15px;cursor:pointer;margin-top:4px}
   #kedr-login .g{background:#1f6f4a;color:#fff} #kedr-login .e{background:#e8e4d8}
   #kedr-login .sw{background:none;color:#1f6f4a;font-size:13px} #kedr-login .err{color:#b00;font-size:13px;min-height:16px}
