@@ -616,6 +616,9 @@ window.KedrHome = function(ctx){
   const refit = () => { if (drawnPhone === null || !innerWidth || drawnPhone === (innerWidth < 760) || root.style.display === 'none' || document.querySelector('.comic')) return; render(); };
   let refitT = 0; const refitSoon = () => { clearTimeout(refitT); refitT = setTimeout(refit, 120); };
   addEventListener('resize', refitSoon); addEventListener('pageshow', refitSoon); document.addEventListener('visibilitychange', refitSoon);
+  // Safari может подготовить страницу заранее и не прислать resize — поэтому ещё следим за самим блоком и перепроверяем после загрузки
+  if (window.ResizeObserver) new ResizeObserver(refitSoon).observe(root);
+  addEventListener('focus', refitSoon); addEventListener('load', refitSoon); [400, 1200, 3000].forEach(t => setTimeout(refit, t));
 
   return { render, welcome };
 };
