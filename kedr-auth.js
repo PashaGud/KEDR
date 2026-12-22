@@ -1,5 +1,7 @@
 /* Kedr — вход и облачный прогресс (Firebase). 22.11.2026
-   Пока в FIREBASE_CONFIG стоит заглушка, файл ничего не делает: сайт работает как раньше. */
+   22.12.2026 (этап 2): сайт открыт без входа, вход нужен только для сохранения прогресса.
+   Чей прогресс лежит в браузере, говорит ключ kedr-owner: нет ключа — это гость, есть — ученик с этим uid.
+   Все случаи расписаны в КНОПКИ.md. */
 (function () {
   const FIREBASE_CONFIG = {
     apiKey:"AIzaSyDGqiZJC3tl0zFpvGCL7XfQMd_3btpPZZE",
@@ -7,92 +9,151 @@
     projectId:"cedar-phy",
     appId:"1:554571166525:web:d902825ed39c5b2a344b54"
   };
-  const REQUIRE_LOGIN = true;              // false — вход по желанию
-  const SYNC_KEYS = ['kedr-seen','kedr-solved','kedr-rating','kedr-planted','kedr-welcomed','kedr-last-stage','kedr-heard','kedr-unit','kedr-last','kedr-welcomed-ege'];
+  const SYNC_KEYS = ['kedr-seen','kedr-solved','kedr-rating','kedr-planted','kedr-welcomed','kedr-last-stage','kedr-heard','kedr-unit','kedr-last','kedr-welcomed-ege','kedr-level'];
+  const LOCAL_KEYS = ['kedr-owner','kedr-ask','kedr-reset','kedr-reset-pending'];   // служебные, в аккаунт не уходят
   const LOG_KEYS = { 'kedr-seen': 'open', 'kedr-solved': 'solved', 'kedr-rating': 'rating' };
+  const ASK_AFTER = 3, ASK_AGAIN = 10;     // гостю: предложить аккаунт после 3 решённых; после отказа — ещё через 10
 
-  if (location.protocol === 'file:') return;   // 24.11: открыт с Мака двойным щелчком — без входа, прогресс только в браузере, как раньше
+  if (location.protocol === 'file:') return;   // открыт с Мака двойным щелчком — без входа, прогресс только в браузере
   if (!window.firebase || !FIREBASE_CONFIG.apiKey) return;
   firebase.initializeApp(FIREBASE_CONFIG);
   const auth = firebase.auth(), db = firebase.firestore();
   const FV = firebase.firestore.FieldValue;
-  const rawSet = Storage.prototype.setItem, rawGet = Storage.prototype.getItem;
+  const rawSet = Storage.prototype.setItem, rawGet = Storage.prototype.getItem, rawRemove = Storage.prototype.removeItem;
+  const get = k => rawGet.call(localStorage, k), set = (k, v) => rawSet.call(localStorage, k, v), del = k => rawRemove.call(localStorage, k);
   const J = s => { try { return JSON.parse(s); } catch (e) { return s; } };
-  let uid = null, pushTimer = null;
+  const count = s => Object.keys(J(s || '{}') || {}).length;
+  const RU = get('kedr-mode') === 'ege';
+  let uid = null, hadUser = false, pushTimer = null, pendingName = '';
 
-  // ---------- экран входа ----------
+  // ---------- тексты: IB — английский, ЕГЭ — русский ----------
+  const TX = RU ? {
+    signin: 'Войти', signout: 'выйти', title: 'Сохрани свой кедр', lead: 'С аккаунтом прогресс сохраняется на любом устройстве. Без него сайт тоже работает.',
+    google: 'Войти через Google', or: 'или по почте', name: 'Имя и фамилия', mail: 'Почта', pass: 'Пароль (от 6 символов)', go: 'Войти', reg: 'Зарегистрироваться',
+    toReg: 'Нет аккаунта? Зарегистрироваться', toIn: 'Уже есть аккаунт? Войти', close: 'Закрыть', needName: 'Напиши имя', needMail: 'Напиши почту и пароль', wait: 'Подожди…', forgot: 'Забыли пароль?', forgotMail: 'Напиши почту, и мы пришлём ссылку', sent: 'Если для этой почты есть аккаунт, ссылка отправлена. Проверь и папку «Спам».',
+    nudge: n => `Решено задач: ${n}. Сохрани кедр в аккаунте, чтобы он не потерялся.`, save: 'Сохранить прогресс', later: 'Не сейчас',
+    mixT: 'Добавить решённое здесь?', mixP: n => `На этом компьютере без входа решено задач: ${n}. Это решал ты?`, mixYes: 'Да, добавить в мой аккаунт', mixNo: 'Нет, это не я',
+    unsaved: 'Последние шаги ещё не сохранились: нет связи. Всё равно выйти?',
+    err: { cred: 'Неверная почта или пароль', used: 'Эта почта уже зарегистрирована — войди', weak: 'Пароль короче 6 символов', mail: 'Неверная почта', many: 'Слишком много попыток. Подожди немного', net: 'Нет связи с сервером. Проверь интернет', other: 'Не получилось. Попробуй ещё раз' }
+  } : {
+    signin: 'Sign in', signout: 'sign out', title: 'Keep your cedar', lead: 'An account saves your progress on every device. The site works without one too.',
+    google: 'Continue with Google', or: 'or by email', name: 'First and last name', mail: 'Email', pass: 'Password (6 characters or more)', go: 'Sign in', reg: 'Create account',
+    toReg: 'No account yet? Create one', toIn: 'Already have an account? Sign in', close: 'Close', needName: 'Please write your name', needMail: 'Please fill in your email and password', wait: 'One moment…', forgot: 'Forgot password?', forgotMail: 'Fill in your email and we will send you a link', sent: 'If this email has an account, a link is on its way. Check your spam folder too.',
+    nudge: n => `You have solved ${n} problems. Save your cedar to an account so it does not get lost.`, save: 'Save my progress', later: 'Not now',
+    mixT: 'Add the work done here?', mixP: n => `${n} problem${n === 1 ? ' was' : 's were'} solved on this computer without an account. Was that you?`, mixYes: 'Yes, add to my account', mixNo: 'No, that was not me',
+    unsaved: 'Your last steps are not saved yet: there is no connection. Sign out anyway?',
+    err: { cred: 'Wrong email or password', used: 'This email already has an account. Please sign in', weak: 'The password is shorter than 6 characters', mail: 'This email address does not look right', many: 'Too many tries. Please wait a little', net: 'No connection to the server. Check your internet', other: 'That did not work. Please try again' }
+  };
+  const CODE = { 'invalid-credential': 'cred', 'wrong-password': 'cred', 'user-not-found': 'cred', 'invalid-login-credentials': 'cred', 'email-already-in-use': 'used', 'weak-password': 'weak', 'invalid-email': 'mail', 'too-many-requests': 'many', 'network-request-failed': 'net' };
+  const errText = e => { const c = String(e && e.code || '').replace('auth/', ''); return /popup-closed|cancelled-popup/.test(c) ? '' : TX.err[CODE[c] || 'other']; };
+
   const css = document.createElement('style');
   css.textContent = `
-  html.kedr-locked body > *:not(#kedr-login){visibility:hidden}
-  #kedr-login{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#f7f5ef;font-family:inherit}
-  #kedr-login .box{width:min(360px,90vw);background:#fff;border-radius:14px;padding:28px;box-shadow:0 6px 30px #0002}
-  #kedr-login h2{margin:0 0 6px;font-size:22px} #kedr-login p{margin:0 0 16px;color:#555;font-size:14px}
-  #kedr-login input{width:100%;box-sizing:border-box;padding:10px;margin:0 0 8px;border:1px solid #ccc;border-radius:8px;font-size:16px}
-  #kedr-login button{width:100%;padding:11px;border:0;border-radius:8px;font-size:15px;cursor:pointer;margin-top:4px}
-  #kedr-login .g{background:#1f6f4a;color:#fff} #kedr-login .e{background:#e8e4d8}
-  #kedr-login .sw{background:none;color:#1f6f4a;font-size:13px} #kedr-login .err{color:#b00;font-size:13px;min-height:16px}
-  #kedr-login .ex{display:none;margin:2px 0 10px;font-size:14px;color:#555} #kedr-login .ex label{margin-right:14px;cursor:pointer} #kedr-login .ex input{width:auto;margin:0 5px 0 0}
-  #kedr-login .or{text-align:center;color:#999;font-size:12px;margin:12px 0}
-  #kedr-chip{position:fixed;top:8px;right:10px;z-index:9999;font-size:12px;background:#fffd;border:1px solid #ddd;border-radius:14px;padding:3px 10px}
-  #kedr-chip a{color:#1f6f4a;cursor:pointer;margin-left:6px}
-  #kedr-chip.inbar{position:static;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis;background:none;border:0;padding:0;font-size:13px;color:#666}`;
+  html.kedr-locked body > *{visibility:hidden}
+  .kedr-dlg{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(40,32,20,.45);font-family:'Bricolage Grotesque',system-ui,sans-serif;padding:12px;box-sizing:border-box}
+  .kedr-dlg .box{position:relative;width:min(360px,100%);max-height:100%;overflow:auto;box-sizing:border-box;background:#fff;color:#33291f;border-radius:14px;padding:28px;box-shadow:0 6px 30px #0003}
+  .kedr-dlg h2{margin:0 24px 6px 0;font-size:22px} .kedr-dlg p{margin:0 0 16px;color:#555;font-size:14px;line-height:1.45}
+  .kedr-dlg input{width:100%;box-sizing:border-box;padding:10px;margin:0 0 8px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+  .kedr-dlg button{width:100%;padding:11px;border:0;border-radius:8px;font:inherit;font-size:15px;cursor:pointer;margin-top:4px;color:inherit}
+  .kedr-dlg .g{background:#1f6f4a;color:#fff} .kedr-dlg .e{background:#e8e4d8}
+  .kedr-dlg .sw{background:none;color:#1f6f4a;font-size:13px} .kedr-dlg .err{color:#b00;font-size:13px;min-height:16px}
+  .kedr-dlg .x{position:absolute;top:10px;right:10px;width:40px;height:40px;margin:0;padding:0;background:none;font-size:24px;line-height:1;color:#777}
+  .kedr-dlg .or{text-align:center;color:#777;font-size:12px;margin:12px 0}
+  #kedr-chip{white-space:nowrap;font:13px 'Bricolage Grotesque',system-ui,sans-serif;color:#666;display:inline-flex;gap:8px;align-items:center;min-width:0}
+  #kedr-chip .n{overflow:hidden;text-overflow:ellipsis;max-width:150px} #kedr-chip a{color:#1f6f4a;cursor:pointer;font-weight:600;padding:5px 0}
+  #kedr-nudge{position:fixed;left:16px;bottom:16px;z-index:9998;width:min(340px,calc(100vw - 104px));box-sizing:border-box;background:#fff;color:#33291f;border:1px solid #e2e2de;border-radius:14px;padding:16px;box-shadow:0 6px 30px #0003;font:15px/1.4 'Bricolage Grotesque',system-ui,sans-serif}
+  #kedr-nudge div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px} #kedr-nudge button{border:0;border-radius:999px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer;background:#eee9dc;color:#33291f} #kedr-nudge .g{background:#1f6f4a;color:#fff}`;
   document.head.appendChild(css);
-  if (REQUIRE_LOGIN) document.documentElement.classList.add('kedr-locked');
+  const ready = f => document.body ? f() : document.addEventListener('DOMContentLoaded', f);
+  const lock = on => document.documentElement.classList.toggle('kedr-locked', on);
+  // ученик уже входил здесь: на секунду прячем страницу, пока подтягивается его прогресс; нет связи — открываем через 6 с
+  if (get('kedr-owner')) { lock(true); setTimeout(() => lock(false), 6000); }
 
-  function showLogin() {
-    if (document.getElementById('kedr-login')) return;
-    const d = document.createElement('div'); d.id = 'kedr-login';
-    d.innerHTML = `<div class="box"><h2>Kedr Physics</h2><p>Войдите, чтобы прогресс сохранялся на любом устройстве.</p>
-      <button class="g" id="kl-g">Войти через Google</button>
-      <div class="or">или по почте</div>
-      <input id="kl-name" placeholder="Имя и фамилия" style="display:none">
-      <input id="kl-mail" type="email" placeholder="Почта">
-      <input id="kl-pass" type="password" placeholder="Пароль (от 6 символов)">
-      <div class="ex" id="kl-ex">Готовлюсь к экзамену: <label><input type="radio" name="kl-exam" value="ib">IB</label><label><input type="radio" name="kl-exam" value="ege">ЕГЭ</label></div>
-      <div class="err" id="kl-err"></div>
-      <button class="e" id="kl-go">Войти</button>
-      <button class="sw" id="kl-sw">Нет аккаунта? Зарегистрироваться</button></div>`;
-    const mount = () => document.body.appendChild(d);
-    document.body ? mount() : document.addEventListener('DOMContentLoaded', mount);
-    let reg = false; const $ = id => d.querySelector('#' + id);
-    const err = e => { $('kl-err').textContent = ({'auth/invalid-credential':'Неверная почта или пароль','auth/email-already-in-use':'Эта почта уже зарегистрирована — войдите','auth/weak-password':'Пароль короче 6 символов','auth/invalid-email':'Неверная почта'})[e.code] || e.message; };
-    $('kl-g').onclick = () => { const g = new firebase.auth.GoogleAuthProvider(); auth.signInWithPopup(g).catch(e => (/popup-blocked|operation-not-supported/.test(e.code) ? auth.signInWithRedirect(g) : err(e))); };
-    $('kl-sw').onclick = () => { reg = !reg; $('kl-name').style.display = reg ? '' : 'none'; $('kl-ex').style.display = reg ? 'block' : 'none'; $('kl-go').textContent = reg ? 'Зарегистрироваться' : 'Войти'; $('kl-sw').textContent = reg ? 'Уже есть аккаунт? Войти' : 'Нет аккаунта? Зарегистрироваться'; };
-    $('kl-go').onclick = async () => {
+  function dialog(html, onClose) {
+    const d = document.createElement('div'); d.className = 'kedr-dlg'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+    d.innerHTML = `<div class="box">${html}</div>`;
+    const close = () => { d.remove(); document.removeEventListener('keydown', esc); };
+    const esc = e => { if (e.key === 'Escape' && onClose) { close(); onClose(); } };
+    document.addEventListener('keydown', esc);
+    ready(() => { document.body.appendChild(d); const f = d.querySelector('button.g'); if (f) f.focus(); });
+    return { d, close };
+  }
+
+  // ---------- окно входа ----------
+  let win = null;
+  function showLogin(register) {
+    if (win) return;
+    const nd = document.getElementById('kedr-nudge'); if (nd) nd.remove();
+    const shut = () => { win = null; };
+    win = dialog(`<button class="x" aria-label="${TX.close}">×</button><h2>${TX.title}</h2><p>${TX.lead}</p>
+      <button class="g" id="kl-g">${TX.google}</button><div class="or">${TX.or}</div>
+      <form><input id="kl-name" autocomplete="name" placeholder="${TX.name}" aria-label="${TX.name}">
+      <input id="kl-mail" type="email" autocomplete="email" placeholder="${TX.mail}" aria-label="${TX.mail}">
+      <input id="kl-pass" type="password" placeholder="${TX.pass}" aria-label="${TX.pass}">
+      <div class="err" id="kl-err" role="alert"></div><button class="e" id="kl-go"></button></form>
+      <button class="sw" id="kl-fp">${TX.forgot}</button><button class="sw" id="kl-sw"></button>`, shut);
+    const { d, close } = win, $ = id => d.querySelector('#' + id), err = (s, good) => { $('kl-err').textContent = s; $('kl-err').style.color = good ? '#1f6f4a' : ''; };
+    let reg = !!register;
+    const paint = () => { $('kl-name').style.display = reg ? '' : 'none'; $('kl-fp').style.display = reg ? 'none' : ''; $('kl-pass').autocomplete = reg ? 'new-password' : 'current-password'; $('kl-go').textContent = reg ? TX.reg : TX.go; $('kl-sw').textContent = reg ? TX.toIn : TX.toReg; err(''); };
+    paint();
+    d.querySelector('.x').onclick = () => { close(); shut(); };
+    $('kl-sw').onclick = () => { reg = !reg; paint(); };
+    // ссылка для нового пароля: приходит на почту от Firebase; есть ли такой аккаунт, не говорим
+    $('kl-fp').onclick = async () => {
+      const m = $('kl-mail').value.trim(); if (!m) { err(TX.forgotMail); $('kl-mail').focus(); return; }
+      $('kl-fp').disabled = true; err(TX.wait, true);
+      try { auth.languageCode = RU ? 'ru' : 'en'; await auth.sendPasswordResetEmail(m); err(TX.sent, true); }
+      catch (e) { /user-not-found/.test(e.code) ? err(TX.sent, true) : err(errText(e)); }
+      $('kl-fp').disabled = false;
+    };
+    $('kl-g').onclick = () => { const g = new firebase.auth.GoogleAuthProvider(); err(''); auth.signInWithPopup(g).catch(e => (/popup-blocked|operation-not-supported/.test(e.code) ? auth.signInWithRedirect(g) : err(errText(e)))); };
+    d.querySelector('form').onsubmit = async ev => {
+      ev.preventDefault();
       const m = $('kl-mail').value.trim(), p = $('kl-pass').value, n = $('kl-name').value.trim();
+      if (reg && !n) return err(TX.needName);
+      if (!m || !p) return err(TX.needMail);
+      $('kl-go').disabled = true; err(TX.wait);
       try {
-        if (reg) { if (!n) return $('kl-err').textContent = 'Напишите имя';
-          const ex = d.querySelector('input[name=kl-exam]:checked'); if (!ex) return $('kl-err').textContent = 'Выберите экзамен: IB или ЕГЭ';
-          rawSet.call(localStorage, 'kedr-mode', ex.value);
-          const c = await auth.createUserWithEmailAndPassword(m, p); await c.user.updateProfile({ displayName: n });
-          await db.doc('users/' + c.user.uid).set({ name: n, exam: ex.value }, { merge: true }); }
+        if (reg) { pendingName = n; const c = await auth.createUserWithEmailAndPassword(m, p); await c.user.updateProfile({ displayName: n }); }
         else await auth.signInWithEmailAndPassword(m, p);
-      } catch (e) { err(e); }
+      } catch (e) { pendingName = ''; err(errText(e)); }
+      $('kl-go').disabled = false;
     };
   }
-  // экзамен (24.11): спрашиваем, если в аккаунте его ещё нет (вход через Google, старые аккаунты)
-  function askExam() {
-    return new Promise(res => {
-      const d = document.createElement('div'); d.id = 'kedr-login';
-      d.innerHTML = `<div class="box"><h2>Ещё один вопрос</h2><p>К какому экзамену ты готовишься?</p>
-        <button class="g" data-x="ib">IB</button><button class="g" data-x="ege" style="margin-top:8px">ЕГЭ</button></div>`;
-      d.querySelectorAll('button').forEach(b => b.onclick = () => { d.remove(); res(b.dataset.x); });
-      const mount = () => document.body.appendChild(d); document.body ? mount() : document.addEventListener('DOMContentLoaded', mount);
+  const closeLogin = () => { if (win) { win.close(); win = null; } };
+
+  // ---------- шапка: «Sign in» или имя и «sign out» ----------
+  function chip(name) {
+    ready(() => {
+      let c = document.getElementById('kedr-chip'); if (!c) { c = document.createElement('div'); c.id = 'kedr-chip'; const at = document.querySelector('header.bar .spacer'); at ? at.after(c) : document.body.appendChild(c); }
+      c.innerHTML = '';
+      if (name != null) { const s = document.createElement('span'); s.className = 'n'; s.textContent = s.title = name; c.appendChild(s); }
+      const a = document.createElement('a'); a.setAttribute('role', 'button'); a.tabIndex = 0; a.textContent = name != null ? TX.signout : TX.signin;
+      a.onclick = name != null ? signOut : () => showLogin(false); a.onkeydown = e => { if (e.key === 'Enter') a.onclick(); };
+      c.appendChild(a);
     });
   }
-  function unlock(user) {
-    document.documentElement.classList.remove('kedr-locked');
-    const l = document.getElementById('kedr-login'); if (l) l.remove();
-    const chip = () => { if (document.getElementById('kedr-chip')) return; const c = document.createElement('div'); c.id = 'kedr-chip';
-      c.innerHTML = `${(user.displayName || user.email || '').replace(/</g,'')} <a>выйти</a>`;
-      c.querySelector('a').onclick = () => auth.signOut().then(() => location.reload());
-      const bar = document.querySelector('header.bar'), at = bar && bar.querySelector('.spacer');
-      if (at) { c.classList.add('inbar'); at.after(c); } else document.body.appendChild(c); };
-    document.body ? chip() : document.addEventListener('DOMContentLoaded', chip);
+
+  // ---------- гость: предложить аккаунт ----------
+  let nudgeTimer = null;
+  function maybeNudge() {
+    if (uid || hadUser) return;
+    const n = count(get('kedr-solved')), from = +(get('kedr-ask') || ASK_AFTER);
+    if (n < from) return;
+    clearTimeout(nudgeTimer);
+    nudgeTimer = setTimeout(() => {
+      if (uid || hadUser || win || document.getElementById('kedr-nudge') || document.querySelector('.comic, .kedr-dlg')) return;
+      const d = document.createElement('div'); d.id = 'kedr-nudge'; d.setAttribute('role', 'status');
+      d.innerHTML = `${TX.nudge(n)}<div><button class="g">${TX.save}</button><button class="no">${TX.later}</button></div>`;
+      d.querySelector('.g').onclick = () => { d.remove(); showLogin(true); };
+      d.querySelector('.no').onclick = () => { set('kedr-ask', String(count(get('kedr-solved')) + ASK_AGAIN)); d.remove(); };
+      document.body.appendChild(d);
+    }, 900);
   }
 
   // ---------- синхронизация ----------
-  function localProgress() { const o = {}; SYNC_KEYS.forEach(k => { const v = rawGet.call(localStorage, k); if (v != null) o[k] = v; }); return o; }
+  const wipe = () => { SYNC_KEYS.concat(LOCAL_KEYS).forEach(del); ['kedr-synced', 'kedr-visit'].forEach(k => sessionStorage.removeItem(k)); };
+  function localProgress() { const o = {}; SYNC_KEYS.forEach(k => { const v = get(k); if (v != null) o[k] = v; }); return o; }
   function merge(k, a, b) { // a — облако, b — устройство (строки)
     if (a == null) return b; if (b == null) return a;
     const A = J(a), B = J(b);
@@ -103,14 +164,10 @@
     }
     return b;
   }
-  function push() {
-    if (!uid) return; clearTimeout(pushTimer);
-    pushTimer = setTimeout(() => {
-      const p = localProgress(), solved = J(p['kedr-solved'] || '{}') || {}, seen = J(p['kedr-seen'] || '{}') || {};
-      db.doc('users/' + uid).set({ progress: p, nSolved: Object.keys(solved).length, nSeen: Object.keys(seen).length,
-        lastActive: FV.serverTimestamp() }, { merge: true }).catch(() => {});
-    }, 1500);
-  }
+  const summary = p => ({ nSolved: count(p['kedr-solved']), nSeen: count(p['kedr-seen']), level: J(p['kedr-level'] || '""') || '', lastActive: FV.serverTimestamp() });
+  function save() { clearTimeout(pushTimer); pushTimer = null; const p = localProgress(); return db.doc('users/' + uid).set(Object.assign({ progress: p }, summary(p)), { merge: true }); }
+  function push() { if (!uid) return; clearTimeout(pushTimer); pushTimer = setTimeout(() => save().catch(() => {}), 1500); }
+
   Storage.prototype.setItem = function (k, v) {
     if (this === localStorage && uid && LOG_KEYS[k]) {
       const was = J(rawGet.call(this, k) || '{}') || {}, now = J(v) || {};
@@ -119,35 +176,72 @@
     }
     rawSet.call(this, k, v);
     if (this === localStorage && SYNC_KEYS.includes(k)) push();
+    if (this === localStorage && k === 'kedr-solved') maybeNudge();
   };
-  const rawRemove = Storage.prototype.removeItem;
   Storage.prototype.removeItem = function (k) { rawRemove.call(this, k); if (this === localStorage && SYNC_KEYS.includes(k)) push(); };
 
-  auth.onAuthStateChanged(async user => {
-    if (!user) { uid = null; if (REQUIRE_LOGIN) showLogin(); return; }
+  // Выход: сначала дописать последнее в аккаунт, потом стереть прогресс с компьютера — следующему он не достанется
+  async function signOut() {
+    if (uid) {
+      const ok = await Promise.race([save().then(() => true, () => false), new Promise(r => setTimeout(() => r(false), 5000))]);
+      if (!ok && !confirm(TX.unsaved)) return;
+    }
+    auth.signOut();
+  }
+
+  // Сброс (#reset): в аккаунте тоже. Время сброса хранится в аккаунте, чтобы другое устройство не вернуло старый прогресс
+  async function applyReset(ref) {
+    const at = +get('kedr-reset-pending'); if (!at) return false;
+    await ref.set({ resetAt: at }, { merge: true });
+    await ref.update({ progress: {}, nSolved: 0, nSeen: 0, level: '' });
+    set('kedr-reset', String(at)); del('kedr-reset-pending'); return true;
+  }
+  window.KedrAuth = { signIn: showLogin, reset() { if (!get('kedr-owner')) return; set('kedr-reset-pending', String(Date.now())); if (uid) applyReset(db.doc('users/' + uid)).catch(() => {}); } };
+
+  function askMix(n) {
+    return new Promise(res => { const w = dialog(`<h2>${TX.mixT}</h2><p>${TX.mixP(n)}</p><button class="g">${TX.mixYes}</button><button class="e">${TX.mixNo}</button>`);
+      w.d.querySelector('.g').onclick = () => { w.close(); res(true); }; w.d.querySelector('.e').onclick = () => { w.close(); res(false); }; });
+  }
+
+  let syncing = false;
+  async function sync(user) {
+    if (syncing) return; syncing = true;
     const ref = db.doc('users/' + user.uid);
     try {
       const snap = await ref.get(), data = snap.exists ? snap.data() : {};
-      // другой ученик на этом устройстве — его прогресс не смешиваем
-      const owner = rawGet.call(localStorage, 'kedr-owner');
-      if (owner && owner !== user.uid) SYNC_KEYS.forEach(k => rawRemove.call(localStorage, k));
-      rawSet.call(localStorage, 'kedr-owner', user.uid);
-      const cloud = data.progress || {}, local = localProgress(); let changed = false;
-      SYNC_KEYS.forEach(k => { const m = merge(k, cloud[k], local[k]); if (m != null && m !== local[k]) { rawSet.call(localStorage, k, m); changed = true; } });
+      let cloud = data.progress || {}, changed = false;
+      const owner = get('kedr-owner');
+      if (owner && owner !== user.uid) { wipe(); changed = true; }                         // здесь занимался другой ученик
+      else if (owner && get('kedr-reset-pending')) { await applyReset(ref); cloud = {}; }
+      else if (owner && (data.resetAt || 0) > +(get('kedr-reset') || 0)) { SYNC_KEYS.forEach(del); changed = true; }   // сбросил на другом устройстве
+      else if (!owner) {                                                                   // гость входит в аккаунт, где уже есть прогресс
+        const mine = J(cloud['kedr-solved'] || '{}') || {}, here = Object.keys(J(get('kedr-solved') || '{}') || {}).filter(i => !mine[i]);
+        if (here.length && Object.keys(mine).length) { lock(false); closeLogin(); if (!await askMix(here.length)) { wipe(); changed = true; } }
+      }
+      if (data.resetAt && !(+get('kedr-reset') >= data.resetAt)) set('kedr-reset', String(data.resetAt));
+      set('kedr-owner', user.uid); del('kedr-ask');
+      const local = localProgress();
+      SYNC_KEYS.forEach(k => { const m = merge(k, cloud[k], local[k]); if (m != null && m !== local[k]) { set(k, m); changed = true; } });
+      let mode = get('kedr-mode'); if (!mode && data.exam) { mode = data.exam; set('kedr-mode', mode); changed = changed || mode !== 'ib'; }
       const first = !sessionStorage.getItem('kedr-visit');
-      await ref.set({ name: data.name || user.displayName || '', email: user.email || '',
-        createdAt: data.createdAt || FV.serverTimestamp(), lastSeen: FV.serverTimestamp(),
+      const name = data.name || pendingName || user.displayName || '';
+      await ref.set({ name, email: user.email || '', exam: mode || 'ib', createdAt: data.createdAt || FV.serverTimestamp(), lastSeen: FV.serverTimestamp(),
         visits: FV.increment(first ? 1 : 0), device: navigator.userAgent.slice(0, 120) }, { merge: true });
       sessionStorage.setItem('kedr-visit', '1');
-      // экзамен: выбор на этом устройстве (кнопка IB/ЕГЭ) важнее; на новом устройстве берём из аккаунта
-      let mode = rawGet.call(localStorage, 'kedr-mode');
-      if (!mode && data.exam) { mode = data.exam; rawSet.call(localStorage, 'kedr-mode', mode); if (mode !== (window.KEDR_MODE || 'ib')) { location.reload(); return; } }
-      if (!mode) { const l = document.getElementById('kedr-login'); if (l) l.remove(); mode = await askExam(); rawSet.call(localStorage, 'kedr-mode', mode); if (mode !== (window.KEDR_MODE || 'ib')) { await ref.set({ exam: mode }, { merge: true }); location.reload(); return; } }
-      if (data.exam !== mode) await ref.set({ exam: mode }, { merge: true });
-      if (mode !== (document.documentElement.classList.contains('ege') ? 'ege' : 'ib')) { location.reload(); return; }   // только что выбрали экзамен при регистрации
-      uid = user.uid; push();
-      if (changed && !sessionStorage.getItem('kedr-synced')) { sessionStorage.setItem('kedr-synced', '1'); location.reload(); return; }
-    } catch (e) { console.warn('Kedr sync', e); uid = user.uid; }
-    unlock(user);
+      uid = user.uid; hadUser = true; await Promise.race([save().catch(() => {}), new Promise(r => setTimeout(r, 3000))]);
+      closeLogin(); const nd = document.getElementById('kedr-nudge'); if (nd) nd.remove();
+      if (changed) { location.reload(); return; }                                          // страница нарисована по старым данным
+      chip(name || user.email || '');
+    } catch (e) {                                                                          // нет связи: в аккаунт ничего не пишем, повторим
+      console.warn('Kedr sync', e); chip(user.displayName || user.email || ''); setTimeout(() => { if (auth.currentUser) sync(auth.currentUser); }, 15000);
+    }
+    syncing = false; lock(false);
+  }
+
+  auth.onAuthStateChanged(user => {
+    if (user) { hadUser = true; sync(user); return; }
+    const was = hadUser || get('kedr-owner'); uid = null;
+    if (was) { if (get('kedr-owner')) wipe(); location.reload(); return; }
+    lock(false); chip(null); maybeNudge();
   });
 })();

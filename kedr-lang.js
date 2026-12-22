@@ -87,14 +87,48 @@ function toggle(){
   const css = document.createElement('style'); css.textContent = `.kedr-mode{display:inline-flex;border:1.5px solid currentColor;border-radius:999px;overflow:hidden;margin-right:12px;font:600 13px 'Bricolage Grotesque',system-ui,sans-serif;vertical-align:middle;flex:none}
 .kedr-mode button{all:unset;cursor:pointer;padding:3px 10px;opacity:.6}.kedr-mode button.on{background:#33291f;color:#f4ecdc;opacity:1}`;
   document.head.appendChild(css);
-  const d = document.createElement('div'); d.className = 'kedr-mode'; d.title = 'IB — English · ЕГЭ — по-русски · КОШ — 3D-модель базы';
+  const d = document.createElement('div'); d.className = 'kedr-mode'; d.title = MODE === 'ege' ? 'IB — English · ЕГЭ — по-русски · КОШ — 3D-модель базы' : 'IB in English · ЕГЭ in Russian · КОШ: 3D model';
   d.innerHTML = `<button data-m="ib" class="${MODE==='ib'?'on':''}">IB</button><button data-m="ege" class="${MODE==='ege'?'on':''}">ЕГЭ</button><button data-m="kosh">КОШ</button>`;   // 22.12.2026 (Павел): КОШ — 3D-прогулка по базе, отдельная страница kosh/
   d.onclick = e => { const m = e.target.dataset && e.target.dataset.m; if (!m || m === MODE) return; if (m === 'kosh'){ location.href = 'kosh/index.html'; return; } try { localStorage.setItem('kedr-mode', m); } catch(_){} location.reload(); };
   bar.insertBefore(d, bar.firstChild);
 }
+/* ---------- SL / HL (22.12.2026, этап 2) ----------
+   Спрашиваем один раз, когда ученик начал IB (после комикса лесника); потом меняется кнопкой в шапке.
+   Ключ kedr-level: "SL" | "HL" | "?" (ещё не знаю); вошедшему ученику сохраняется в аккаунт. */
+function levels(){
+  const get = () => { try { return JSON.parse(localStorage.getItem('kedr-level')); } catch(e){ return null; } };
+  let mem = null; const cur = () => get() || mem;
+  const css = document.createElement('style'); css.textContent = `.kedr-lvl{all:unset;cursor:pointer;flex:none;margin-right:12px;padding:3px 10px;border:1.5px solid #b9a98a;border-radius:999px;font:600 13px 'Bricolage Grotesque',system-ui,sans-serif;color:#33291f}.kedr-lvl:focus-visible{outline:2px solid #1f6f4a;outline-offset:2px}
+.kedr-lvlask{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;background:rgba(40,32,20,.45);font-family:'Bricolage Grotesque',system-ui,sans-serif;color:#33291f}
+.kedr-lvlask .box{width:min(400px,100%);max-height:100%;overflow:auto;box-sizing:border-box;background:#fff;border-radius:14px;padding:26px;box-shadow:0 6px 30px #0003}.kedr-lvlask h2{margin:0 0 6px;font-size:22px}.kedr-lvlask p{margin:0 0 16px;font-size:14px;line-height:1.45;color:#555}
+.kedr-lvlask button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;margin-top:8px;padding:12px 16px;border:1.5px solid #d6d6d0;border-radius:10px;font-size:16px;font-weight:600}.kedr-lvlask button:hover,.kedr-lvlask button.on{border-color:#1f6f4a;background:#eef5f0}.kedr-lvlask button:focus-visible{outline:2px solid #1f6f4a;outline-offset:2px}.kedr-lvlask small{display:block;font-weight:400;font-size:13px;color:#666;margin-top:2px}`;
+  document.head.appendChild(css);
+  const bar = document.querySelector('header.bar'), mode = bar && bar.querySelector('.kedr-mode'); if (!mode) return;
+  const b = document.createElement('button'); b.className = 'kedr-lvl'; b.title = 'Your IB level. Click to change'; mode.after(b);
+  const paint = () => { const l = cur(); b.textContent = l === 'SL' || l === 'HL' ? l : 'SL / HL'; };
+  function ask(){
+    if (document.querySelector('.kedr-lvlask')) return;
+    const d = document.createElement('div'); d.className = 'kedr-lvlask'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); const l = cur();
+    d.innerHTML = `<div class="box"><h2>Which level are you taking?</h2><p>You can change this at any time at the top of the page.</p>
+      <button data-l="SL" class="${l==='SL'?'on':''}">SL<small>Standard Level</small></button><button data-l="HL" class="${l==='HL'?'on':''}">HL<small>Higher Level</small></button><button data-l="?" class="${l==='?'?'on':''}">Not sure yet</button></div>`;
+    const done = v => { mem = v; try { localStorage.setItem('kedr-level', JSON.stringify(v)); } catch(e){} d.remove(); removeEventListener('keydown', key); paint(); };
+    const key = e => { if (e.key === 'Escape') done(cur() || '?'); };
+    d.onclick = e => { const t = e.target.closest('[data-l]'); if (t) done(t.dataset.l); else if (e.target === d) done(cur() || '?'); };
+    addEventListener('keydown', key); document.body.appendChild(d); (d.querySelector('.on') || d.querySelector('button')).focus();
+  }
+  b.onclick = ask; paint();
+  addEventListener('kedr-level', () => { mem = null; paint(); wait(); });
+  // ждём, пока закроется комикс или окно входа, и только потом спрашиваем
+  let quiet = 0, timer = null;
+  function wait(){ clearInterval(timer); quiet = 0; timer = setInterval(() => {
+    if (cur()) { clearInterval(timer); paint(); return; }
+    const busy = document.querySelector('.comic, .kedr-dlg, #kedr-nudge') || document.documentElement.classList.contains('kedr-locked');
+    quiet = busy ? 0 : quiet + 1; if (quiet >= 4) { clearInterval(timer); ask(); } }, 500); }
+  wait();
+}
 function start(){
   toggle();
-  if (MODE !== 'ege') return;
+  if (MODE !== 'ege') { levels(); return; }
   document.documentElement.lang = 'ru';
   walk(document.body);
   new MutationObserver(ms => { for (const m of ms){ if (m.type === 'characterData') walk(m.target); else m.addedNodes.forEach(walk); } })
