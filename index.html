@@ -367,7 +367,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="kedr-auth.js?v=20261222b"></script>
-<script src="course.js?v=20261222d"></script>
+<script src="course.js?v=20261222e"></script>
 <script src="cards/ru/T04_problems.js?v=20261130b"></script>
 <script src="home.js?v=20261222c"></script>
 <script src="feedback.js?v=20261118b"></script>
@@ -807,7 +807,8 @@ function show(id){
   window.scrollTo(0,0);
 }
 const HOME = window.KedrHome({ K, order, seenMap: () => seen, solvedMap: () => solved, P, T, lbl, UNITS, unitOfId: id => T[id] ? unitOf(T[id]) : P[id] ? unitOf(T[home(P[id]).card]) : null, setUnit });
-const route = () => { let id = (location.hash.replace(/^#\/?/,'') || ''); try { id = decodeURIComponent(id); } catch(e) {} id = id.toUpperCase().replace(/^E(\d\.)/, 'Э$1');   // #Э2.9 и #E2.9 — номер ЕГЭ-задачи if (BYLBL[id]) id = BYLBL[id];
+const route = () => { let id = (location.hash.replace(/^#\/?/,'') || ''); try { id = decodeURIComponent(id); } catch(e) {} id = id.toUpperCase().replace(/^E(\d\.)/, 'Э$1');   // #Э2.9 и #E2.9 — номер ЕГЭ-задачи
+  if (BYLBL[id]) id = BYLBL[id];
   if (id === 'RESET') { if (!confirm('Start again from zero? This erases your solved problems and your cedar in this browser.')) { location.hash = '#home'; return; }   // 22.12.2026: сначала спросить
     try { ['kedr-seen','kedr-solved','kedr-planted','kedr-welcomed','kedr-welcomed-ege','kedr-last-stage','kedr-heard','kedr-rating','kedr-last'].forEach(k => localStorage.removeItem(k)); } catch(e) {}
     seen = {}; solved = {}; location.hash = '#home'; return; }
