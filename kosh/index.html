@@ -150,7 +150,7 @@ class Grp extends Frame{constructor(id,x,y,z,r,rad){super(new THREE.Matrix4().ma
     const ao=(a,b)=>{for(const s of[1,-1]){if(o.ao&&o.ao!==s)continue;for(const[Y,q]of[[y+.018,.42],[y+h-.012,.3]])hz?this.shade(l,Y,a,c+s*t/2,b,c+s*t/2,0,s,.5,q):this.shade(l,Y,c+s*t/2,a,c+s*t/2,b,s,0,.5,q)}};
     const pl=(a,b,k)=>this.plan[f].push([hz?a:c-t/2,hz?c-t/2:a,hz?b:c+t/2,hz?c+t/2:b,k]);
     let p=A;for(const[a,b,k]of[...ops].sort((q,w)=>q[0]-w[0])){bx(m,p,a,y,y+h);bl(p,a,y,y+h);ao(p,a);pl(p,a,0);p=b;
-      const K={win:[.9,2.35],pan:[.06,2.5],door:[0,2.1],gdoor:[0,2.5],open:[0,2.4],pass:[1.0,2.1]}[k],s=y+K[0],e=y+K[1];bx(m,a,b,y,s);bx(m,a,b,e,y+h);if(k!=='open')pl(a,b,k==='win'||k==='pan'||k==='pass'?1:2);
+      if(k!=='open')(this.things??=[]).push(hz?[k,a,c-t/2-.05,b,c+t/2+.05,y,y+2.5]:[k,c-t/2-.05,a,c+t/2+.05,b,y,y+2.5]);const K={win:[.9,2.35],pan:[.06,2.5],door:[0,2.1],gdoor:[0,2.5],open:[0,2.4],pass:[1.0,2.1]}[k],s=y+K[0],e=y+K[1];bx(m,a,b,y,s);bx(m,a,b,e,y+h);if(k!=='open')pl(a,b,k==='win'||k==='pan'||k==='pass'?1:2);
       if(K[0]){bl(a,b,y,y+2.5);if(k!=='open')ao(a,b)}
       const F=.06,ft=k==='door'?t+.05:Math.min(t,.14);const fm=k==='door'?'wood':'dark';
       if(k!=='open'){bx(fm,a,a+F,s,e,ft);bx(fm,b-F,b,s,e,ft);bx(fm,a,b,e-F,e,ft);if(K[0])bx(k==='pass'?'steel':fm,a,b,s,s+F*(k==='pass'?.7:1),k==='pass'?t+.2:ft)}
@@ -189,7 +189,7 @@ const F={
  night(f,l){f.box(l,'oak',-.2,.12,-.18,.2,.48,.18);f.cyl(l,'dark',0,.48,0,.05,.18,.02,8);f.cyl(l,'lamp',0,.64,0,.13,.17,.09)}
 };
 // поставить мебель в прямоугольник (локальные метры) лицом в сторону dir
-function put(G,l,k,x0,z0,x1,z1,y,dir='s',...a){const w=x1-x0,d=z1-z0,sw=dir==='e'||dir==='w',f=G.sub((x0+x1)/2,y,(z0+z1)/2,R[dir]),W=sw?d:w,D=sw?w:d;F[k](f,l,...({chair:a,wc:a,stool:a,washer:a,boiler:a,plant:a,night:a,stove:a}[k]||[W,D,...a]));
+function put(G,l,k,x0,z0,x1,z1,y,dir='s',...a){(G.things??=[]).push([k,x0,z0,x1,z1,y,y+({shelf:2.05,fridge:2.1,shower:2.2,lockers:1.95,boiler:2,bed:1.1,sink:2,plant:1.4}[k]||1.12)]);const w=x1-x0,d=z1-z0,sw=dir==='e'||dir==='w',f=G.sub((x0+x1)/2,y,(z0+z1)/2,R[dir]),W=sw?d:w,D=sw?w:d;F[k](f,l,...({chair:a,wc:a,stool:a,washer:a,boiler:a,plant:a,night:a,stove:a}[k]||[W,D,...a]));
   G.foot(l,x0,z0,x1,z1,y,{chair:.9,stool:.75,shelf:2,fridge:2,shower:2,lockers:1.9,boiler:2}[k]||.85,k!=='chair'&&k!=='stool');return f}
 function lampAt(G,l,x,y,z,cord=.7,r=.17){G.cyl(l,'dark',x,y-cord,z,.008,cord,.008,5);G.cyl(l,'dark',x,y-cord-.02,z,r,.13,.05,16);G.cyl(l,'lamp',x,y-cord-.05,z,r*.75,.035,r*.75,14);const p=V(x,y-cord-.2,z).applyMatrix4(G.m);lamps.push(p)}
 function sconce(G,l,x,y,z,nx,nz){G.box(l,'dark',x-.05,y,z-.05,x+.05,y+.26,z+.05);G.box(l,'lamp',x-.035,y-.02,z-.035,x+.035,y,z+.035);G.box(l,'lamp',x-.035,y+.26,z-.035,x+.035,y+.28,z+.035)}
@@ -445,7 +445,7 @@ const small=r=>{const q=r.rects[0];return(q[2]-q[0])*(q[3]-q[1])<7.7};
 function goRoom(r){const[x,z,y,l]=spot(r);blink(()=>{stand(x,z,y,l);if(small(r))me.tp=me.pit=-.42})}
 const outs=[['Парковка у входа',[909,755],[1010,560]],['Крыльцо корпуса',[1047,606],[1047,560]],['Дворовая сторона',[850,420],[1000,420]],['У домиков 1–4',[660,505],[520,420]],['У домиков 7–9',[1330,545],[1440,480]],['У бани',[1035,735],[1087,680]]];
 function goOut(o){const p=S(...o[1]),q=S(...o[2]);blink(()=>{const f=free(...p,0)||p;stand(f[0],f[1],0,q)})}
-function setMode(m){mode=m;for(const l in layers)layers[l].visible=true;if(m==='map')applyCut(cut);$('mMap').setAttribute('aria-pressed',m==='map');$('mWalk').setAttribute('aria-pressed',m==='walk');$('cut').hidden=m!=='map';$('mini').hidden=m!=='walk';$('joy').hidden=!(m==='walk'&&touch);$('labels').hidden=m!=='map';cam.near=m==='map'?1:.08;
+function setMode(m){mode=m;document.body.classList.toggle('walk',m==='walk');for(const l in layers)layers[l].visible=true;if(m==='map')applyCut(cut);$('mMap').setAttribute('aria-pressed',m==='map');$('mWalk').setAttribute('aria-pressed',m==='walk');$('cut').hidden=m!=='map';$('mini').hidden=m!=='walk';$('joy').hidden=!(m==='walk'&&touch);$('labels').hidden=m!=='map';cam.near=m==='map'?1:.08;
  if(m==='walk'){hint(touch?'Джойстик — идти, палец по экрану — смотреть, касание пола — дойти':'W A S D или стрелки — идти, тяните мышью — смотреть, щелчок по полу — дойти',7000);if(innerWidth<=1250)menu(false)}else hint(touch?'Палец — вращать, два — приблизить. Нажмите на подпись, чтобы войти':'Тяните — вращать, правая кнопка — сдвигать, колесо — приблизить. Нажмите на подпись, чтобы войти',7000);tick2()}
 function applyCut(c){cut=c;layers.roof.visible=c===0;layers.f2.visible=c!==1;for(const b of $('cut').children)b.setAttribute('aria-pressed',+b.dataset.c===c);ren.shadowMap.needsUpdate=true;labels()}
 let ht;function hint(t,ms){$('hint').textContent=t;$('hint').style.opacity=1;clearTimeout(ht);ht=setTimeout(()=>$('hint').style.opacity=0,ms)}
@@ -473,7 +473,7 @@ mc.onclick=e=>{const b=mc.getBoundingClientRect(),a=(e.clientX-b.left-mv.ox)/mv.
  else{for(const g of cabins.concat(MB)){const[u,v]=g.loc(a,c),r=rooms.find(r=>r.G===g&&r.floor===1&&inR(r,u,v));if(r)return goRoom(r)}const p=free(a,c,0)||[a,c];blink(()=>{const Y=me.yaw;stand(...p,0,[0,0]);me.yaw=me.ty=Y})}};
 
 /* ---------- управление ---------- */
-const keys={};addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.target!==document.body&&e.target!==cv&&!/^(Key|Arrow)/.test(e.code))return;keys[e.code]=1;if(/Arrow|Space/.test(e.code)&&mode==='walk'){e.preventDefault()}if(e.code==='Escape'&&mode==='walk')setMode('map')});addEventListener('keyup',e=>delete keys[e.code]);addEventListener('blur',()=>{for(const k in keys)delete keys[k]});
+const keys={};addEventListener('keydown',e=>{if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName))return;if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.target!==document.body&&e.target!==cv&&!/^(Key|Arrow)/.test(e.code))return;keys[e.code]=1;if(/Arrow|Space/.test(e.code)&&mode==='walk'){e.preventDefault()}if(e.code==='Escape'&&mode==='walk')setMode('map')});addEventListener('keyup',e=>delete keys[e.code]);addEventListener('blur',()=>{for(const k in keys)delete keys[k]});
 const P=new Map;let moved=0,pin=0,mid=null;cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('pointerdown',e=>{cv.focus({preventScroll:true});cv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY,e.button||e.shiftKey?2:0]);if(P.size===1)moved=0;pin=0;mid=null});
 function pan(dx,dy){const k=orbT.d*.0011,c=Math.cos(orbT.th),s=Math.sin(orbT.th);orbT.t.x=Math.max(-60,Math.min(60,orbT.t.x-(dx*c+dy*s)*k));orbT.t.z=Math.max(-50,Math.min(14,orbT.t.z-(-dx*s+dy*c)*k))}
@@ -484,7 +484,7 @@ cv.addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p)return;co
 const up=e=>{const had=P.delete(e.pointerId);pin=0;mid=null;if(had&&e.type==='pointerup'&&moved<8&&!P.size)tap(e)};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();if(mode==='map')orbT.d=Math.max(12,Math.min(170,orbT.d*Math.exp(Math.max(-60,Math.min(60,e.deltaY))*(e.ctrlKey?.012:.0022))));else step(-Math.sign(e.deltaY)*.12,0)},{passive:false});
 const ray=new THREE.Raycaster,mark=new THREE.Mesh(new THREE.RingGeometry(.2,.27,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#fff',transparent:true,depthWrite:false}));mark.visible=false;sc.add(mark);
-function tap(e){ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);const H=ray.intersectObjects(Object.values(layers).filter(l=>l.visible),true).find(h=>h.object.userData.m&&h.object.userData.m!=='ao'&&h.object.userData.m!=='glass'),q=ray.ray,t=q.direction.y<-.001?-q.origin.y/q.direction.y:1e9,p=H&&H.distance<t?H.point:t<1e8?q.at(t,V(0,0,0)):null;if(!p)return;
+function tap(e){if(window.koshPick&&koshPick(e))return;ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);const H=ray.intersectObjects(Object.values(layers).filter(l=>l.visible),true).find(h=>h.object.userData.m&&h.object.userData.m!=='ao'&&h.object.userData.m!=='glass'),q=ray.ray,t=q.direction.y<-.001?-q.origin.y/q.direction.y:1e9,p=H&&H.distance<t?H.point:t<1e8?q.at(t,V(0,0,0)):null;if(!p)return;
  if(mode==='map'){orbT.t.set(Math.max(-60,Math.min(60,p.x)),Math.max(0,p.y*.6),Math.max(-50,Math.min(14,p.z)));orbT.d=Math.max(18,orbT.d*.62);return}
  let gx=p.x,gz=p.z;const dx=gx-me.x,dz=gz-me.z,d=Math.hypot(dx,dz),m=Math.min(1,25/d);if(d<.1)return;me.goal=[me.x+dx*m,me.z+dz*m,0];mark.position.set(me.goal[0],ground(me.goal[0],me.goal[1],Math.max(me.y,p.y))+.03,me.goal[1]);mark.visible=true}
 const joy=$('joy'),jk=joy.firstElementChild,J=[0,0];joy.addEventListener('pointerdown',e=>{joy.setPointerCapture(e.pointerId);jm(e)});const jm=e=>{const b=joy.getBoundingClientRect();let x=(e.clientX-b.left-b.width/2)/44,y=(e.clientY-b.top-b.height/2)/44,l=Math.hypot(x,y);if(l>1){x/=l;y/=l}J[0]=x;J[1]=-y;jk.style.transform=`translate(${x*34}px,${y*34}px)`};joy.addEventListener('pointermove',e=>{if(joy.hasPointerCapture(e.pointerId))jm(e)});for(const t of['pointerup','pointercancel'])joy.addEventListener(t,()=>{J[0]=J[1]=0;jk.style.transform=''});
@@ -506,7 +506,7 @@ let tk=0;function update(dt){const e=calm?1:1-Math.exp(-dt*4.5);
   let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)+J[1],s=(keys.KeyD?1:0)-(keys.KeyA?1:0)+J[0],L=Math.hypot(f,s),v=(here?2.3:3.6)*(keys.ShiftLeft||keys.ShiftRight?2:1);if(L>.05){me.goal=null;const q=v*dt/Math.max(1,L);step(f*q,s*q)}
   else if(me.goal){const dx=me.goal[0]-me.x,dz=me.goal[1]-me.z,d=Math.hypot(dx,dz),m=Math.min(d,v*1.25*dt);if(d<.08)me.goal=null;else{const r=go(dx/d*m,dz/d*m);me.goal&&(r<m*.25?(me.goal[2]+=dt)>.35&&(me.goal=null):me.goal[2]=0)}}
   mark.visible=!!me.goal;cam.position.set(me.x,(update.y=update.y===undefined||Math.abs(update.y-me.y)>1?me.y:update.y+(me.y-update.y)*(1-Math.exp(-dt*14)))+EYE,me.z);cam.rotation.set(me.pit,me.yaw,0,'YXZ')}
- const off=mode==='map'&&!nav.hidden&&innerWidth>900?-147:0;if(off!==update.off){update.off=off;off?cam.setViewOffset(innerWidth,innerHeight,off,0,innerWidth,innerHeight):cam.clearViewOffset()}cam.updateProjectionMatrix();sky.position.copy(cam.position);
+ const off=mode==='map'&&!nav.hidden&&innerWidth>900?-147:0;if(off!==update.off){update.off=off;off?cam.setViewOffset(innerWidth,innerHeight,off,0,innerWidth,innerHeight):cam.clearViewOffset()}cam.updateProjectionMatrix();sky.position.copy(cam.position);window.koshPin&&koshPin();
  for(const d of doors){const w=mode==='walk'&&Math.abs(d.y-me.y)<1.6?Math.hypot(d.x-me.x,d.z-me.z):99,o=w<1.75?1:0;if(o&&d.o<.02)d.s=((me.x-d.x)*d.nx+(me.z-d.z)*d.nz)>0?1:-1;d.o+=(o-d.o)*(1-Math.exp(-dt*7));d.g.rotation.y=d.base+d.o*1.62*d.s*d.d*(d.hz?1:-1)}
  // четыре ближайших светильника
  if(mode==='walk'){const near=lamps.map(p=>[p,Math.hypot(p.x-me.x,p.z-me.z)+(p.y<me.y||p.y>me.y+4?99:0)]).sort((a,b)=>a[1]-b[1]).slice(0,4).filter(q=>q[1]<9).map(q=>q[0]);for(const q of pts){const keep=near.includes(q.at);if(!keep){q.p.intensity-=dt*4;if(q.p.intensity<=0){q.p.intensity=0;q.at=near.find(n=>!pts.some(o=>o.at===n))||null;if(q.at)q.p.position.copy(q.at)}}else q.p.intensity+=(lampK-q.p.intensity)*(1-Math.exp(-dt*6))}}else for(const q of pts){q.p.intensity=0;q.at=null}
@@ -517,4 +517,5 @@ const hot=self.claude?.hot;hot?.snapshot?.(()=>({mode,cut,eve,win,me:[me.x,me.y,
 const start=d=>{if(d?.eve)$('eve').click();if(d?.win)$('win').click();if(d?.mode==='walk'&&d.me){[me.x,me.y,me.z]=d.me;me.yaw=me.ty=d.me[3];setMode('walk')}$('fade').style.opacity=0;requestAnimationFrame(frame)};
 hot?.ready?hot.ready(start):start(hot?.data);
 </script>
+<script src="feedback.js?v=20261222a"></script>
 </body></html>
