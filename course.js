@@ -73,6 +73,7 @@ window.KEDR = {
       title: "Newton's Laws and Free-Body Diagrams",
       file: "cards/A2.1/index.html",
       after: ["T03"],
+      stub: true,
       anchors: [
         { id: "newtons-laws", title: "Newton's three laws" },
         { id: "third-law-pairs", title: "Third-law pairs" },
@@ -90,6 +91,7 @@ window.KEDR = {
       title: "The Forces",
       file: "cards/A2.2/index.html",
       after: ["A2.1"],
+      stub: true,
       anchors: [
         { id: "friction", title: "Friction" },
         { id: "hooke", title: "Springs: Hooke's law" },
@@ -103,6 +105,7 @@ window.KEDR = {
       title: "Momentum and Impulse",
       file: "cards/A2.3/index.html",
       after: ["A2.1"],
+      stub: true,
       anchors: [
         { id: "momentum", title: "Momentum p = mv" },
         { id: "impulse", title: "Impulse J = FΔt = Δp" },
@@ -117,6 +120,7 @@ window.KEDR = {
       title: "Collisions and Explosions",
       file: "cards/A2.4/index.html",
       after: ["A2.3"],
+      stub: true,
       anchors: [
         { id: "conservation-1d", title: "Conservation of momentum" },
         { id: "explosions", title: "Explosions and recoil" },
@@ -145,6 +149,7 @@ window.KEDR = {
       title: "Centripetal Force",
       file: "cards/A2.5/index.html",
       after: ["T05", "A2.1"],
+      stub: true,
       anchors: [
         { id: "what-provides", title: "What provides it" },
         { id: "f-mv2r", title: "F = mv²/r = mω²r" },
@@ -159,6 +164,7 @@ window.KEDR = {
       title: "Work",
       file: "cards/A3.1/index.html",
       after: ["A2.1"],
+      stub: true,
       anchors: [
         { id: "work-fs-cos", title: "Work W = Fs cos θ" },
         { id: "work-area", title: "Work as an area" },
@@ -171,6 +177,7 @@ window.KEDR = {
       title: "Energy Stores",
       file: "cards/A3.2/index.html",
       after: ["A3.1"],
+      stub: true,
       anchors: [
         { id: "kinetic", title: "Kinetic energy" },
         { id: "gravitational", title: "Gravitational potential energy" },
@@ -183,6 +190,7 @@ window.KEDR = {
       title: "Conservation of Energy",
       file: "cards/A3.3/index.html",
       after: ["A3.2"],
+      stub: true,
       anchors: [
         { id: "conservation", title: "Mechanical energy conserved" },
         { id: "with-losses", title: "With friction and drag" },
@@ -194,6 +202,7 @@ window.KEDR = {
       title: "Power and Efficiency",
       file: "cards/A3.4/index.html",
       after: ["A3.1"],
+      stub: true,
       anchors: [
         { id: "power", title: "Power P = W/t" },
         { id: "p-fv", title: "P = Fv" },
@@ -208,6 +217,7 @@ window.KEDR = {
       title: "Particles and Density",
       file: "cards/B1.1/index.html",
       after: [],
+      stub: true,
       anchors: [
         { id: "states-of-matter", title: "Solids, liquids, gases" },
         { id: "density", title: "Density ρ = m/V" },
@@ -219,6 +229,7 @@ window.KEDR = {
       title: "Temperature and Internal Energy",
       file: "cards/B1.2/index.html",
       after: ["B1.1"],
+      stub: true,
       anchors: [
         { id: "kelvin-celsius", title: "Kelvin and Celsius" },
         { id: "ek-kt", title: "Average kinetic energy: 3/2·kT" },
@@ -232,6 +243,7 @@ window.KEDR = {
       title: "Specific Heat Capacity",
       file: "cards/B1.3/index.html",
       after: ["B1.2"],
+      stub: true,
       anchors: [
         { id: "q-mc-dt", title: "Q = mcΔT" },
         { id: "heating-with-power", title: "Heating with a power P" },
@@ -245,6 +257,7 @@ window.KEDR = {
       title: "Phase Change and Latent Heat",
       file: "cards/B1.4/index.html",
       after: ["B1.3"],
+      stub: true,
       anchors: [
         { id: "phase-change-molecular", title: "Why T stays constant" },
         { id: "q-ml", title: "Q = mL" },
@@ -258,6 +271,7 @@ window.KEDR = {
       title: "Conduction and Convection",
       file: "cards/B1.5/index.html",
       after: ["B1.2"],
+      stub: true,
       anchors: [
         { id: "conduction-mechanism", title: "How conduction works" },
         { id: "fourier-law", title: "Rate: kAΔT/Δx" },
@@ -270,6 +284,7 @@ window.KEDR = {
       title: "Thermal Radiation",
       file: "cards/B1.6/index.html",
       after: ["B1.2"],
+      stub: true,
       anchors: [
         { id: "black-body", title: "Radiation and black bodies" },
         { id: "stefan-boltzmann", title: "Stefan–Boltzmann law" },
@@ -922,12 +937,12 @@ window.KEDR = {
       anchors: ["T03#acceleration-definition"],
       buildsOn: ["P42"], leadsTo: ["P106", "P123", "P44"],
       concept: "Same definition across wildly different scales; acceleration while slowing down",
-      images: [], keyInfo: "Find the size of the average acceleration → find |a|\nspeeding up or slowing down → find which\nfrom 0.60 m/s to 1.2 m/s → u, v\nover one minute → Δt = 1 min\nstarts from rest → u = 0\n2.0·10⁷ m/s → v\n4.0 ns → Δt\nslows from 90 m/s to 30 m/s → u, v\nover 20 minutes → Δt",
-      statement: "Find the size of the average acceleration in each case, and say whether the body is speeding up or slowing down.\n(a) A man walking to the bus stop notices the time and picks up his pace from 0.60 m/s to 1.2 m/s over one minute.\n(b) In a hospital X-ray tube, an electron starts from rest and reaches 2.0·10⁷ m/s in 4.0 ns.\n(c) An airliner on its approach to the airport slows from 90 m/s to 30 m/s over 20 minutes.",
-      solution: "The same recipe three times, always with the time in seconds:\na = Δv/Δt, where Δv = v − u\n(a) Δv = 1.2 − 0.60 = 0.60 m/s\nΔt = 1 min = 60 s\na = 0.60/60 = 0.010 m/s² — speeding up.\n(b) Δv = 2.0·10⁷ m/s\nΔt = 4.0 **n**s = 4.0·10⁻⁹ s (n = nano = 10⁻⁹ — the prefix table is in M01, section 7)\na = (2.0·10⁷) ÷ (4.0·10⁻⁹) = 5.0·10¹⁵ m/s² — speeding up.\n(c) Δv = 30 − 90 = −60 m/s: the speed went down by 60 m/s.\nΔt = 20 min = 20·60 s = 1200 s\n|a| = 60/1200 = 0.050 m/s² — slowing down: the acceleration points against the motion.",
+      images: [], keyInfo: "Find the size of the average acceleration → find |a|\nspeeding up or slowing down → find which\nfrom 0.60 m/s to 1.2 m/s → u, v\nover one minute → Δt = 1 min\nstarts from rest → u = 0\n2.0·10⁷ m/s → v\n4.0 ns → Δt\nslows from 90 m/s to 70 m/s → u, v\nover 400 s → Δt",
+      statement: "Find the size of the average acceleration in each case, and say whether the body is speeding up or slowing down.\n(a) A man walking to the bus stop notices the time and picks up his pace from 0.60 m/s to 1.2 m/s over one minute.\n(b) In a hospital X-ray tube, an electron starts from rest and reaches 2.0·10⁷ m/s in 4.0 ns.\n(c) An airliner on its approach to the airport slows from 90 m/s to 70 m/s over 400 s.",
+      solution: "The same recipe three times, always with the time in seconds:\na = Δv/Δt, where Δv = v − u\n(a) Δv = 1.2 − 0.60 = 0.60 m/s\nΔt = 1 min = 60 s\na = 0.60/60 = 0.010 m/s² — speeding up.\n(b) Δv = 2.0·10⁷ m/s\nΔt = 4.0 **n**s = 4.0·10⁻⁹ s (n = nano = 10⁻⁹ — the prefix table is in M01, section 7)\na = (2.0·10⁷) ÷ (4.0·10⁻⁹) = 5.0·10¹⁵ m/s² — speeding up.\n(c) Δv = 70 − 90 = −20 m/s: the speed went down by 20 m/s.\nΔt = 400 s\n|a| = 20/400 = 0.050 m/s² — slowing down: the acceleration points against the motion.",
       answer: "(a) |a| = |Δv|/Δt = 0.010 m/s², speeding up\n(b) |a| = 5.0·10¹⁵ m/s², speeding up\n(c) |a| = 0.050 m/s², slowing down",
       meaning: "Read each number as the card does — speed gained or lost every second. The walker adds one centimetre per second, every second. The airliner sheds five centimetres per second, every second — so slowly that nobody on board feels it. The electron gains five thousand million million metres per second, every second. One definition covers all three; only the powers of ten change.",
-      whatIf: "What if, in (c), the pilot had to lose the same 60 m/s in one minute instead of twenty — what would the acceleration be? Twenty times larger, 1.0 m/s² — now the passengers would feel themselves pressed into their seat belts. Same Δv, different Δt, a completely different flight."
+      whatIf: "What if, in (c), the pilot had to lose the same 20 m/s in 20 s instead of 400 s — what would the acceleration be? Twenty times larger, 1.0 m/s² — now the passengers would feel themselves pressed into their seat belts. Same Δv, different Δt, a completely different flight."
     },
     {
       id: "P44", status: "draft", difficulty: 2, linkLevel: "point",
@@ -1330,24 +1345,24 @@ window.KEDR = {
       anchors: ["T04#vertical-motion"],
       buildsOn: ["P68", "P76"], leadsTo: ["P78"],
       concept: "Symmetry of vertical motion: a ball thrown up returns to the start with the same speed, downwards",
-      images: [], sketch: "cards/sketches/P77.svg", keyInfo: "At the same moment → same t = 0\nthrows a ball straight up at 20 m/s → u_1 = 20 m/s up\nstraight down at 20 m/s → u_2 = 20 m/s down\nTake g = 10 m/s² → g\nHow much later → find Δt\nyou are not told the height of the balcony → h unknown",
-      statement: "Two friends stand on the same balcony. At the same moment one throws a ball straight up at 20 m/s and the other throws an identical ball straight down at 20 m/s. Take g = 10 m/s².\nHow much later than the second ball does the first ball land? Notice that you are not told the height of the balcony.",
-      solution: "Follow the first ball. It rises until its velocity is zero:\nt_up = u_1/g = 20/10 = 2.0 s\nComing down, it needs another 2.0 s to get back to the balcony — and there it moves at 20 m/s downwards, exactly like the second ball when it was thrown.\nFrom that moment the two balls do exactly the same thing, so they need the same time to reach the ground, whatever the height.\nThe difference is the extra trip up and back:\nΔt = 2u_1/g = 2·20/10 = 4.0 s",
-      answer: "Δt = 2u_1/g = 4.0 s, whatever the height of the balcony",
-      meaning: "The height is not given because it does not matter. The two motions are identical from the balcony down, and the only difference is the 4.0 s detour the first ball makes. In formula form the gap is 2u/g.",
-      whatIf: "What if both balls were thrown at 30 m/s instead — how big would the gap be? Δt = 2·30/10 = 6.0 s. The gap grows in proportion to the throwing speed."
+      images: [], sketch: "cards/sketches/P77.svg", keyInfo: "At the same moment → same t = 0\nthrows a ball straight up at 20 m/s → u_1 = 20 m/s up\nstraight down at 20 m/s → u_2 = 20 m/s down\nTake g = 9.8 m/s² → g\nHow much later → find Δt\nyou are not told the height of the balcony → h unknown",
+      statement: "Two friends stand on the same balcony. At the same moment one throws a ball straight up at 20 m/s and the other throws an identical ball straight down at 20 m/s. Take g = 9.8 m/s².\nHow much later than the second ball does the first ball land? Notice that you are not told the height of the balcony.",
+      solution: "Follow the first ball. It rises until its velocity is zero:\nt_up = u_1/g = 20/9.8 ≈ 2.04 s\nComing down, it needs another 2.04 s to get back to the balcony — and there it moves at 20 m/s downwards, exactly like the second ball when it was thrown.\nFrom that moment the two balls do exactly the same thing, so they need the same time to reach the ground, whatever the height.\nThe difference is the extra trip up and back:\nΔt = 2u_1/g = 2·20/9.8 ≈ 4.1 s",
+      answer: "Δt = 2u_1/g ≈ 4.1 s, whatever the height of the balcony",
+      meaning: "The height is not given because it does not matter. The two motions are identical from the balcony down, and the only difference is the 4.1 s detour the first ball makes. In formula form the gap is 2u/g.",
+      whatIf: "What if both balls were thrown at 30 m/s instead — how big would the gap be? Δt = 2·30/9.8 ≈ 6.1 s. The gap grows in proportion to the throwing speed."
     },
     {
       id: "P78", status: "draft", difficulty: 2, linkLevel: "point",
       anchors: ["T04#vertical-motion"],
       buildsOn: ["P67", "P77"], leadsTo: ["P140", "P79", "P82", "P87", "P91"],
       concept: "One equation for the whole flight — up, top, down past the start — with a negative displacement",
-      images: [], sketch: "cards/sketches/P78.svg", keyInfo: "throws a stone straight up at 20 m/s → u_y = +20 m/s\nhits the sea 6.0 s after leaving her hand → t\nTake g = 10 m/s² → g\npoint the y-axis up → + up\nwith the origin at her hand → y = 0 at the hand\nHow high is her hand above the sea → find h\nHow fast is the stone moving when it hits the water → find |v_y|",
-      statement: "A walker standing on the edge of a sea cliff throws a stone straight up at 20 m/s, a little out from the edge so that on the way down it misses the cliff. The stone hits the sea 6.0 s after leaving her hand. Take g = 10 m/s² and point the y-axis up, with the origin at her hand.\n(a) How high is her hand above the sea?\n(b) How fast is the stone moving when it hits the water?",
-      solution: "u_y = +20 m/s, a_y = −g = −10 m/s², t = 6.0 s.\n(a) S_y = u_y·t + a_y·t²/2 = 20·6.0 − 10·6.0²/2 = 120 − 180 = −60 m\nThe stone ends 60 m below her hand:\nh = 60 m\n(b) v_y = u_y + a_y·t = 20 − 10·6.0 = −40 m/s — 40 m/s downwards.",
-      answer: "(a) h = −S_y = 60 m\n(b) |v_y| = 40 m/s, downwards",
+      images: [], sketch: "cards/sketches/P78.svg", keyInfo: "throws a stone straight up at 20 m/s → u_y = +20 m/s\nhits the sea 6.0 s after leaving her hand → t\nTake g = 9.8 m/s² → g\npoint the y-axis up → + up\nwith the origin at her hand → y = 0 at the hand\nHow high is her hand above the sea → find h\nHow fast is the stone moving when it hits the water → find |v_y|",
+      statement: "A walker standing on the edge of a sea cliff throws a stone straight up at 20 m/s, a little out from the edge so that on the way down it misses the cliff. The stone hits the sea 6.0 s after leaving her hand. Take g = 9.8 m/s² and point the y-axis up, with the origin at her hand.\n(a) How high is her hand above the sea?\n(b) How fast is the stone moving when it hits the water?",
+      solution: "u_y = +20 m/s, a_y = −g = −9.8 m/s², t = 6.0 s.\n(a) S_y = u_y·t + a_y·t²/2 = 20·6.0 − 9.8·6.0²/2 = 120 − 176.4 ≈ −56 m\nThe stone ends 56 m below her hand:\nh ≈ 56 m\n(b) v_y = u_y + a_y·t = 20 − 9.8·6.0 ≈ −39 m/s — 39 m/s downwards.",
+      answer: "(a) h = −S_y ≈ 56 m\n(b) |v_y| ≈ 39 m/s, downwards",
       meaning: "We never split the trip into \"up\" and \"down\". The formula went through the top of the flight and past the starting point without noticing them, because the acceleration never changed. The minus signs carried the whole story.",
-      whatIf: "What if you asked where the stone was at t = 4.0 s? S_y = 80 − 80 = 0: back at her hand, moving down at 20 m/s (the symmetry from P77). The remaining 2.0 s cover the 60 m of cliff."
+      whatIf: "What if you asked when the stone passes her hand again? S_y = 0 gives t = 2u_y/g = 40/9.8 ≈ 4.1 s: back at her hand, moving down at 20 m/s (the symmetry from P77). The remaining 1.9 s cover the 56 m of cliff."
     },
     {
       id: "P79", status: "draft", difficulty: 2, linkLevel: "point",
@@ -1450,12 +1465,12 @@ window.KEDR = {
       anchors: ["T04#independent-motions"],
       buildsOn: ["P78", "P86"], leadsTo: ["P88"],
       concept: "Working backwards: launch velocity from landing point and flight time",
-      images: [], sketch: "cards/sketches/P87.svg", keyInfo: "from ground level → y = 0 at launch\nThe roof is 150 m high → h\nits edge is 200 m away horizontally → d\nlands on the edge of the roof 8.0 s after launch → t\nTake g = 10 m/s² → g\nignore air resistance → a_x = 0, a_y = −g\nFind the horizontal and vertical components of the launch velocity → find u_x, u_y\nFind the launch speed and angle → find u, α\nIs the projectile still rising or already falling → find the sign of v_y",
-      statement: "During a flood, a rescue team fires a light line-carrying projectile from ground level to the flat roof of a building where people are waiting. The roof is 150 m high and its edge is 200 m away horizontally. The projectile lands on the edge of the roof 8.0 s after launch. Take g = 10 m/s² and ignore air resistance.\n(a) Find the horizontal and vertical components of the launch velocity.\n(b) Find the launch speed and angle.\n(c) Is the projectile still rising or already falling when it lands on the roof?",
-      solution: "What is happening. Without air the motion splits into two independent parts: horizontally the speed is constant, vertically the projectile moves with acceleration g downwards. We know where it lands and when — so we can work backwards to the launch.\nWhat we know. d = 200 m, h = 150 m, t = 8.0 s, g = 10 m/s².\n(a) Horizontally — constant speed:\nd = u_x·t\nu_x = d/t = 200/8.0 = 25 m/s\nVertically — y up, from the ground:\nh = u_y·t − g·t²/2\nu_y = (h + g·t²/2)/t\nu_y = (150 + 5.0·8.0²)/8.0 = 470/8.0 ≈ 58.8 m/s\n(b) What we choose. The components are two sides of a right triangle; the launch velocity is its hypotenuse:\nu = √(u_x² + u_y²)\nu = √(25² + 58.8²) ≈ 64 m/s\ntan α = u_y/u_x = 58.8/25\nα ≈ 67° above the horizontal\n(c) What we choose. Rising or falling is decided by the sign of v_y at landing:\nv_y = u_y − g·t\nv_y = 58.8 − 10·8.0 ≈ −21 m/s\nAnswer. v_y < 0, so it is already falling. It passed its highest point at t = u_y/g ≈ 5.9 s and came down onto the roof.",
-      answer: "(a) u_x = d/t = 25 m/s, u_y = (h + g·t²/2)/t ≈ 59 m/s\n(b) u = √(u_x² + u_y²) ≈ 64 m/s at α ≈ 67°\n(c) falling: v_y ≈ −21 m/s",
-      meaning: "The team did not aim at the roof edge; they aimed far above it, at 67°. The projectile climbs to about 173 m and drops onto the roof from above. Landing on a roof needs a falling projectile, otherwise it would hit the wall.",
-      whatIf: "What if the team wanted it to land in 6.0 s instead — would it still come down onto the roof? u_x = 200/6.0 ≈ 33 m/s, u_y = (150 + 180)/6.0 = 55 m/s, and at landing v_y = 55 − 60 = −5 m/s. It only just falls onto the roof — a faster, flatter shot, close to the limit."
+      images: [], sketch: "cards/sketches/P87.svg", keyInfo: "from ground level → y = 0 at launch\nThe roof is 150 m high → h\nits edge is 200 m away horizontally → d\nlands on the edge of the roof 8.0 s after launch → t\nTake g = 9.8 m/s² → g\nignore air resistance → a_x = 0, a_y = −g\nFind the horizontal and vertical components of the launch velocity → find u_x, u_y\nFind the launch speed and angle → find u, α\nIs the projectile still rising or already falling → find the sign of v_y",
+      statement: "During a flood, a rescue team fires a light line-carrying projectile from ground level to the flat roof of a building where people are waiting. The roof is 150 m high and its edge is 200 m away horizontally. The projectile lands on the edge of the roof 8.0 s after launch. Take g = 9.8 m/s² and ignore air resistance.\n(a) Find the horizontal and vertical components of the launch velocity.\n(b) Find the launch speed and angle.\n(c) Is the projectile still rising or already falling when it lands on the roof?",
+      solution: "What is happening. Without air the motion splits into two independent parts: horizontally the speed is constant, vertically the projectile moves with acceleration g downwards. We know where it lands and when — so we can work backwards to the launch.\nWhat we know. d = 200 m, h = 150 m, t = 8.0 s, g = 9.8 m/s².\n(a) Horizontally — constant speed:\nd = u_x·t\nu_x = d/t = 200/8.0 = 25 m/s\nVertically — y up, from the ground:\nh = u_y·t − g·t²/2\nu_y = (h + g·t²/2)/t\nu_y = (150 + 4.9·8.0²)/8.0 = 463.6/8.0 ≈ 58.0 m/s\n(b) What we choose. The components are two sides of a right triangle; the launch velocity is its hypotenuse:\nu = √(u_x² + u_y²)\nu = √(25² + 58.0²) ≈ 63 m/s\ntan α = u_y/u_x = 58.0/25\nα ≈ 67° above the horizontal\n(c) What we choose. Rising or falling is decided by the sign of v_y at landing:\nv_y = u_y − g·t\nv_y = 58.0 − 9.8·8.0 ≈ −20 m/s\nAnswer. v_y < 0, so it is already falling. It passed its highest point at t = u_y/g ≈ 5.9 s and came down onto the roof.",
+      answer: "(a) u_x = d/t = 25 m/s, u_y = (h + g·t²/2)/t ≈ 58 m/s\n(b) u = √(u_x² + u_y²) ≈ 63 m/s at α ≈ 67°\n(c) falling: v_y ≈ −20 m/s",
+      meaning: "The team did not aim at the roof edge; they aimed far above it, at 67°. The projectile climbs to about 171 m and drops onto the roof from above. Landing on a roof needs a falling projectile, otherwise it would hit the wall.",
+      whatIf: "What if the team wanted it to land in 6.0 s instead — would it still come down onto the roof? u_x = 200/6.0 ≈ 33 m/s, u_y = (150 + 176.4)/6.0 ≈ 54.4 m/s, and at landing v_y = 54.4 − 58.8 ≈ −4 m/s. It only just falls onto the roof — a faster, flatter shot, close to the limit."
     },
     {
       id: "P88", status: "draft", difficulty: 3, linkLevel: "point",
@@ -1486,10 +1501,10 @@ window.KEDR = {
       anchors: ["T04#velocity-components"],
       buildsOn: ["P54", "P89"], leadsTo: ["P91"],
       concept: "vx(t) flat, vy(t) a straight line with slope −g through zero at the top; speed is smallest at the top",
-      images: [], solutionFig: "cards/solutions/P90.svg", keyInfo: "thrown from the ground → lands at launch height\nat 15 m/s → u\nwhose sine is 0.8 and cosine is 0.6 → sin α = 0.8, cos α = 0.6\nTake g = 10 m/s² → g\nignore air resistance → a_x = 0, a_y = −g\nFind ux and uy → find u_x, u_y\nSketch vx(t) and vy(t) → draw v_x(t), v_y(t)\nWhat is the ball's speed at the top of its path → find v at the top\nIs that the smallest speed → explain",
-      statement: "A ball is thrown from the ground at 15 m/s, at an angle whose sine is 0.8 and cosine is 0.6 (about 53°). Take g = 10 m/s² and ignore air resistance.\n(a) Find ux and uy.\n(b) Sketch vx(t) and vy(t) until the ball lands.\n(c) What is the ball's speed at the top of its path? Is that the smallest speed during the flight?",
-      solution: "(a) u_x = u·cos α = 15·0.6 = 9.0 m/s\nu_y = u·sin α = 15·0.8 = 12 m/s\n(b) v_x(t): a flat line at 9.0 m/s — nothing acts horizontally.\nv_y(t) = u_y − g·t: a straight line from +12 m/s with slope −10 m/s², through zero at t_top = u_y/g = 1.2 s, down to −12 m/s at 2.4 s, when the ball lands.\n(c) At the top v_y = 0, so the speed is just v_x = 9.0 m/s. At any other moment v = √(v_x² + v_y²) is bigger. So yes, the top is the slowest point.",
-      answer: "(a) u_x = u·cos α = 9.0 m/s, u_y = u·sin α = 12 m/s\n(b) v_x flat at 9.0 m/s; v_y a straight line from +12 to −12 m/s over 2.4 s\n(c) v = v_x = 9.0 m/s — the smallest speed of the flight",
+      images: [], solutionFig: "cards/solutions/P90.svg", keyInfo: "thrown from the ground → lands at launch height\nat 15 m/s → u\nwhose sine is 0.8 and cosine is 0.6 → sin α = 0.8, cos α = 0.6\nTake g = 9.8 m/s² → g\nignore air resistance → a_x = 0, a_y = −g\nFind ux and uy → find u_x, u_y\nSketch vx(t) and vy(t) → draw v_x(t), v_y(t)\nWhat is the ball's speed at the top of its path → find v at the top\nIs that the smallest speed → explain",
+      statement: "A ball is thrown from the ground at 15 m/s, at an angle whose sine is 0.8 and cosine is 0.6 (about 53°). Take g = 9.8 m/s² and ignore air resistance.\n(a) Find ux and uy.\n(b) Sketch vx(t) and vy(t) until the ball lands.\n(c) What is the ball's speed at the top of its path? Is that the smallest speed during the flight?",
+      solution: "(a) u_x = u·cos α = 15·0.6 = 9.0 m/s\nu_y = u·sin α = 15·0.8 = 12 m/s\n(b) v_x(t): a flat line at 9.0 m/s — nothing acts horizontally.\nv_y(t) = u_y − g·t: a straight line from +12 m/s with slope −9.8 m/s², through zero at t_top = u_y/g = 12/9.8 ≈ 1.2 s, down to −12 m/s at 2t_top ≈ 2.4 s, when the ball lands.\n(c) At the top v_y = 0, so the speed is just v_x = 9.0 m/s. At any other moment v = √(v_x² + v_y²) is bigger. So yes, the top is the slowest point.",
+      answer: "(a) u_x = u·cos α = 9.0 m/s, u_y = u·sin α = 12 m/s\n(b) v_x flat at 9.0 m/s; v_y a straight line from +12 to −12 m/s over about 2.4 s\n(c) v = v_x = 9.0 m/s — the smallest speed of the flight",
       meaning: "At the top the ball is not at rest — a common picture, but wrong. It still moves sideways at 9.0 m/s. Only the vertical motion stops there, for an instant.",
       whatIf: "What if the ball had no horizontal velocity, like the juggler's ball in P54 — would it stop at the top? Yes, completely. Any sideways motion at all and the ball keeps moving through the top."
     },
@@ -1510,10 +1525,10 @@ window.KEDR = {
       anchors: ["T04#time-height-range"],
       buildsOn: ["P84", "P89"], leadsTo: ["P137", "P138", "P93"],
       concept: "Time to top, flight time, greatest height and range from one launch velocity",
-      images: [], sketch: "cards/sketches/P92.svg", solutionFig: "cards/solutions/P92.svg", keyInfo: "On a flat beach → lands at launch height\nat 20 m/s → u\n30° above the horizontal → α\nfrom (roughly) ground level → y = 0 at the start\nTake g = 10 m/s² → g\nignore air resistance → a_x = 0, a_y = −g\nHow long does the ball take to reach its highest point → find t_top\nHow high does it go → find H\nHow far away does it land → find R",
-      statement: "On a flat beach a girl throws a ball at 20 m/s, 30° above the horizontal, from (roughly) ground level. Take g = 10 m/s² and ignore air resistance.\n(a) How long does the ball take to reach its highest point?\n(b) How high does it go?\n(c) How far away does it land?",
-      solution: "Split the launch velocity:\nu_x = u·cos α = 20·cos 30° ≈ 17.3 m/s, u_y = u·sin α = 20·sin 30° = 10 m/s\n(a) At the top v_y = 0:\nv_y = u_y − g·t, so t_top = u_y/g = 10/10 = 1.0 s\n(b) The formula without t for the vertical motion:\n0 = u_y² − 2g·H, so H = u_y²/(2g) = 100/20 = 5.0 m\n(c) On level ground the way down mirrors the way up: the flight lasts 2t_top = 2.0 s. Horizontally the ball keeps u_x all that time:\nR = u_x·2t_top = 17.3·2.0 ≈ 35 m",
-      answer: "(a) t_top = u_y/g = 1.0 s\n(b) H = u_y²/(2g) = 5.0 m\n(c) R = u_x·2t_top ≈ 35 m",
+      images: [], sketch: "cards/sketches/P92.svg", solutionFig: "cards/solutions/P92.svg", keyInfo: "On a flat beach → lands at launch height\nat 20 m/s → u\n30° above the horizontal → α\nfrom (roughly) ground level → y = 0 at the start\nTake g = 9.8 m/s² → g\nignore air resistance → a_x = 0, a_y = −g\nHow long does the ball take to reach its highest point → find t_top\nHow high does it go → find H\nHow far away does it land → find R",
+      statement: "On a flat beach a girl throws a ball at 20 m/s, 30° above the horizontal, from (roughly) ground level. Take g = 9.8 m/s² and ignore air resistance.\n(a) How long does the ball take to reach its highest point?\n(b) How high does it go?\n(c) How far away does it land?",
+      solution: "Split the launch velocity:\nu_x = u·cos α = 20·cos 30° ≈ 17.3 m/s, u_y = u·sin α = 20·sin 30° = 10 m/s\n(a) At the top v_y = 0:\nv_y = u_y − g·t, so t_top = u_y/g = 10/9.8 ≈ 1.02 s ≈ 1.0 s\n(b) The formula without t for the vertical motion:\n0 = u_y² − 2g·H, so H = u_y²/(2g) = 100/19.6 ≈ 5.1 m\n(c) On level ground the way down mirrors the way up: the flight lasts 2t_top ≈ 2.04 s. Horizontally the ball keeps u_x all that time:\nR = u_x·2t_top = 17.3·2.04 ≈ 35 m",
+      answer: "(a) t_top = u_y/g ≈ 1.0 s\n(b) H = u_y²/(2g) ≈ 5.1 m\n(c) R = u_x·2t_top ≈ 35 m",
       meaning: "The vertical motion uses only uy and decides the time; the horizontal motion uses only ux and turns that time into distance. The two only meet through t.",
       whatIf: "What if she threw at the same speed but at 60° — would the ball land further away? No — at the same 35 m. Now u_y ≈ 17.3 m/s and u_x = 10 m/s: the ball goes three times higher (15 m) and stays up 1.7 times longer (3.5 s), but lands at the same point. Complementary angles share the range (T04, section 7)."
     },
@@ -1546,12 +1561,12 @@ window.KEDR = {
       anchors: ["T04#time-height-range"],
       buildsOn: ["P79", "P94"], leadsTo: ["P96"],
       concept: "Symmetry about the top: two moments at the same height fix the time of the top",
-      images: [], sketch: "cards/sketches/P95.svg", solutionFig: "cards/solutions/P95.svg", keyInfo: "hovers at a fixed height → h_d = const\nkicked from the ground → y = 0 at the start\npasses the drone's height twice → two moments at y = h_d\n1.0 s and 5.0 s after the kick → t_1, t_2\nTake g = 10 m/s² → g\nignore air resistance → a_y = −g\nWhen is the ball at its highest point → find t_top\nFind the vertical component of its launch velocity → find u_y\nFind the greatest height of the ball → find H\nthe height of the drone → find h_d",
-      statement: "A camera drone hovers at a fixed height above a sports field. A ball kicked from the ground at some angle passes the drone's height twice: 1.0 s and 5.0 s after the kick. Take g = 10 m/s² and ignore air resistance.\n(a) When is the ball at its highest point?\n(b) Find the vertical component of its launch velocity.\n(c) Find the greatest height of the ball, and the height of the drone.",
-      solution: "(a) The vertical motion is symmetric about the top: the ball is at any height once going up and once coming down, equally far in time from the top. So the top is halfway:\nt_top = (t_1 + t_2)/2 = (1.0 + 5.0)/2 = 3.0 s\n(b) At the top v_y = 0:\nu_y = g·t_top = 10·3.0 = 30 m/s\n(c) H = u_y²/(2g) = 30²/(2·10) = 45 m\nThe drone:\nh_d = y(t_1) = u_y·t_1 − g·t_1²/2 = 30·1.0 − 5·1.0² = 25 m\nCheck: y(5.0) = 150 − 125 = 25 m — the same.",
-      answer: "(a) t_top = (t_1 + t_2)/2 = 3.0 s\n(b) u_y = g·t_top = 30 m/s\n(c) H = u_y²/(2g) = 45 m; h_d = 25 m",
+      images: [], sketch: "cards/sketches/P95.svg", solutionFig: "cards/solutions/P95.svg", keyInfo: "hovers at a fixed height → h_d = const\nkicked from the ground → y = 0 at the start\npasses the drone's height twice → two moments at y = h_d\n1.0 s and 5.0 s after the kick → t_1, t_2\nTake g = 9.8 m/s² → g\nignore air resistance → a_y = −g\nWhen is the ball at its highest point → find t_top\nFind the vertical component of its launch velocity → find u_y\nFind the greatest height of the ball → find H\nthe height of the drone → find h_d",
+      statement: "A camera drone hovers at a fixed height above a sports field. A ball kicked from the ground at some angle passes the drone's height twice: 1.0 s and 5.0 s after the kick. Take g = 9.8 m/s² and ignore air resistance.\n(a) When is the ball at its highest point?\n(b) Find the vertical component of its launch velocity.\n(c) Find the greatest height of the ball, and the height of the drone.",
+      solution: "(a) The vertical motion is symmetric about the top: the ball is at any height once going up and once coming down, equally far in time from the top. So the top is halfway:\nt_top = (t_1 + t_2)/2 = (1.0 + 5.0)/2 = 3.0 s\n(b) At the top v_y = 0:\nu_y = g·t_top = 9.8·3.0 = 29.4 m/s ≈ 29 m/s\n(c) H = u_y²/(2g) = 29.4²/(2·9.8) ≈ 44 m\nThe drone:\nh_d = y(t_1) = u_y·t_1 − g·t_1²/2 = 29.4·1.0 − 4.9·1.0² = 24.5 m\nCheck: y(5.0) = 147 − 122.5 = 24.5 m — the same.",
+      answer: "(a) t_top = (t_1 + t_2)/2 = 3.0 s\n(b) u_y = g·t_top ≈ 29 m/s\n(c) H = u_y²/(2g) ≈ 44 m; h_d = 24.5 m",
       meaning: "Two timestamps at the same height are enough to recover the whole vertical motion. The angle and the horizontal speed are still unknown — and not needed, because the vertical motion lives on its own.",
-      whatIf: "What if the drone hovered at 40 m — when would the ball pass it? At 2.0 s and 4.0 s: still symmetric about 3.0 s, just closer together. At exactly 45 m it would pass only once, at the top."
+      whatIf: "What if the drone hovered at 40 m — when would the ball pass it? At about 2.1 s and 3.9 s: still symmetric about 3.0 s, just closer together. At its greatest height, about 44 m, it would pass only once, at the top."
     },
     {
       id: "P96", status: "draft", difficulty: 3, linkLevel: "point",
@@ -1570,10 +1585,10 @@ window.KEDR = {
       anchors: ["T04#time-height-range"],
       buildsOn: ["P96"], leadsTo: ["P105"],
       concept: "Designing a throw: angle from a required height, position from the time to the top",
-      images: [], sketch: "cards/sketches/P97.svg", solutionFig: "cards/solutions/P97.svg", keyInfo: "The garden wall is 5.0 m high → h_w\nYou can throw at 20 m/s → u\njust clear the wall at the very top of its flight → H = h_w, top above the wall\nleaving your hand at ground level → y = 0 at the start\nTake g = 10 m/s² → g\nignore air resistance → a_x = 0, a_y = −g\nAt what angle must you throw → find α\nHow far from the wall must you stand → find d\nCould you get the ball over a wall 25 m high → compare with the largest H",
-      statement: "The neighbours' ball has landed in your garden. The garden wall is 5.0 m high. You can throw at 20 m/s, and you want the ball to just clear the wall at the very top of its flight. Treat the ball as leaving your hand at ground level. Take g = 10 m/s² and ignore air resistance.\n(a) At what angle must you throw?\n(b) How far from the wall must you stand?\n(c) Could you get the ball over a wall 25 m high at this throwing speed? Explain.",
-      solution: "What is happening. \"Just clear the wall at the very top of its flight\" means two things at once: the highest point of the path is exactly at the top of the wall, and it is exactly above the wall.\n(a) What we choose. The greatest height depends only on the vertical component u_y (formula without t, with v_y = 0 at the top):\nH = u_y²/(2g)\nWe need H = h_w, so\nu_y = √(2g·h_w)\nu_y = √(2·10·5.0) = 10 m/s\nThe vertical component is the side of the triangle opposite the angle:\nsin α = u_y/u = 10/20 = 0.5\nα = 30°\n(b) What we choose. The ball is above the wall when it is at the top. Time to the top, from v_y = u_y − g·t = 0:\nt_top = u_y/g = 10/10 = 1.0 s\nIn that time it moves horizontally at constant speed:\nd = u_x·t_top = u·cos α·t_top\nd = 20·cos 30°·1.0 ≈ 17 m\nAnswer. Stand about 17 m from the wall.\n(c) What is happening. The highest any throw at 20 m/s can go is when all the speed goes upwards — straight up:\nH_max = u²/(2g)\nH_max = 20²/(2·10) = 20 m\nAnswer. No: even straight up the ball rises only 20 m, so a 25 m wall is out of reach at any angle.",
-      answer: "(a) sin α = √(2g·h_w)/u, α = 30°\n(b) d = u·cos α·t_top ≈ 17 m\n(c) no: even straight up the ball reaches only H_max = u²/(2g) = 20 m",
+      images: [], sketch: "cards/sketches/P97.svg", solutionFig: "cards/solutions/P97.svg", keyInfo: "The garden wall is 5.0 m high → h_w\nYou can throw at 20 m/s → u\njust clear the wall at the very top of its flight → H = h_w, top above the wall\nleaving your hand at ground level → y = 0 at the start\nTake g = 9.8 m/s² → g\nignore air resistance → a_x = 0, a_y = −g\nAt what angle must you throw → find α\nHow far from the wall must you stand → find d\nCould you get the ball over a wall 25 m high → compare with the largest H",
+      statement: "The neighbours' ball has landed in your garden. The garden wall is 5.0 m high. You can throw at 20 m/s, and you want the ball to just clear the wall at the very top of its flight. Treat the ball as leaving your hand at ground level. Take g = 9.8 m/s² and ignore air resistance.\n(a) At what angle must you throw?\n(b) How far from the wall must you stand?\n(c) Could you get the ball over a wall 25 m high at this throwing speed? Explain.",
+      solution: "What is happening. \"Just clear the wall at the very top of its flight\" means two things at once: the highest point of the path is exactly at the top of the wall, and it is exactly above the wall.\n(a) What we choose. The greatest height depends only on the vertical component u_y (formula without t, with v_y = 0 at the top):\nH = u_y²/(2g)\nWe need H = h_w, so\nu_y = √(2g·h_w)\nu_y = √(2·9.8·5.0) ≈ 9.9 m/s\nThe vertical component is the side of the triangle opposite the angle:\nsin α = u_y/u = 9.9/20 ≈ 0.495\nα ≈ 30°\n(b) What we choose. The ball is above the wall when it is at the top. Time to the top, from v_y = u_y − g·t = 0:\nt_top = u_y/g = 9.9/9.8 ≈ 1.01 s\nIn that time it moves horizontally at constant speed:\nd = u_x·t_top = u·cos α·t_top\nd = 20·cos 29.7°·1.01 ≈ 18 m\nAnswer. Stand about 18 m from the wall.\n(c) What is happening. The highest any throw at 20 m/s can go is when all the speed goes upwards — straight up:\nH_max = u²/(2g)\nH_max = 20²/(2·9.8) ≈ 20 m\nAnswer. No: even straight up the ball rises only about 20 m, so a 25 m wall is out of reach at any angle.",
+      answer: "(a) sin α = √(2g·h_w)/u, α ≈ 30°\n(b) d = u·cos α·t_top ≈ 18 m\n(c) no: even straight up the ball reaches only H_max = u²/(2g) ≈ 20 m",
       meaning: "The height of the wall picks uy, and uy together with your speed picks the angle. Only then does the horizontal motion decide where you stand. The order of the reasoning follows the order of the physics: vertical first, horizontal second.",
       whatIf: "What if you stood closer and threw more steeply — could that work too? Yes: the ball would still be rising when it passes the wall. There is a whole family of throws that work; \"clears it at the top\" is just the one with the gentlest landing on the other side."
     },
@@ -1582,12 +1597,12 @@ window.KEDR = {
       anchors: ["T04#horizontal-launch"],
       buildsOn: ["P74", "P89"], leadsTo: ["P102", "P99"],
       concept: "Horizontal launch: the fall time is set by the height alone",
-      images: [], sketch: "cards/sketches/P98.svg", solutionFig: "cards/solutions/P98.svg", keyInfo: "kicks a stone horizontally → u_y = 0\nat 10 m/s → u_x\n20 m beneath the edge → h\nTake g = 10 m/s² → g\nignore air resistance → a_x = 0, a_y = g down\nHow long does the stone take to reach the water → find t\nHow far from the foot of the cliff does it land → find x",
-      statement: "A hiker kicks a stone horizontally off the edge of a cliff at 10 m/s. The lake below is 20 m beneath the edge. Take g = 10 m/s² and ignore air resistance.\n(a) How long does the stone take to reach the water?\n(b) How far from the foot of the cliff does it land?",
-      solution: "(a) Horizontally thrown means u_y = 0: vertically the stone simply falls from rest.\nh = g·t²/2, so t = √(2h/g) = √(2·20/10) = 2.0 s\n(b) Horizontally it keeps u_x for those 2.0 s:\nx = u_x·t = 10·2.0 = 20 m",
-      answer: "(a) t = √(2h/g) = 2.0 s\n(b) x = u_x·t = 20 m",
+      images: [], sketch: "cards/sketches/P98.svg", solutionFig: "cards/solutions/P98.svg", keyInfo: "kicks a stone horizontally → u_y = 0\nat 10 m/s → u_x\n20 m beneath the edge → h\nTake g = 9.8 m/s² → g\nignore air resistance → a_x = 0, a_y = g down\nHow long does the stone take to reach the water → find t\nHow far from the foot of the cliff does it land → find x",
+      statement: "A hiker kicks a stone horizontally off the edge of a cliff at 10 m/s. The lake below is 20 m beneath the edge. Take g = 9.8 m/s² and ignore air resistance.\n(a) How long does the stone take to reach the water?\n(b) How far from the foot of the cliff does it land?",
+      solution: "(a) Horizontally thrown means u_y = 0: vertically the stone simply falls from rest.\nh = g·t²/2, so t = √(2h/g) = √(2·20/9.8) ≈ 2.02 s ≈ 2.0 s\n(b) Horizontally it keeps u_x for those 2.02 s:\nx = u_x·t = 10·2.02 ≈ 20 m",
+      answer: "(a) t = √(2h/g) ≈ 2.0 s\n(b) x = u_x·t ≈ 20 m",
       meaning: "The kick has no effect on how long the stone falls. A stone simply dropped from the edge would land at the same moment. The kick only decides where.",
-      whatIf: "What if he kicked twice as hard, 20 m/s — would the stone fall for longer? No: still 2.0 s, but it lands 40 m out. To get the same 40 m at 10 m/s the cliff would have to be four times as high (80 m): t = 4.0 s."
+      whatIf: "What if he kicked twice as hard, 20 m/s — would the stone fall for longer? No: still 2.0 s, but it lands about 40 m out. To get the same 40 m at 10 m/s the cliff would have to be four times as high (80 m): t ≈ 4.0 s."
     },
     {
       id: "P99", status: "draft", difficulty: 1, linkLevel: "point",
@@ -1618,21 +1633,21 @@ window.KEDR = {
       anchors: ["T04#horizontal-launch"],
       buildsOn: ["P100", "P82"], leadsTo: ["P102"],
       concept: "Release point ahead of the target; impact velocity of a horizontally launched body",
-      images: [], sketch: "cards/sketches/P101.svg", solutionFig: "cards/solutions/P101.svg", keyInfo: "flying horizontally at 70 m/s → crate: u_x = 70 m/s, u_y = 0\n80 m above the ground → h\nTake g = 10 m/s² → g\nignore air resistance → a_x = 0, a_y = g down\nHow long does the crate fall → find t\nHow far before the hospital → find x\nFind the crate's velocity (speed and direction) → find v, θ\nWhere is the plane when the crate lands → find the plane's position",
-      statement: "A plane flying horizontally at 70 m/s, 80 m above the ground, drops a crate of medical supplies for a field hospital. Take g = 10 m/s² and ignore air resistance (in reality the crate has a parachute).\n(a) How long does the crate fall?\n(b) How far before the hospital, measured horizontally, must the crate be released?\n(c) Find the crate's velocity (speed and direction) as it reaches the ground.\n(d) Where is the plane when the crate lands?",
-      solution: "(a) For someone on the ground the crate starts with the plane's velocity (T04, section 3): horizontal 70 m/s, u_y = 0.\nh = g·t²/2, so t = √(2h/g) = √(2·80/10) = 4.0 s\n(b) x = u_x·t = 70·4.0 = 280 m before the hospital\n(c) v_x = 70 m/s; v_y = g·t = 10·4.0 = 40 m/s downwards\nv = √(v_x² + v_y²) = √(70² + 40²) ≈ 81 m/s\ntan θ = v_y/v_x = 40/70, so θ ≈ 30° below the horizontal\n(d) Directly above the crate: both have the same horizontal velocity the whole time, so the crate stays right under the plane.",
-      answer: "(a) t = √(2h/g) = 4.0 s\n(b) x = u_x·t = 280 m\n(c) v = √(v_x² + v_y²) ≈ 81 m/s at θ ≈ 30° below the horizontal\n(d) directly overhead",
+      images: [], sketch: "cards/sketches/P101.svg", solutionFig: "cards/solutions/P101.svg", keyInfo: "flying horizontally at 70 m/s → crate: u_x = 70 m/s, u_y = 0\n80 m above the ground → h\nTake g = 9.8 m/s² → g\nignore air resistance → a_x = 0, a_y = g down\nHow long does the crate fall → find t\nHow far before the hospital → find x\nFind the crate's velocity (speed and direction) → find v, θ\nWhere is the plane when the crate lands → find the plane's position",
+      statement: "A plane flying horizontally at 70 m/s, 80 m above the ground, drops a crate of medical supplies for a field hospital. Take g = 9.8 m/s² and ignore air resistance (in reality the crate has a parachute).\n(a) How long does the crate fall?\n(b) How far before the hospital, measured horizontally, must the crate be released?\n(c) Find the crate's velocity (speed and direction) as it reaches the ground.\n(d) Where is the plane when the crate lands?",
+      solution: "(a) For someone on the ground the crate starts with the plane's velocity (T04, section 3): horizontal 70 m/s, u_y = 0.\nh = g·t²/2, so t = √(2h/g) = √(2·80/9.8) ≈ 4.04 s ≈ 4.0 s\n(b) x = u_x·t = 70·4.04 ≈ 280 m before the hospital\n(c) v_x = 70 m/s; v_y = g·t = 9.8·4.04 ≈ 39.6 m/s downwards\nv = √(v_x² + v_y²) = √(70² + 39.6²) ≈ 80 m/s\ntan θ = v_y/v_x = 39.6/70, so θ ≈ 29° below the horizontal\n(d) Directly above the crate: both have the same horizontal velocity the whole time, so the crate stays right under the plane.",
+      answer: "(a) t = √(2h/g) ≈ 4.0 s\n(b) x = u_x·t ≈ 280 m\n(c) v = √(v_x² + v_y²) ≈ 80 m/s at θ ≈ 29° below the horizontal\n(d) directly overhead",
       meaning: "The pilot does not drop the crate over the hospital; he drops it a quarter of a kilometre early. From the cockpit the crate seems to fall straight down below the plane — Samir's view from T04. From the hospital it flies forward in a long curve — Eva's view.",
-      whatIf: "What if the crate really landed at 81 m/s — would the supplies survive? No, which is why real aid drops use parachutes. Then the horizontal motion slows down too, and the release point has to be worked out from experience."
+      whatIf: "What if the crate really landed at 80 m/s — would the supplies survive? No, which is why real aid drops use parachutes. Then the horizontal motion slows down too, and the release point has to be worked out from experience."
     },
     {
       id: "P102", status: "draft", difficulty: 2, linkLevel: "point",
       anchors: ["T04#horizontal-launch"],
       buildsOn: ["P101", "P98"], leadsTo: ["P103"],
       concept: "Same horizontal speed, different heights: range grows as √h",
-      images: [], sketch: "cards/sketches/P102.svg", solutionFig: "cards/solutions/P102.svg", keyInfo: "one directly above the other → same wall, same x = 0\nat 4.0 m and 8.0 m above the ground → h_1, h_2\nBoth shoot water horizontally at 4.0 m/s → u_y = 0, u_x = 4.0 m/s\nTake g = 10 m/s² → g\nignore air resistance → a_x = 0, a_y = g down\nHow far from the wall does each jet hit the ground → find x_1, x_2\nHow far apart are the two splash points → find x_2 − x_1\nboth jets to land at the same spot → x_1 = x_2\nHow fast must the lower spout shoot → find u_1",
-      statement: "A garden fountain has two spouts in a wall, one directly above the other, at 4.0 m and 8.0 m above the ground. Both shoot water horizontally at 4.0 m/s. Take g = 10 m/s² and ignore air resistance.\n(a) How far from the wall does each jet hit the ground? How far apart are the two splash points?\n(b) The gardener wants both jets to land at the same spot. How fast must the lower spout shoot?",
-      solution: "For a horizontal jet:\nt = √(2h/g), x = u_x·t\n(a) Lower spout:\nt_1 = √(2·4.0/10) ≈ 0.89 s, x_1 = 4.0·0.89 ≈ 3.6 m\nUpper spout:\nt_2 = √(2·8.0/10) ≈ 1.26 s, x_2 = 4.0·1.26 ≈ 5.1 m\nx_2 − x_1 ≈ 1.5 m\n(b) The lower jet must cover x_2 in its own fall time t_1:\nu_1 = x_2/t_1 = 5.06/0.894 ≈ 5.7 m/s",
+      images: [], sketch: "cards/sketches/P102.svg", solutionFig: "cards/solutions/P102.svg", keyInfo: "one directly above the other → same wall, same x = 0\nat 4.0 m and 8.0 m above the ground → h_1, h_2\nBoth shoot water horizontally at 4.0 m/s → u_y = 0, u_x = 4.0 m/s\nTake g = 9.8 m/s² → g\nignore air resistance → a_x = 0, a_y = g down\nHow far from the wall does each jet hit the ground → find x_1, x_2\nHow far apart are the two splash points → find x_2 − x_1\nboth jets to land at the same spot → x_1 = x_2\nHow fast must the lower spout shoot → find u_1",
+      statement: "A garden fountain has two spouts in a wall, one directly above the other, at 4.0 m and 8.0 m above the ground. Both shoot water horizontally at 4.0 m/s. Take g = 9.8 m/s² and ignore air resistance.\n(a) How far from the wall does each jet hit the ground? How far apart are the two splash points?\n(b) The gardener wants both jets to land at the same spot. How fast must the lower spout shoot?",
+      solution: "For a horizontal jet:\nt = √(2h/g), x = u_x·t\n(a) Lower spout:\nt_1 = √(2·4.0/9.8) ≈ 0.90 s, x_1 = 4.0·0.90 ≈ 3.6 m\nUpper spout:\nt_2 = √(2·8.0/9.8) ≈ 1.28 s, x_2 = 4.0·1.28 ≈ 5.1 m\nx_2 − x_1 ≈ 1.5 m\n(b) The lower jet must cover x_2 in its own fall time t_1:\nu_1 = x_2/t_1 = 5.11/0.904 ≈ 5.7 m/s",
       answer: "(a) x_1 = u_x·√(2h_1/g) ≈ 3.6 m, x_2 ≈ 5.1 m, about 1.5 m apart\n(b) u_1 = x_2/t_1 ≈ 5.7 m/s",
       meaning: "Twice the height gives only √2 ≈ 1.4 times the distance, because the fall time grows as the square root of the height. To compensate, the lower jet needs √2 times the speed: 4.0 × 1.41 ≈ 5.7 m/s.",
       whatIf: "What if the gardener slowed the upper jet instead, to make it land at 3.6 m — how slow? 4.0/√2 ≈ 2.8 m/s. The upper jet falls √2 times longer, so it needs √2 times less speed."
@@ -2086,12 +2101,12 @@ window.KEDR = {
       anchors: ["T03#acceleration-definition"],
       buildsOn: ["P47"], leadsTo: [],
       concept: "Acceleration from 0 → v in t, with a km/h conversion, expressed in units of g",
-      images: [], keyInfo: "uniformly → a = const\nfrom rest → u = 0\n72 km/h → v\n4.0 s → t\nTake g = 10 m/s² → g\nWhat is the acceleration → find a, in units of g",
-      statement: "A motorbike speeds up uniformly from rest to 72 km/h in 4.0 s. Take g = 10 m/s². What is the acceleration of the motorbike?\nA. 0.05g\nB. 0.2g\nC. 0.5g\nD. 2g",
-      solution: "a = (v − u)/t\nFirst the speed in m/s (1 km/h = 1000 m / 3600 s):\nv = 72·1000/3600 = 20 m/s\na = (20 − 0)/4.0 = 5.0 m/s²\nHow many g is that:\na ÷ g = 5.0 ÷ 10 = 0.5, so a = 0.5g",
-      answer: "C: a = (v − u)/t = 0.5g",
-      meaning: "Half of g: the rider is pressed back into the seat with half of his weight. A falling stone gains speed twice as fast as this motorbike.",
-      whatIf: "What if you forgot to convert km/h — which option would you pick? 72 ÷ 4.0 = 18, and 18 ÷ 10 = 1.8 ≈ 2g: option D. It is there to catch exactly that."
+      images: [], keyInfo: "uniformly → a = const\nfrom rest → u = 0\n72 km/h → v\n4.0 s → t\nTake g = 9.8 m/s² → g\nWhich value is closest to the acceleration → find a, in units of g",
+      statement: "A motorbike speeds up uniformly from rest to 72 km/h in 4.0 s. Take g = 9.8 m/s². Which value is closest to the acceleration of the motorbike?\nA. 0.05g\nB. 0.2g\nC. 0.5g\nD. 2g",
+      solution: "a = (v − u)/t\nFirst the speed in m/s (1 km/h = 1000 m / 3600 s):\nv = 72·1000/3600 = 20 m/s\na = (20 − 0)/4.0 = 5.0 m/s²\nHow many g is that:\na ÷ g = 5.0 ÷ 9.8 ≈ 0.51, so a ≈ 0.5g",
+      answer: "C: a = (v − u)/t ≈ 0.5g",
+      meaning: "About half of g: the rider is pressed back into the seat with about half of his weight. A falling stone gains speed twice as fast as this motorbike.",
+      whatIf: "What if you forgot to convert km/h — which option would you pick? 72 ÷ 4.0 = 18, and 18 ÷ 9.8 ≈ 1.8, which is nearly 2g: option D. It is there to catch exactly that."
     },
     {
       id: "P147", status: "draft", difficulty: 1, linkLevel: "point",
@@ -2110,12 +2125,12 @@ window.KEDR = {
       anchors: ["T04#vertical-motion"],
       buildsOn: ["P74"], leadsTo: [],
       concept: "Distances fallen in successive equal time intervals from rest: 1 : 3 : 5 : 7",
-      images: [], sketch: "cards/sketches/P148.svg", keyInfo: "dropped from rest → u = 0\nAir resistance is negligible → a = g\nevery 0.50 s → Δt = 0.50 s\nduring each → distance in each interval, not the total\nTake g = 10 m/s² → g\nWhat distances, in metres, does the stone fall → find S in each interval",
-      statement: "A stone is dropped from rest from a high bridge. Air resistance is negligible. Its position is recorded every 0.50 s from the moment it is released. What distances, in metres, does the stone fall during each of the first four 0.50 s intervals? Take g = 10 m/s².\nA. 1.25, 2.50, 3.75, 5.00\nB. 1.25, 5.00, 11.25, 20.0\nC. 1.25, 3.75, 6.25, 8.75\nD. 2.50, 5.00, 7.50, 10.0",
-      solution: "From rest, the total distance fallen after a time t is\nS = g·t²/2\nTotals at t = 0.50 s, 1.0 s, 1.5 s, 2.0 s:\nS = 1.25 m, 5.00 m, 11.25 m, 20.0 m\nThe distance in each interval is the difference of neighbouring totals:\n1.25 − 0 = 1.25 m\n5.00 − 1.25 = 3.75 m\n11.25 − 5.00 = 6.25 m\n20.0 − 11.25 = 8.75 m",
-      answer: "C: 1.25, 3.75, 6.25, 8.75 m",
-      meaning: "Option B is the totals — the right numbers for the wrong question. The interval distances grow as 1 : 3 : 5 : 7: each interval adds the same extra 2.50 m, because the speed grows by the same g·Δt = 5.0 m/s every interval.",
-      whatIf: "What if you remember only the rule 1 : 3 : 5 : 7 — can you get the answer from the first number alone? Yes: 1.25 × 1, × 3, × 5, × 7. Galileo found this rule by rolling balls down a ramp — long before anyone wrote S = g·t²/2."
+      images: [], sketch: "cards/sketches/P148.svg", keyInfo: "dropped from rest → u = 0\nAir resistance is negligible → a = g\nevery 0.50 s → Δt = 0.50 s\nduring each → distance in each interval, not the total\nTake g = 9.8 m/s² → g\nWhat distances, in metres, does the stone fall → find S in each interval",
+      statement: "A stone is dropped from rest from a high bridge. Air resistance is negligible. Its position is recorded every 0.50 s from the moment it is released. What distances, in metres, does the stone fall during each of the first four 0.50 s intervals? Take g = 9.8 m/s².\nA. 1.2, 2.5, 3.7, 4.9\nB. 1.2, 4.9, 11, 20\nC. 1.2, 3.7, 6.1, 8.6\nD. 2.5, 4.9, 7.4, 9.8",
+      solution: "From rest, the total distance fallen after a time t is\nS = g·t²/2\nTotals at t = 0.50 s, 1.0 s, 1.5 s, 2.0 s:\nS = 1.225 m, 4.900 m, 11.025 m, 19.600 m\nThe distance in each interval is the difference of neighbouring totals:\n1.225 − 0 ≈ 1.2 m\n4.900 − 1.225 ≈ 3.7 m\n11.025 − 4.900 ≈ 6.1 m\n19.600 − 11.025 ≈ 8.6 m",
+      answer: "C: 1.2, 3.7, 6.1, 8.6 m",
+      meaning: "Option B is the totals — the right numbers for the wrong question. The interval distances grow as 1 : 3 : 5 : 7: each interval adds the same extra 2.45 m, because the speed grows by the same g·Δt = 4.9 m/s every interval.",
+      whatIf: "What if you remember only the rule 1 : 3 : 5 : 7 — can you get the answer from the first number alone? Yes: 1.225 × 1, × 3, × 5, × 7. Galileo found this rule by rolling balls down a ramp — long before anyone wrote S = g·t²/2."
     },
     {
       id: "P149", status: "draft", difficulty: 2, linkLevel: "point",
@@ -2170,12 +2185,12 @@ window.KEDR = {
       anchors: ["T04#vertical-motion"],
       buildsOn: ["P74"], leadsTo: [],
       concept: "Thrown downwards: height from u, t and g, S = u·t + g·t²/2",
-      images: [], sketch: "cards/sketches/P153.svg", keyInfo: "straight down → one axis, down positive\n4.0 m/s → u\n3.0 s later → t\nAir resistance is negligible → a = g\ntake g = 10 m/s² → g\nWhat is the height → find h",
-      statement: "A climber throws a stone straight down from the top of a cliff with a speed of 4.0 m/s. It hits the ground 3.0 s later. Air resistance is negligible; take g = 10 m/s². What is the height of the cliff?\nA. 33 m\nB. 45 m\nC. 57 m\nD. 102 m",
-      solution: "Take downwards as positive: u and g point the same way. No final speed is given or asked, so use\nS = u·t + a·t²/2\nh = u·t + g·t²/2 = 4.0·3.0 + 10·3.0²/2 = 12 + 45 = 57 m",
-      answer: "C: h = u·t + g·t²/2 = 57 m",
-      meaning: "The throw adds only 12 m — gravity does most of the work, 45 m. B is the trap of forgetting the throw (dropped from rest); D forgets the ½; A subtracts the throw as if the stone went up.",
-      whatIf: "What if the stone were thrown straight up at 4.0 m/s instead and still hit the ground 3.0 s later — how high would the cliff be? With down positive, u = −4.0 m/s: h = −12 + 45 = 33 m. That is option A — the right number for a different throw."
+      images: [], sketch: "cards/sketches/P153.svg", keyInfo: "straight down → one axis, down positive\n4.0 m/s → u\n3.0 s later → t\nAir resistance is negligible → a = g\ntake g = 9.8 m/s² → g\nWhat is the height → find h",
+      statement: "A climber throws a stone straight down from the top of a cliff with a speed of 4.0 m/s. It hits the ground 3.0 s later. Air resistance is negligible; take g = 9.8 m/s². What is the height of the cliff?\nA. 32 m\nB. 44 m\nC. 56 m\nD. 100 m",
+      solution: "Take downwards as positive: u and g point the same way. No final speed is given or asked, so use\nS = u·t + a·t²/2\nh = u·t + g·t²/2 = 4.0·3.0 + 9.8·3.0²/2 = 12 + 44.1 ≈ 56 m",
+      answer: "C: h = u·t + g·t²/2 ≈ 56 m",
+      meaning: "The throw adds only 12 m — gravity does most of the work, 44 m. B is the trap of forgetting the throw (dropped from rest); D forgets the ½; A subtracts the throw as if the stone went up.",
+      whatIf: "What if the stone were thrown straight up at 4.0 m/s instead and still hit the ground 3.0 s later — how high would the cliff be? With down positive, u = −4.0 m/s: h = −12 + 44.1 ≈ 32 m. That is option A — the right number for a different throw."
     },
     {
       id: "P154", status: "draft", difficulty: 1, linkLevel: "point",
@@ -3514,10 +3529,10 @@ window.KEDR = {
       anchors: ["A2.1#apparent-weight"],
       buildsOn: ["A2-P013"], leadsTo: [],
       concept: "Scales in a lift: reading depends on acceleration, not on velocity",
-      images: [], keyInfo: "5.0 kg → m\nweighing scales → reading = normal force N\n(g = 10 N kg⁻¹) → g = 10\nat rest → a = 0\nmoving upwards at 3.0 m s⁻¹ → constant velocity: a = 0\nmoving downwards at 3.0 m s⁻¹ → a = 0\naccelerating upwards at 2.0 m s⁻² → a = +2.0 m s⁻²\naccelerating downwards at 2.0 m s⁻² → a = −2.0 m s⁻²",
-      statement: "A 5.0 kg bag of flour stands on a set of weighing scales on the floor of a lift. Complete the table to show the reading on the scales for each motion of the lift. (g = 10 N kg⁻¹) [5]\n\n| Motion of the lift | Reading on the scales, N |\n|---|---|\n| at rest | |\n| moving upwards at 3.0 m s⁻¹ | |\n| moving downwards at 3.0 m s⁻¹ | |\n| accelerating upwards at 2.0 m s⁻² | |\n| accelerating downwards at 2.0 m s⁻² | |",
-      solution: "The scales read the normal force N on the bag. Second law, up positive:\nN − mg = m·a → N = m(g + a)\nat rest:\na = 0 → N = 5.0 · 10 = 50 N\nup at constant 3.0 m s⁻¹:\na = 0 → 50 N\ndown at constant 3.0 m s⁻¹:\na = 0 → 50 N\naccelerating up at 2.0 m s⁻²:\nN = 5.0 · (10 + 2.0) = 60 N\naccelerating down at 2.0 m s⁻²:\nN = 5.0 · (10 − 2.0) = 40 N",
-      answer: "50 N, 50 N, 50 N, 60 N, 40 N (N = m(g + a))",
+      images: [], keyInfo: "5.0 kg → m\nweighing scales → reading = normal force N\n(g = 9.8 N kg⁻¹) → g = 9.8\nat rest → a = 0\nmoving upwards at 3.0 m s⁻¹ → constant velocity: a = 0\nmoving downwards at 3.0 m s⁻¹ → a = 0\naccelerating upwards at 2.0 m s⁻² → a = +2.0 m s⁻²\naccelerating downwards at 2.0 m s⁻² → a = −2.0 m s⁻²",
+      statement: "A 5.0 kg bag of flour stands on a set of weighing scales on the floor of a lift. Complete the table to show the reading on the scales for each motion of the lift. (g = 9.8 N kg⁻¹) [5]\n\n| Motion of the lift | Reading on the scales, N |\n|---|---|\n| at rest | |\n| moving upwards at 3.0 m s⁻¹ | |\n| moving downwards at 3.0 m s⁻¹ | |\n| accelerating upwards at 2.0 m s⁻² | |\n| accelerating downwards at 2.0 m s⁻² | |",
+      solution: "The scales read the normal force N on the bag. Second law, up positive:\nN − mg = m·a → N = m(g + a)\nat rest:\na = 0 → N = 5.0 · 9.8 = 49 N\nup at constant 3.0 m s⁻¹:\na = 0 → 49 N\ndown at constant 3.0 m s⁻¹:\na = 0 → 49 N\naccelerating up at 2.0 m s⁻²:\nN = 5.0 · (9.8 + 2.0) = 59 N\naccelerating down at 2.0 m s⁻²:\nN = 5.0 · (9.8 − 2.0) = 39 N",
+      answer: "49 N, 49 N, 49 N, 59 N, 39 N (N = m(g + a))",
       meaning: "Scales cannot tell whether you are moving — only whether you are accelerating.",
       whatIf: "What if the lift cable broke and the lift fell freely (a = −g)? N = 0: the bag would \"float\" — the scales read zero."
     },
@@ -4174,12 +4189,12 @@ window.KEDR = {
       anchors: ["A3.3#conservation"],
       buildsOn: ["A3-P014"], leadsTo: [],
       concept: "Catching a moving body: momentum shared, kinetic energy lost; enough energy to climb?",
-      images: [], figures: ["cards/figures/A3-P030_1.svg"], keyInfo: "negligible friction → energy conserved after the grab\n0.60 m higher → Δh\nmass of 90 kg → m_c\nmass of 70 kg → m_p\nmoving horizontally at 8.0 m s⁻¹ → u_p\ngrab the cylinder → move together: momentum conserved\ng = 10 m s⁻² → g\nimpulse experienced by the cylinder → find J\nimpulse experienced by the competitor → same size, opposite\nkinetic energy of the cylinder and competitor → find E_k\nreach the far end of the wire → compare E_k with (m_c + m_p)gΔh",
-      statement: "In an obstacle race, a competitor jumps onto a hanging cylinder, which then moves along an inclined wire with negligible friction. The far end of the wire is 0.60 m higher than the cylinder's starting point.\n[Figure 1]\n(a) The cylinder has a mass of 90 kg and the competitor has a mass of 70 kg. The competitor is moving horizontally at 8.0 m s⁻¹ when they grab the cylinder and leave the ground. Using g = 10 m s⁻², calculate:\n(i) the impulse experienced by the cylinder [2]\n(ii) the impulse experienced by the competitor [1]\n(iii) the kinetic energy of the cylinder and competitor just after the grab. [1]\n(b) Determine whether the competitor will reach the far end of the wire. [2]",
-      solution: "What is happening. Two separate stages. The grab is a quick collision: momentum is conserved, but kinetic energy is not. After the grab the wire has negligible friction, so mechanical energy is conserved while they slide up.\n(a)(i) Step 1 — the common speed after the grab. Momentum is conserved:\nm_p·u = (m_p + m_c)·v\n70 · 8.0 = (70 + 90)·v\nv = 560/160 = 3.5 m s⁻¹\nStep 2 — the impulse on the cylinder = its change of momentum (it starts at rest):\nJ = m_c·Δv\nJ = 90 · 3.5 = 315 N s ≈ 3.2·10² N s (forwards)\n(ii) What is happening. By the third law the competitor gets the same size impulse in the opposite direction. Check:\nΔp = 70 · (3.5 − 8.0) = −315 N s\n(iii) E_k = ½ · (m_p + m_c) · v²\nE_k = ½ · 160 · 3.5² = 980 J\n(b) What we choose. To reach the far end, their kinetic energy must be enough to climb 0.60 m:\nΔE_p = (m_c + m_p)·g·Δh\nΔE_p = 160 · 10 · 0.60 = 960 J\nAnswer. 980 J > 960 J → they just reach the far end, with only 20 J of kinetic energy left.\nWatch out. Do not use ½ · 70 · 8.0² = 2240 J: most of that kinetic energy is lost in the grab.",
-      answer: "(a)(i) J = m_c v = 315 N s (ii) −315 N s (iii) E_k = 980 J\n(b) 980 J > 960 J → just reaches the far end",
+      images: [], figures: ["cards/figures/A3-P030_1.svg"], keyInfo: "negligible friction → energy conserved after the grab\n0.60 m higher → Δh\nmass of 90 kg → m_c\nmass of 70 kg → m_p\nmoving horizontally at 8.0 m s⁻¹ → u_p\ngrab the cylinder → move together: momentum conserved\ng = 9.8 m s⁻² → g\nimpulse experienced by the cylinder → find J\nimpulse experienced by the competitor → same size, opposite\nkinetic energy of the cylinder and competitor → find E_k\nreach the far end of the wire → compare E_k with (m_c + m_p)gΔh",
+      statement: "In an obstacle race, a competitor jumps onto a hanging cylinder, which then moves along an inclined wire with negligible friction. The far end of the wire is 0.60 m higher than the cylinder's starting point.\n[Figure 1]\n(a) The cylinder has a mass of 90 kg and the competitor has a mass of 70 kg. The competitor is moving horizontally at 8.0 m s⁻¹ when they grab the cylinder and leave the ground. Using g = 9.8 m s⁻², calculate:\n(i) the impulse experienced by the cylinder [2]\n(ii) the impulse experienced by the competitor [1]\n(iii) the kinetic energy of the cylinder and competitor just after the grab. [1]\n(b) Determine whether the competitor will reach the far end of the wire. [2]",
+      solution: "What is happening. Two separate stages. The grab is a quick collision: momentum is conserved, but kinetic energy is not. After the grab the wire has negligible friction, so mechanical energy is conserved while they slide up.\n(a)(i) Step 1 — the common speed after the grab. Momentum is conserved:\nm_p·u = (m_p + m_c)·v\n70 · 8.0 = (70 + 90)·v\nv = 560/160 = 3.5 m s⁻¹\nStep 2 — the impulse on the cylinder = its change of momentum (it starts at rest):\nJ = m_c·Δv\nJ = 90 · 3.5 = 315 N s ≈ 3.2·10² N s (forwards)\n(ii) What is happening. By the third law the competitor gets the same size impulse in the opposite direction. Check:\nΔp = 70 · (3.5 − 8.0) = −315 N s\n(iii) E_k = ½ · (m_p + m_c) · v²\nE_k = ½ · 160 · 3.5² = 980 J\n(b) What we choose. To reach the far end, their kinetic energy must be enough to climb 0.60 m:\nΔE_p = (m_c + m_p)·g·Δh\nΔE_p = 160 · 9.8 · 0.60 ≈ 941 J\nAnswer. 980 J > 941 J → they just reach the far end, with only about 40 J of kinetic energy left.\nWatch out. Do not use ½ · 70 · 8.0² = 2240 J: most of that kinetic energy is lost in the grab.",
+      answer: "(a)(i) J = m_c v = 315 N s (ii) −315 N s (iii) E_k = 980 J\n(b) 980 J > 941 J → just reaches the far end",
       meaning: "The grab is a perfectly inelastic collision: 2240 J of kinetic energy before, only 980 J after — most of the runner's energy never gets to the wire.",
-      whatIf: "What if the far end were 0.70 m higher? It would need 1120 J > 980 J — the competitor would stop and slide back."
+      whatIf: "What if the far end were 0.70 m higher? It would need about 1100 J > 980 J — the competitor would stop and slide back."
     },
     {
       id: "A3-P031", status: "draft", difficulty: 4, linkLevel: "card",
@@ -4342,10 +4357,10 @@ window.KEDR = {
       anchors: ["A3.3#conservation"],
       buildsOn: ["A3-P026"], leadsTo: [],
       concept: "Table tennis: horizontal launch over the net, E_k after the bounce, force of an elastic hit",
-      images: [], figures: ["cards/figures/A3-P044_1.svg", "cards/figures/A3-P044_2.svg", "cards/figures/A3-P044_3.svg"], solutionFig: "cards/solutions/A3-P044.svg", keyInfo: "height of 0.30 m → h\n9.0 m s⁻¹ horizontally → u_x, u_y = 0\nair resistance is negligible → v_x constant; energy conserved in flight\nhighest point 0.20 m above the table → v_y = 0 there\nhorizontal speed of 8.5 m s⁻¹ → v at the highest point\n2.7 g → m (g → kg)\nShow that the time taken for the ball to reach the surface of the table is about 0.25 s → show\nvertical component of velocity v_y → find v_y\n+10 m s⁻² → g = 10 m s⁻² in (b)\nmiddle of the table → net at half the length\nlength of 2.74 m → 1.37 m to the net\nheight of 15.2 cm → net height (cm → m)\nShow that the ball will go over the net → show\nkinetic energy of the ball immediately after the bounce → find E_k\nstill and vertical → bat does not move\n0.012 s → Δt\ncollision is elastic → v → −v\naverage force exerted by the ball on the bat → find F\nappropriate number of significant figures → as few as the data",
-      statement: "Two players are playing table tennis. Player A hits the ball at a height of 0.30 m above the edge of the table, measured from the top of the table to the bottom of the ball. The initial speed of the ball is 9.0 m s⁻¹ horizontally. Assume that air resistance is negligible.\n[Figure 1]\nThe ball bounces and then reaches a highest point 0.20 m above the table with a horizontal speed of 8.5 m s⁻¹. The mass of the ball is 2.7 g.\n(a) Show that the time taken for the ball to reach the surface of the table is about 0.25 s. [1]\n(b) Sketch, on the axes, a graph showing the variation with time of the vertical component of velocity v_y of the ball until it reaches the table surface. Take g to be +10 m s⁻². [2]\n[Figure 2]\n(c) The net is stretched across the middle of the table. The table has a length of 2.74 m and the net has a height of 15.2 cm. Show that the ball will go over the net. [3]\n(d) (i) Determine the kinetic energy of the ball immediately after the bounce. [2]\n(ii) Player B intercepts the ball when it is at its highest point. Player B holds the bat still and vertical. The ball is in contact with the bat for 0.012 s. Assume that the collision is elastic.\n[Figure 3]\nCalculate the average force exerted by the ball on the bat. State your answer to an appropriate number of significant figures. [3]",
-      solution: "(a) What is happening. Until the ball touches the table, only gravity acts on it. So the motion splits into two independent parts: horizontally the ball keeps its 9.0 m s⁻¹, vertically it simply falls, exactly like a dropped ball.\nWhat we know. \"Hit horizontally\" means the ball has no vertical speed at the start:\nu_y = 0\nIt falls h = 0.30 m, with acceleration g.\nWhat we choose. The time of the fall depends only on the vertical motion. We know u_y, a and the displacement, and we want t — so we take S = u·t + ½at² with u_y = 0:\nh = ½gt²\nt = √(2h/g)\nt = √(2 · 0.30/9.81) ≈ 0.247 s ≈ 0.25 s ✓\nWhat it means. The 9.0 m s⁻¹ did not appear anywhere: a faster hit does not make the ball fall faster. It only carries it further in the same 0.25 s.\n(b) What we know. v_y starts at 0 (hit horizontally), and every second gravity adds 10 m s⁻¹ downwards (g = +10 m s⁻², so down counts as positive here).\nWhat we choose. Velocity at a time t: v = u + at, with u_y = 0:\nv_y = g·t = 10·t\nv_y grows in proportion to t, so the graph is a straight line through the origin with gradient g. When the ball reaches the table:\nv_y = 10 · 0.25 = 2.5 m s⁻¹\nAnswer. A straight line from (0, 0) to (0.25 s, 2.5 m s⁻¹). It stops there: at that moment the ball hits the table.\n[Solution figure]\nWatch out. Do not continue the line after 0.25 s — the question asks only until the ball reaches the table.\n(c) What is happening. The ball clears the net if, at the moment it is above the net, it is still higher than 15.2 cm. So we need the height of the ball when it has travelled half the table.\nStep 1 — when is the ball above the net? The net is in the middle: 2.74/2 = 1.37 m from the edge. Horizontally the speed does not change (no force acts horizontally), so the time is the distance divided by the speed:\nt₁ = x/u = 1.37/9.0 ≈ 0.152 s\nStep 2 — how far has it dropped by then? Vertically it is still a fall from rest, now lasting t₁:\nΔy = ½g·t₁² = ½ · 9.81 · 0.152² ≈ 0.114 m\nStep 3 — compare with the net. It started 0.30 m above the table, so above the net it is at\ny = h − Δy = 0.30 − 0.114 ≈ 0.19 m > 0.152 m → over the net ✓\nCheck — does it land on the table? In the whole fall (0.247 s from (a)) it flies\nx = u·t = 9.0 · 0.247 ≈ 2.2 m < 2.74 m ✓\nSo the ball lands on the far half, about half a metre before the end of the table.\n(d)(i) What is happening. After the bounce the ball flies freely again: only gravity acts, no air resistance, so its total mechanical energy stays the same all the way to the top. So \"just after the bounce\" = \"at the highest point\", and at the top we know everything.\nWhat we know. At the top the ball moves only horizontally, v_top = 8.5 m s⁻¹, at h_top = 0.20 m.\nMass m = 2.7 g = 0.0027 kg\nWhat we choose. Energy just after the bounce (at table level, E_p = 0) = kinetic + potential energy at the top:\nE_k = ½m·v_top² + m·g·h_top\nE_k = ½ · 0.0027 · 8.5² + 0.0027 · 9.81 · 0.20 ≈ 0.098 + 0.005 ≈ 0.10 J\nWhat it means. Almost all the energy is kinetic: the 0.20 m of height costs only 5 mJ.\n(ii) What is happening. The bat does not move and the collision is elastic, so the ball keeps its speed and only reverses: +8.5 m s⁻¹ becomes −8.5 m s⁻¹. The force comes from how fast the momentum changes.\nWhat we choose. Change of momentum — final minus initial:\nΔp = m·v − m·(−v) = 2mv\nΔp = 2 · 0.0027 · 8.5 ≈ 0.0459 N s\nThe average force is the change of momentum divided by the contact time:\nF = Δp/Δt = 0.0459/0.012 ≈ 3.8 N\nWatch out. Δp is 2mv, not mv: the ball does not just stop, it comes back. Stopping alone would give half the force.\nTwo significant figures, like 0.012 s and 2.7 g. By Newton's third law, the force of the ball on the bat has the same size as the force of the bat on the ball.",
-      answer: "(a) t = √(2h/g) ≈ 0.25 s\n(b) straight line from (0, 0) to (0.25 s, 2.5 m s⁻¹)\n(c) height at the net ≈ 0.19 m > 0.152 m\n(d)(i) E_k ≈ 0.10 J (ii) F = 2mv/Δt ≈ 3.8 N",
+      images: [], figures: ["cards/figures/A3-P044_1.svg", "cards/figures/A3-P044_2.svg", "cards/figures/A3-P044_3.svg"], solutionFig: "cards/solutions/A3-P044.svg", keyInfo: "height of 0.30 m → h\n9.0 m s⁻¹ horizontally → u_x, u_y = 0\nair resistance is negligible → v_x constant; energy conserved in flight\nhighest point 0.20 m above the table → v_y = 0 there\nhorizontal speed of 8.5 m s⁻¹ → v at the highest point\n2.7 g → m (g → kg)\nShow that the time taken for the ball to reach the surface of the table is about 0.25 s → show\nvertical component of velocity v_y → find v_y\n+9.8 m s⁻² → g, down is positive\nmiddle of the table → net at half the length\nlength of 2.74 m → 1.37 m to the net\nheight of 15.2 cm → net height (cm → m)\nShow that the ball will go over the net → show\nkinetic energy of the ball immediately after the bounce → find E_k\nstill and vertical → bat does not move\n0.012 s → Δt\ncollision is elastic → v → −v\naverage force exerted by the ball on the bat → find F\nappropriate number of significant figures → as few as the data",
+      statement: "Two players are playing table tennis. Player A hits the ball at a height of 0.30 m above the edge of the table, measured from the top of the table to the bottom of the ball. The initial speed of the ball is 9.0 m s⁻¹ horizontally. Assume that air resistance is negligible.\n[Figure 1]\nThe ball bounces and then reaches a highest point 0.20 m above the table with a horizontal speed of 8.5 m s⁻¹. The mass of the ball is 2.7 g.\n(a) Show that the time taken for the ball to reach the surface of the table is about 0.25 s. [1]\n(b) Sketch, on the axes, a graph showing the variation with time of the vertical component of velocity v_y of the ball until it reaches the table surface. Take g to be +9.8 m s⁻². [2]\n[Figure 2]\n(c) The net is stretched across the middle of the table. The table has a length of 2.74 m and the net has a height of 15.2 cm. Show that the ball will go over the net. [3]\n(d) (i) Determine the kinetic energy of the ball immediately after the bounce. [2]\n(ii) Player B intercepts the ball when it is at its highest point. Player B holds the bat still and vertical. The ball is in contact with the bat for 0.012 s. Assume that the collision is elastic.\n[Figure 3]\nCalculate the average force exerted by the ball on the bat. State your answer to an appropriate number of significant figures. [3]",
+      solution: "(a) What is happening. Until the ball touches the table, only gravity acts on it. So the motion splits into two independent parts: horizontally the ball keeps its 9.0 m s⁻¹, vertically it simply falls, exactly like a dropped ball.\nWhat we know. \"Hit horizontally\" means the ball has no vertical speed at the start:\nu_y = 0\nIt falls h = 0.30 m, with acceleration g.\nWhat we choose. The time of the fall depends only on the vertical motion. We know u_y, a and the displacement, and we want t — so we take S = u·t + ½at² with u_y = 0:\nh = ½gt²\nt = √(2h/g)\nt = √(2 · 0.30/9.8) ≈ 0.247 s ≈ 0.25 s ✓\nWhat it means. The 9.0 m s⁻¹ did not appear anywhere: a faster hit does not make the ball fall faster. It only carries it further in the same 0.25 s.\n(b) What we know. v_y starts at 0 (hit horizontally), and every second gravity adds 9.8 m s⁻¹ downwards (g = +9.8 m s⁻², so down counts as positive here).\nWhat we choose. Velocity at a time t: v = u + at, with u_y = 0:\nv_y = g·t = 9.8·t\nv_y grows in proportion to t, so the graph is a straight line through the origin with gradient g. When the ball reaches the table:\nv_y = 9.8 · 0.247 ≈ 2.4 m s⁻¹\nAnswer. A straight line from (0, 0) to (0.25 s, 2.4 m s⁻¹). It stops there: at that moment the ball hits the table.\n[Solution figure]\nWatch out. Do not continue the line after 0.25 s — the question asks only until the ball reaches the table.\n(c) What is happening. The ball clears the net if, at the moment it is above the net, it is still higher than 15.2 cm. So we need the height of the ball when it has travelled half the table.\nStep 1 — when is the ball above the net? The net is in the middle: 2.74/2 = 1.37 m from the edge. Horizontally the speed does not change (no force acts horizontally), so the time is the distance divided by the speed:\nt₁ = x/u = 1.37/9.0 ≈ 0.152 s\nStep 2 — how far has it dropped by then? Vertically it is still a fall from rest, now lasting t₁:\nΔy = ½g·t₁² = ½ · 9.8 · 0.152² ≈ 0.113 m\nStep 3 — compare with the net. It started 0.30 m above the table, so above the net it is at\ny = h − Δy = 0.30 − 0.113 ≈ 0.19 m > 0.152 m → over the net ✓\nCheck — does it land on the table? In the whole fall (0.247 s from (a)) it flies\nx = u·t = 9.0 · 0.247 ≈ 2.2 m < 2.74 m ✓\nSo the ball lands on the far half, about half a metre before the end of the table.\n(d)(i) What is happening. After the bounce the ball flies freely again: only gravity acts, no air resistance, so its total mechanical energy stays the same all the way to the top. So \"just after the bounce\" = \"at the highest point\", and at the top we know everything.\nWhat we know. At the top the ball moves only horizontally, v_top = 8.5 m s⁻¹, at h_top = 0.20 m.\nMass m = 2.7 g = 0.0027 kg\nWhat we choose. Energy just after the bounce (at table level, E_p = 0) = kinetic + potential energy at the top:\nE_k = ½m·v_top² + m·g·h_top\nE_k = ½ · 0.0027 · 8.5² + 0.0027 · 9.8 · 0.20 ≈ 0.098 + 0.005 ≈ 0.10 J\nWhat it means. Almost all the energy is kinetic: the 0.20 m of height costs only 5 mJ.\n(ii) What is happening. The bat does not move and the collision is elastic, so the ball keeps its speed and only reverses: +8.5 m s⁻¹ becomes −8.5 m s⁻¹. The force comes from how fast the momentum changes.\nWhat we choose. Change of momentum — final minus initial:\nΔp = m·v − m·(−v) = 2mv\nΔp = 2 · 0.0027 · 8.5 ≈ 0.0459 N s\nThe average force is the change of momentum divided by the contact time:\nF = Δp/Δt = 0.0459/0.012 ≈ 3.8 N\nWatch out. Δp is 2mv, not mv: the ball does not just stop, it comes back. Stopping alone would give half the force.\nTwo significant figures, like 0.012 s and 2.7 g. By Newton's third law, the force of the ball on the bat has the same size as the force of the bat on the ball.",
+      answer: "(a) t = √(2h/g) ≈ 0.25 s\n(b) straight line from (0, 0) to (0.25 s, 2.4 m s⁻¹)\n(c) height at the net ≈ 0.19 m > 0.152 m\n(d)(i) E_k ≈ 0.10 J (ii) F = 2mv/Δt ≈ 3.8 N",
       meaning: "A ball of less than 3 g briefly pushes the bat with the weight of a 390 g object — short contact times make big forces.",
       whatIf: "What if the hit were perfectly inelastic (the ball stops dead on the bat)? Δp halves and the force halves to ≈ 1.9 N."
     },

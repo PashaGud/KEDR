@@ -93,6 +93,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   border:2px solid var(--ink);font-family:var(--f-struct);font-weight:700;font-size:15px}
 .tnode h2{font-family:var(--f-struct);font-size:19px;font-weight:600;line-height:1.25;margin:12px 0 4px}
 .tnode .meta{font-family:var(--f-struct);font-size:12.5px;color:var(--ink-muted)}
+.tnode .soon{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:999px;background:#f6dc8f;color:#5a3d06;font-family:var(--f-struct);font-size:12px;font-weight:600}
 .seen{position:absolute;top:14px;right:16px;font-family:var(--f-hand);font-size:19px;color:var(--qty-time)}
 
 .anchors{margin-top:16px;display:flex;flex-direction:column;gap:12px}
@@ -141,7 +142,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .side .group{margin:0 0 12px}
 .side .group .lbl{font-family:var(--f-struct);font-size:13.5px;font-weight:600;margin:0 0 7px}
 .side .chips{gap:6px}
-.side .chip{width:40px;height:40px;font-size:13px}
+.side .chip{min-width:40px;height:40px;padding:0 9px;border-radius:20px;font-size:13px}   /* 22.12: номера вида A2.1.13 помещаются */
 .link{display:flex;gap:10px;align-items:center;text-decoration:none;padding:8px 10px;border-radius:10px;border:1px solid var(--border-inner);
   background:var(--card-inner);font-family:var(--f-struct);font-size:14px;margin:0 0 7px}
 .link:hover{border-color:var(--ink-faint)}
@@ -222,7 +223,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .comic .skip{border:0;background:transparent;color:var(--ink-muted)}
 
 /* ---------- solved ---------- */
-.chip.opened::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--ink-faint);opacity:.6}
+.chip.opened::before{content:"";position:absolute;inset:-5px;border-radius:28px;border:1.5px solid var(--ink-faint);opacity:.6}
 .chip.solved{box-shadow:0 0 0 3px rgba(74,124,89,.45)}
 .chip.solved.hot,.chip.solved:hover{box-shadow:0 0 0 4px rgba(217,160,50,.35)}
 .clip{position:relative;overflow:hidden;border-radius:16px;box-shadow:var(--shadow);margin:0 0 22px}
@@ -366,11 +367,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="kedr-auth.js?v=20261222b"></script>
-<script src="course.js?v=20261212c"></script>
+<script src="course.js?v=20261222d"></script>
 <script src="cards/ru/T04_problems.js?v=20261130b"></script>
 <script src="home.js?v=20261222c"></script>
 <script src="feedback.js?v=20261118b"></script>
-<script src="kedr-lang.js?v=20261222a"></script>
+<script src="kedr-lang.js?v=20261222d"></script>
 <script>
 (function(){
 const K = window.KEDR;
@@ -476,6 +477,7 @@ function renderMap(){
         <span class="num">${cardNo(t.id)}</span>
         <h2>${esc(t.title)}</h2>
         <div class="meta">${mine.length} problem${mine.length===1?'':'s'}${t.after && t.after.length ? ' · after '+t.after.map(cardNo).join(', ') : ' · start here'}</div>
+        ${t.stub && !EGE ? '<span class="soon">theory coming soon</span>' : ''}
       </a>
       <div class="anchors">${groups.join('')}</div>
     </div>`;
@@ -806,7 +808,8 @@ function show(id){
 }
 const HOME = window.KedrHome({ K, order, seenMap: () => seen, solvedMap: () => solved, P, T, lbl, UNITS, unitOfId: id => T[id] ? unitOf(T[id]) : P[id] ? unitOf(T[home(P[id]).card]) : null, setUnit });
 const route = () => { let id = (location.hash.replace(/^#\/?/,'') || ''); try { id = decodeURIComponent(id); } catch(e) {} id = id.toUpperCase().replace(/^E(\d\.)/, 'Э$1');   // #Э2.9 и #E2.9 — номер ЕГЭ-задачи if (BYLBL[id]) id = BYLBL[id];
-  if (id === 'RESET') { try { ['kedr-seen','kedr-solved','kedr-planted','kedr-welcomed','kedr-welcomed-ege','kedr-last-stage','kedr-heard','kedr-rating','kedr-last'].forEach(k => localStorage.removeItem(k)); } catch(e) {}
+  if (id === 'RESET') { if (!confirm('Start again from zero? This erases your solved problems and your cedar in this browser.')) { location.hash = '#home'; return; }   // 22.12.2026: сначала спросить
+    try { ['kedr-seen','kedr-solved','kedr-planted','kedr-welcomed','kedr-welcomed-ege','kedr-last-stage','kedr-heard','kedr-rating','kedr-last'].forEach(k => localStorage.removeItem(k)); } catch(e) {}
     seen = {}; solved = {}; location.hash = '#home'; return; }
   show(id); };
 addEventListener('hashchange', route);

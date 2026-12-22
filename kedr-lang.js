@@ -89,7 +89,7 @@ function toggle(){
   document.head.appendChild(css);
   const d = document.createElement('div'); d.className = 'kedr-mode'; d.title = 'IB — English · ЕГЭ — по-русски · КОШ — 3D-модель базы';
   d.innerHTML = `<button data-m="ib" class="${MODE==='ib'?'on':''}">IB</button><button data-m="ege" class="${MODE==='ege'?'on':''}">ЕГЭ</button><button data-m="kosh">КОШ</button>`;   // 22.12.2026 (Павел): КОШ — 3D-прогулка по базе, отдельная страница kosh/
-  d.onclick = e => { const m = e.target.dataset && e.target.dataset.m; if (!m || m === MODE) return; if (m === 'kosh'){ location.href = 'kosh/'; return; } try { localStorage.setItem('kedr-mode', m); } catch(_){} location.reload(); };
+  d.onclick = e => { const m = e.target.dataset && e.target.dataset.m; if (!m || m === MODE) return; if (m === 'kosh'){ location.href = 'kosh/index.html'; return; } try { localStorage.setItem('kedr-mode', m); } catch(_){} location.reload(); };
   bar.insertBefore(d, bar.firstChild);
 }
 function start(){
