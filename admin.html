@@ -6,12 +6,19 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:7px 10px
 th{cursor:pointer;background:#ece8dc}tr.u:hover{background:#f3f7f4;cursor:pointer}
 .card{background:#fff;padding:14px;border-radius:10px;margin:14px 0}.muted{color:#888}button{padding:8px 14px}
 .kpi{display:inline-block;background:#fff;border-radius:10px;padding:10px 16px;margin:0 10px 10px 0}.kpi b{font-size:22px;display:block}
+.chat{background:#fff;border-radius:10px;padding:10px 14px;margin:0 0 8px;cursor:pointer;width:100%;box-sizing:border-box;text-align:left;border:1px solid #e2e2de;font:inherit;display:block}
+.chat.new{border-left:5px solid #c8452f}.chat.on{background:#eef3ec}.chat p{margin:3px 0 0;overflow-wrap:anywhere}
+#thread .msgs{max-height:55vh;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:10px 0}
+#thread .m{max-width:80%;padding:9px 13px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;background:#f1efe8;align-self:flex-start}#thread .m.f{background:#dcebdf;align-self:flex-end}
+#thread .m small{display:block;color:#666;font-size:12px}#thread textarea{width:100%;box-sizing:border-box;height:110px;font:16px/1.4 inherit;font-family:inherit;padding:10px}
+@media(max-width:760px){body{margin:12px}#app{overflow-x:auto}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="course.js"></script>
 </head><body>
+<div id="chats"></div>
 <h1>Kedr — ученики</h1><div id="app"><button id="in">Войти (Google)</button></div>
 <script>
 // Тот же конфиг, что в kedr-auth.js
@@ -31,7 +38,7 @@ const LBL = {}; K.theory.forEach(t => { const n = /^T\d+$/.test(t.id) ? parseInt
 const lbl = id => P[id] ? (LBL[id] || id) : T[id] ? 'Теория ' + (T[id].title || '') : id;
 const name = id => P[id] ? (P[id].concept || '') : '';
 const d = ts => ts && ts.toDate ? ts.toDate().toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'}) : '—';
-const esc = s => String(s ?? '').replace(/[<&]/g, c => ({'<':'&lt;','&':'&amp;'})[c]);
+const esc = s => String(s ?? '').replace(/[<>&"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const showErr = e => { app.insertAdjacentHTML('beforeend', `<p style="color:#b00">Вход не удался: ${esc(e.code || e.message)}</p>`); };
 document.getElementById('in').onclick = () => { const g = new firebase.auth.GoogleAuthProvider();
   auth.signInWithPopup(g).catch(e => /popup-blocked|operation-not-supported|popup-closed/.test(e.code) && e.code !== 'auth/popup-closed-by-user' ? auth.signInWithRedirect(g) : showErr(e)); };
@@ -39,7 +46,8 @@ auth.getRedirectResult().catch(showErr);
 let users = [], sortKey = 'lastSeen';
 auth.onAuthStateChanged(async u => {
   if (!u) return;
-  try { const s = await db.collection('users').get(); users = s.docs.map(x => ({ uid: x.id, ...x.data() })); render(); }
+  startChats();
+  try { const s = await db.collection('users').get(); users = s.docs.map(x => ({ uid: x.id, ...x.data() })); render(); if (chats.length) drawChats(); }
   catch (e) { app.innerHTML = `<p>Нет доступа (${esc(e.code)}). Почта ${esc(u.email)} должна совпадать с почтой в правилах Firestore.</p>`; }
 });
 function render() {
@@ -52,6 +60,55 @@ function render() {
     ${sorted.map(u => `<tr class="u" data-u="${u.uid}"><td>${esc(u.name)||'<span class=muted>без имени</span>'}</td><td>${esc(u.email)}</td><td>${u.exam === 'ege' ? 'ЕГЭ' : u.exam === 'ib' ? 'IB' + (u.level === 'SL' || u.level === 'HL' ? ' ' + u.level : '') : '—'}</td><td>${d(u.createdAt)}</td><td>${d(u.lastSeen)}</td><td>${Number(u.visits)||0}</td><td>${Number(u.nSeen)||0}</td><td>${Number(u.nSolved)||0}</td></tr>`).join('')}</table><div id="det"></div>`;
   app.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { sortKey = th.dataset.k; render(); });
   app.querySelectorAll('tr.u').forEach(tr => tr.onclick = () => detail(tr.dataset.u));
+}
+// ---------- разговоры с лесником (22.12.2026): chats/{uid} + messages ----------
+let chats = [], openUid = '', offThread = null, chatsOn = false;
+const FV = firebase.firestore.FieldValue, names = {}, est = { serverTimestamps: 'estimate' };
+const waiting = c => c.lastFrom === 'student' && !c.done;
+const who = uid => { const u = users.find(x => x.uid === uid); return (u && (u.name || u.email)) || names[uid] || 'ученик'; };
+function startChats() {
+  if (chatsOn) return; chatsOn = true;
+  db.collection('chats').orderBy('lastAt', 'desc').limit(200).onSnapshot(s => {
+    chats = s.docs.map(x => ({ uid: x.id, ...x.data(est) })); drawChats();
+    chats.filter(c => !users.some(u => u.uid === c.uid) && !(c.uid in names)).forEach(c => { names[c.uid] = ''; db.doc('users/' + c.uid).get().then(x => { const v = x.data() || {}; names[c.uid] = v.name || v.email || ''; drawChats(); }).catch(() => {}); });
+    if (!openUid) fromHash();
+  }, e => { chatsOn = false; document.getElementById('chats').innerHTML = `<h1>Разговоры</h1><p style="color:#b00">Не открываются (${esc(e.code)}). Проверь, что новые правила Firestore опубликованы.</p>`; });
+}
+function drawChats() {
+  const el = document.getElementById('chats'), n = chats.filter(waiting).length;
+  if (!document.getElementById('chatList')) el.innerHTML = '<h1>Разговоры <span class="muted" id="chatN"></span></h1><div id="chatList"></div><div id="thread"></div>';
+  document.title = (n ? `(${n}) ` : '') + 'Kedr — ученики';
+  document.getElementById('chatN').textContent = n ? `ждут ответа: ${n}` : '';
+  document.getElementById('chatList').innerHTML = chats.map(c => `<button class="chat${waiting(c) ? ' new' : ''}${c.uid === openUid ? ' on' : ''}" data-c="${esc(c.uid)}"><b>${esc(who(c.uid))}</b> <span class="muted">${c.task ? esc(lbl(c.task)) + ' · ' : ''}${d(c.lastAt)}</span><p>${c.lastFrom === 'forester' ? '<span class="muted">Ты: </span>' : ''}${esc(c.lastText)}</p></button>`).join('') || '<p class="muted">Пока никто не писал.</p>';
+  document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => openChat(b.dataset.c));
+  const t = document.querySelector('#thread h2'); if (t) t.textContent = who(openUid);
+  const nb = document.getElementById('noNeed'); if (nb) nb.hidden = !chats.some(c => c.uid === openUid && waiting(c));
+}
+function fromHash() { const m = location.hash.match(/^#chat=([\w-]+)$/); if (m && chats.some(c => c.uid === m[1])) openChat(m[1]); }
+addEventListener('hashchange', fromHash);
+function openChat(uid) {
+  if (openUid === uid) return;
+  const old = document.getElementById('reply'); if (old && old.value.trim() && !confirm('Ответ не отправлен. Открыть другой разговор?')) return;
+  if (offThread) offThread(); openUid = uid; history.replaceState(null, '', '#chat=' + uid); drawChats();
+  const box = document.getElementById('thread'), ref = db.doc('chats/' + uid);
+  box.innerHTML = `<div class="card"><h2>${esc(who(uid))}</h2><div class="msgs"></div><textarea id="reply" maxlength="4000" aria-label="Ответ" placeholder="Ответ от лесника…"></textarea><p><button id="answer">Ответить</button> <button id="noNeed">Ответ не нужен</button> <span id="rs" role="status"></span></p></div>`;
+  drawChats();
+  const list = box.querySelector('.msgs'), ta = document.getElementById('reply'), go = document.getElementById('answer'), rs = document.getElementById('rs');
+  offThread = ref.collection('messages').orderBy('t').limitToLast(200).onSnapshot(s => {
+    list.innerHTML = s.docs.map(x => { const m = x.data(est); return `<div class="m${m.from === 'forester' ? ' f' : ''}">${m.task ? `<small><a href="index.html#${encodeURIComponent(m.task)}" target="_blank" rel="noopener">${esc(lbl(m.task))}</a> ${esc(name(m.task))}</small>` : ''}${esc(m.text)}<small>${d(m.t)}</small></div>`; }).join('');
+    list.scrollTop = list.scrollHeight;
+  }, e => { rs.textContent = 'Не открылось: ' + e.code; });
+  go.onclick = async () => {
+    const text = ta.value.trim(); if (!text) return ta.focus();
+    const b = db.batch(), now = FV.serverTimestamp();
+    b.set(ref.collection('messages').doc(), { from: 'forester', text, t: now });
+    b.update(ref, { lastAt: now, lastForesterAt: now, lastFrom: 'forester', lastText: text.slice(0, 140), done: true });
+    go.disabled = true; rs.textContent = 'Отправляю…';
+    try { await b.commit(); ta.value = ''; rs.textContent = 'Отправлено'; } catch (e) { rs.textContent = 'Не отправилось: ' + (e.code || e.message); }
+    go.disabled = false;
+  };
+  document.getElementById('noNeed').onclick = () => ref.update({ done: true }).catch(e => { rs.textContent = 'Не вышло: ' + e.code; });
+  box.scrollIntoView({ behavior: 'smooth' });
 }
 async function detail(uid) {
   const u = users.find(x => x.uid === uid), pr = u.progress || {}, J = s => { try { return JSON.parse(s||'{}'); } catch(e){ return {}; } };

@@ -48,7 +48,7 @@ const RU = {
  "I know a bit of physics and maths, and a few tips on how to start and what to watch out for. I live up in the Russian mountains, with my lovely dog, Archik.":"Я немного разбираюсь в физике и математике и знаю, с чего начать и где обычно спотыкаются. Живу в горах, на Алтае, с моим псом Арчиком.",
  "Do you trust me, kid? I've walked this road myself. The hardest part is that you don't see progress quickly. It comes after months, sometimes years.":"Веришь мне? Я сам прошёл эту дорогу. Самое трудное в ней — результат виден не сразу. Он приходит через месяцы, а иногда и через годы.",
  "But when it comes, it puts a smile on your face. It means you were patient enough to see it. Oh, so many got scared and left before that moment. So patience is our key.":"Зато когда приходит — ты улыбаешься. Значит, тебе хватило терпения. А сколько людей испугались и сошли с дороги раньше… Так что терпение — наш главный ключ.",
- "Whenever you feel your patience getting weak, or even lost, come to me and we'll find it again. Keys are my thing.":"Если почувствуешь, что терпение кончается или совсем пропало, — приходи. Найдём. Ключи — это по моей части.",
+ "Whenever you feel your patience getting weak, or even lost, come to me and we'll find it again. Keys are my thing. And with any question, come back here, to me.":"Если почувствуешь, что терпение кончается или совсем пропало, — приходи. Найдём. Ключи — это по моей части.",
  "In Russia we say: chase two rabbits, and you'll catch neither. Meaning: focus on one thing.":"У нас говорят: за двумя зайцами погонишься — ни одного не поймаешь. То есть занимайся чем-то одним.",
  "We'll do the opposite. Alongside your learning, I'll ask you to do one more thing.":"А мы сделаем наоборот. Кроме учёбы, я попрошу тебя ещё об одном деле.",
  "Here's a seedling of the most majestic tree there is, if you ask me: a cedar. You, me and Archik will plant it together, and you'll look after it.":"Вот саженец самого красивого дерева на свете — по-моему, конечно. Это кедр. Мы с тобой и Арчиком посадим его вместе, а ухаживать за ним будешь ты.",
@@ -122,7 +122,7 @@ function levels(){
   let quiet = 0, timer = null;
   function wait(){ clearInterval(timer); quiet = 0; timer = setInterval(() => {
     if (cur()) { clearInterval(timer); paint(); return; }
-    const busy = document.querySelector('.comic, .kedr-dlg, #kedr-nudge') || document.documentElement.classList.contains('kedr-locked');
+    const busy = document.querySelector('.comic, .kedr-dlg, .kedr-chat, #kedr-nudge') || document.documentElement.classList.contains('kedr-locked');
     quiet = busy ? 0 : quiet + 1; if (quiet >= 4) { clearInterval(timer); ask(); } }, 500); }
   wait();
 }

@@ -280,6 +280,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pp-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .pp-chip{border:1px solid #cfc4aa;border-radius:999px;padding:6px 13px;font-size:13.5px;color:var(--ink);background:transparent;cursor:pointer;font-family:var(--f-struct)}
 .pp-chip.on{background:#4a7c59;border-color:#4a7c59;color:#fff}.pp-chip.on.low{background:#9a8c70;border-color:#9a8c70}
+.pp-forester{display:inline-block;margin-top:22px;padding:6px 0;font-family:var(--f-struct);font-size:14.5px;color:#1f6f4a}
 .pp-nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;font-family:var(--f-struct);font-size:13.5px}
 .pp-nav a{color:var(--ink-faint);text-decoration:none}.pp-nav a:hover{color:var(--ink)}
 .pp sub{font-size:.62em;vertical-align:-.25em;line-height:0}
@@ -366,12 +367,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="kedr-auth.js?v=20261222f"></script>
+<script src="kedr-auth.js?v=20261222g"></script>
+<script src="forester-chat.js?v=20261222g"></script>
 <script src="course.js?v=20261222e"></script>
 <script src="cards/ru/T04_problems.js?v=20261130b"></script>
-<script src="home.js?v=20261222c"></script>
+<script src="home.js?v=20261222g"></script>
 <script src="feedback.js?v=20261118b"></script>
-<script src="kedr-lang.js?v=20261222f"></script>
+<script src="kedr-lang.js?v=20261222g"></script>
 <script>
 (function(){
 const K = window.KEDR;
@@ -733,6 +735,7 @@ function problemPage(p, pv, nx){
   </div>
   <div class="pp-block pp-rate" id="xRate" ${r == null ? 'hidden' : ''}>How well did you understand it?
     <div class="pp-chips">${RATES.map((t, k) => `<button class="pp-chip${r === k ? ' on' + (k < 3 ? ' low' : '') : ''}" data-r="${k}">${t}</button>`).join('')}</div></div>
+  ${EGE ? '' : '<a class="pp-forester" href="#home">Stuck? The forester is waiting by your cedar</a>'}
   <div class="pp-nav"><a href="${pv ? '#' + pv : '#map'}">← previous</a>${twin ? `<a href="#${twin.id}">similar problem ↻</a>` : '<span></span>'}<a href="${nx ? '#' + nx : '#map'}">next →</a></div>
 </div>`;
 }
@@ -807,6 +810,7 @@ function show(id){
   window.scrollTo(0,0);
 }
 const HOME = window.KedrHome({ K, order, seenMap: () => seen, solvedMap: () => solved, P, T, lbl, UNITS, unitOfId: id => T[id] ? unitOf(T[id]) : P[id] ? unitOf(T[home(P[id]).card]) : null, setUnit });
+if (window.KedrChat) KedrChat.init({ story: () => HOME.welcome(), label: id => P[id] ? 'Problem ' + lbl(id) : T[id] ? 'Theory · ' + T[id].title : M[id] ? 'Maths card · ' + M[id].title : '' });
 const route = () => { let id = (location.hash.replace(/^#\/?/,'') || ''); try { id = decodeURIComponent(id); } catch(e) {} id = id.toUpperCase().replace(/^E(\d\.)/, 'Э$1');   // #Э2.9 и #E2.9 — номер ЕГЭ-задачи
   if (BYLBL[id]) id = BYLBL[id];
   if (id === 'RESET') { let acc = null; try { acc = localStorage.getItem('kedr-owner'); } catch(e) {}

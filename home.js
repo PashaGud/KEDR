@@ -21,7 +21,7 @@ const WELCOME = [
   { dog: 'look', pose: 'point', text: "I know a bit of physics and maths, and a few tips on how to start and what to watch out for. I live up in the Russian mountains, with my lovely dog, Archik." },
   { dog: 'lie', pose: 'think', text: "Do you trust me, kid? I've walked this road myself. The hardest part is that you don't see progress quickly. It comes after months, sometimes years." },
   { dog: 'sit', pose: 'think', text: "But when it comes, it puts a smile on your face. It means you were patient enough to see it. Oh, so many got scared and left before that moment. So patience is our key." },
-  { dog: 'look', pose: 'wave',  text: "Whenever you feel your patience getting weak, or even lost, come to me and we'll find it again. Keys are my thing." },
+  { dog: 'look', pose: 'wave',  text: "Whenever you feel your patience getting weak, or even lost, come to me and we'll find it again. Keys are my thing. And with any question, come back here, to me." },
   { dog: 'stand', dogFlip: true, pose: 'point', rabbits: true, text: "In Russia we say: chase two rabbits, and you'll catch neither. Meaning: focus on one thing." },
   { dog: 'beg', pose: 'offer', shovel: true, text: "We'll do the opposite. Alongside your learning, I'll ask you to do one more thing." },
   { dog: 'stand', pose: 'offer', shovel: true, text: "Here's a seedling of the most majestic tree there is, if you ask me: a cedar. You, me and Archik will plant it together, and you'll look after it." },
@@ -66,6 +66,13 @@ function cone(g, x, y){
   const c = el('g', { transform: `translate(${x} ${y}) rotate(${(rnd()-.5)*30})` }, g);
   el('ellipse', { cx: 0, cy: 0, rx: 5, ry: 8, fill: '#8a5a32' }, c);
   el('path', { d: 'M-4 -2 Q0 1 4 -2 M-4 3 Q0 6 4 3', stroke: '#5b3a20', 'stroke-width': .9, fill: 'none' }, c);
+}
+// письмо в руке лесника: видно, когда пришёл ответ (html.kedr-letter, см. forester-chat.js)
+function envelope(g, x, y, s){
+  const o = el('g', { transform: `translate(${x} ${y}) scale(${s})`, class: 'f-letter' }, g), e = el('g', { class: 'f-env' }, o);
+  el('rect', { x: -6, y: -34, width: 50, height: 34, rx: 3, fill: '#fffdf6', stroke: '#33291f', 'stroke-width': 2 }, e);
+  el('path', { d: 'M-6 -33 L19 -13 L44 -33', fill: 'none', stroke: '#33291f', 'stroke-width': 2 }, e);
+  el('circle', { cx: 19, cy: -13, r: 5, fill: '#c8452f' }, e);
 }
 // a cedar of a given stage, standing at (x, y)
 function cedar(g, x, y, stage, seen){
@@ -538,9 +545,18 @@ window.KedrHome = function(ctx){
       if (false) el('text', { x: sx, y: sy - 100, 'text-anchor': 'middle', 'font-family': 'Caveat', 'font-size': 24, fill: ENV.phase === 'night' ? '#ffb38a' : '#c8553d', stroke: ENV.phase === 'night' ? '#2e3854' : '#fff7ee', 'stroke-width': 4, 'paint-order': 'stroke', 'font-weight': 600 }, svg, 'Виталик'); }   // имя — цветом шапки и шарфа;   // 24.11: подпись ученика на ЕГЭ-сайте   // 24.11: stands at the unit the student is working on now
     // forester at the start of the trail
     const fg = el('g', { class: 'hot' }, svg);
-    forester(fg, 90, 735, planted ? 'wave' : 'offer', .72); archik(fg, 175, 770, .62);
-    el('text', { x: 40, y: 575, 'font-family': 'Caveat', 'font-size': 22, fill: '#f9f4e9' }, fg, planted ? 'need a hint? ask the forester' : '');
-    fg.addEventListener('click', () => welcome());
+    const F = PHONE ? { x: 722, y: 636, s: .46, dx: 56, dy: 8, ds: .4, tx: 692, ty: 530 } : { x: 90, y: 735, s: .72, dx: 85, dy: 35, ds: .62, tx: 40, ty: 575 };   // 22.12: на телефоне лесник раньше был за краем
+    forester(fg, F.x, F.y, planted ? 'wave' : 'offer', F.s); archik(fg, F.x + F.dx, F.y + F.dy, F.ds);
+    if (planted){
+      const T0 = { x: F.tx, y: F.ty, 'font-family': 'Caveat', 'font-size': PHONE ? 26 : 22, fill: '#f9f4e9' };
+      el('text', { ...T0, class: 'f-calm' }, fg, PHONE ? 'ask the forester' : 'need a hint? ask the forester');
+      el('text', { ...T0, class: 'f-letter', 'font-weight': 700 }, fg, 'a letter for you!');
+      envelope(fg, F.x + 54 * F.s, F.y - 184 * F.s, F.s * 1.1);
+    }
+    // 22.12 (этап 3): клик по леснику — чат; комикс — кнопкой внутри чата. ЕГЭ — как раньше, комикс
+    const talk = () => planted && window.KedrChat ? KedrChat.open() : welcome();
+    fg.setAttribute('role', 'button'); fg.setAttribute('tabindex', '0'); fg.setAttribute('aria-label', 'Ask the forester');
+    fg.addEventListener('click', talk); fg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); talk(); } });
     if (ENV.winter){   // на снегу светлые надписи и тропа не видны — делаем их тёмными
       trail.setAttribute('stroke', '#8e9bab');
       svg.querySelectorAll('text').forEach(t => { const f = t.getAttribute('fill'); if (f === '#f9f4e9' || f === '#f4ecdc'){ const N = ENV.phase === 'night'; t.setAttribute('fill', N ? '#eef2f5' : '#3d4c5c'); if (t.getAttribute('stroke')) t.setAttribute('stroke', N ? '#2e3854' : '#eef2f5'); } });

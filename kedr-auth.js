@@ -24,7 +24,8 @@
   const J = s => { try { return JSON.parse(s); } catch (e) { return s; } };
   const count = s => Object.keys(J(s || '{}') || {}).length;
   const RU = get('kedr-mode') === 'ege';
-  let uid = null, hadUser = false, pushTimer = null, pendingName = '';
+  let uid = null, myName = '', hadUser = false, pushTimer = null, pendingName = '';
+  const tell = () => dispatchEvent(new Event('kedr-user'));   // чат лесника: вошёл / вышел / жду связи
 
   // ---------- тексты: IB — английский, ЕГЭ — русский ----------
   const TX = RU ? {
@@ -142,7 +143,7 @@
     if (n < from) return;
     clearTimeout(nudgeTimer);
     nudgeTimer = setTimeout(() => {
-      if (uid || hadUser || win || document.getElementById('kedr-nudge') || document.querySelector('.comic, .kedr-dlg')) return;
+      if (uid || hadUser || win || document.getElementById('kedr-nudge') || document.querySelector('.comic, .kedr-dlg, .kedr-chat')) return;
       const d = document.createElement('div'); d.id = 'kedr-nudge'; d.setAttribute('role', 'status');
       d.innerHTML = `${TX.nudge(n)}<div><button class="g">${TX.save}</button><button class="no">${TX.later}</button></div>`;
       d.querySelector('.g').onclick = () => { d.remove(); showLogin(true); };
@@ -196,7 +197,8 @@
     await ref.update({ progress: {}, nSolved: 0, nSeen: 0, level: '' });
     set('kedr-reset', String(at)); del('kedr-reset-pending'); return true;
   }
-  window.KedrAuth = { signIn: showLogin, reset() { if (!get('kedr-owner')) return; set('kedr-reset-pending', String(Date.now())); if (uid) applyReset(db.doc('users/' + uid)).catch(() => {}); } };
+  window.KedrAuth = { db, FV, user: () => uid ? { uid, name: myName } : null, state: () => uid ? 'in' : hadUser || get('kedr-owner') ? 'wait' : 'guest',
+    signIn: showLogin, reset() { if (!get('kedr-owner')) return; set('kedr-reset-pending', String(Date.now())); if (uid) applyReset(db.doc('users/' + uid)).catch(() => {}); } };
 
   function askMix(n) {
     return new Promise(res => { const w = dialog(`<h2>${TX.mixT}</h2><p>${TX.mixP(n)}</p><button class="g">${TX.mixYes}</button><button class="e">${TX.mixNo}</button>`);
@@ -231,9 +233,9 @@
       uid = user.uid; hadUser = true; await Promise.race([save().catch(() => {}), new Promise(r => setTimeout(r, 3000))]);
       closeLogin(); const nd = document.getElementById('kedr-nudge'); if (nd) nd.remove();
       if (changed) { location.reload(); return; }                                          // страница нарисована по старым данным
-      chip(name || user.email || '');
+      myName = name; chip(name || user.email || ''); tell();
     } catch (e) {                                                                          // нет связи: в аккаунт ничего не пишем, повторим
-      console.warn('Kedr sync', e); chip(user.displayName || user.email || ''); setTimeout(() => { if (auth.currentUser) sync(auth.currentUser); }, 15000);
+      console.warn('Kedr sync', e); chip(user.displayName || user.email || ''); tell(); setTimeout(() => { if (auth.currentUser) sync(auth.currentUser); }, 15000);
     }
     syncing = false; lock(false);
   }
@@ -241,7 +243,7 @@
   auth.onAuthStateChanged(user => {
     if (user) { hadUser = true; sync(user); return; }
     const was = hadUser || get('kedr-owner'); uid = null;
-    if (was) { if (get('kedr-owner')) wipe(); location.reload(); return; }
-    lock(false); chip(null); maybeNudge();
+    if (was) { ['kedr-chat-draft', 'kedr-chat-open'].forEach(k => sessionStorage.removeItem(k)); if (get('kedr-owner')) wipe(); location.reload(); return; }
+    lock(false); chip(null); tell(); maybeNudge();
   });
 })();
