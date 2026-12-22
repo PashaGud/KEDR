@@ -112,12 +112,12 @@ function openChat(uid) {
 }
 async function detail(uid) {
   const u = users.find(x => x.uid === uid), pr = u.progress || {}, J = s => { try { return JSON.parse(s||'{}'); } catch(e){ return {}; } };
-  const solved = Object.keys(J(pr['kedr-solved'])), rating = J(pr['kedr-rating']);
+  const solved = Object.keys(J(pr['kedr-solved'])), rating = J(pr['kedr-rating']), learn = J(pr['kedr-learn']);
   const ev = await db.collection(`users/${uid}/events`).orderBy('t','desc').limit(100).get();
   const box = document.getElementById('det');
   box.innerHTML = `<div class="card"><h2>${esc(u.name)} <span class="muted">${esc(u.email)}</span></h2>
     <p class="muted">Устройство: ${esc(u.device)}</p>
-    <h3>Решено (${solved.length})</h3><p>${solved.map(id => `<b>${esc(lbl(id))}</b> ${esc(name(id))}${rating[id]?` — оценка ${esc(rating[id])}`:''}`).join('<br>') || '—'}</p>
+    <h3>Решено (${solved.length})</h3><p>${solved.map(id => `<b>${esc(lbl(id))}</b> ${esc(name(id))}${rating[id]?` — оценка ${esc(rating[id])}`:''}${learn[id]&&learn[id].r?` — ${learn[id].r==='helped'?'с подсказкой':'сам'}`:''}`).join('<br>') || '—'}</p>
     <h3>Последние действия</h3><table>${ev.docs.map(x => { const e = x.data(); return `<tr><td>${d(e.t)}</td><td>${({open:'открыл',solved:'решил',rating:'оценил'})[e.type]||esc(e.type)}</td><td><b>${esc(lbl(e.id))}</b> ${esc(name(e.id))}</td><td>${e.type==='rating'?esc(e.v):''}</td></tr>`; }).join('') || '<tr><td>нет</td></tr>'}</table></div>`;
   box.scrollIntoView({ behavior: 'smooth' });
 }

@@ -436,13 +436,28 @@ window.KedrHome = function(ctx){
   const root = document.getElementById('home'); let drawnPhone = null;
   const probs = K.problems.map(p => p.id), total = probs.length;
   const solvedCount = () => probs.filter(id => solvedMap()[id]).length;
-  const stageOf = n => STAGES.reduce((s, st, i) => (st.share === 'first' ? n >= 1 : n >= Math.ceil(st.share * total)) ? i : s, 0);
+  const stageOf = n => STAGES.reduce((s, st, i) => (st.share === 'first' ? n > 0 : n >= Math.ceil(st.share * total)) ? i : s, 0);
+  // 22.12.2026, этап 4: задача, решённая с подсказкой, даёт кедру половину (learn.js); остальное решённое — как раньше, 1
+  const LEARN = window.KedrLearn, growth = () => probs.reduce((s, id) => s + (solvedMap()[id] ? (LEARN ? LEARN.weight(id, solvedMap()) : 1) : 0), 0);
+  // ближайшая цель вместо «n of 416»: тема, в которой ученик сейчас, и сколько в ней осталось
+  const topic = p => p.linkLevel === 'card' ? p.anchors[0].split('#')[0] + '#__syn' : p.anchors[0];
+  function nearGoal(id){
+    if (!id) return null;
+    const left = K.problems.filter(p => !solvedMap()[p.id]);
+    const key = P[id] ? topic(P[id]) : T[id] ? ((T[id].anchors || []).map(a => id + '#' + a.id).find(k => left.some(p => topic(p) === k)) || (left.some(p => topic(p) === id + '#__syn') ? id + '#__syn' : null)) : null;
+    if (!key) return null;
+    const [c, a] = key.split('#'), ps = K.problems.filter(p => topic(p) === key), k = ps.filter(p => solvedMap()[p.id]).length;
+    const x = T[c] && (T[c].anchors || []).find(q => q.id === a);
+    return { title: a === '__syn' ? 'Whole-card challenges' : x ? x.title : T[c] ? T[c].title : '', k, n: ps.length };
+  }
   // Логика кнопок — КНОПКИ.md
-  const done = id => P[id] ? !!solvedMap()[id] : !!seenMap()[id];
+  const done = id => P[id] ? !!solvedMap()[id] || !!(LEARN && LEARN.waiting(id, solvedMap())) : !!seenMap()[id];
   const inOrder = order.filter(id => P[id] || T[id]);
   const unitIdx = id => Math.max(0, UNITS.indexOf(unitOfId(id)));
   function nextStep(){
     if (document.documentElement.classList.contains('ege')) return { id: 'T04', label: 'Открыть: Баллистика' };   // 24.11: в ЕГЭ пока только T04
+    const back = LEARN && LEARN.due(solvedMap());
+    if (back && P[back.id]) return { id: back.id, label: 'Time to come back → ' + nm(back.id), note: back.id === back.from ? 'you used some help last time; now try it on your own' : 'like ' + nm(back.from) + ', where you used some help' };
     const last = store.get('kedr-last', null), anySeen = Object.keys(seenMap()).length;
     const first = UNITS.map(u => inOrder.find(id => unitOfId(id) === u)).find(Boolean);
     if (!anySeen && !last) return { id: first, label: 'Start → ' + unitOfId(first) };
@@ -465,10 +480,11 @@ window.KedrHome = function(ctx){
 
   function render(animatePlant){
     const planted = store.get('kedr-planted', false);
-    const n = solvedCount(), st = stageOf(n), S = STAGES[st];
+    const n = solvedCount(), st = stageOf(growth()), S = STAGES[st];
     const last = store.get('kedr-last-stage', st);
     const heard = store.get('kedr-heard', {});
     const step = nextStep(), mapUnit = (step && unitOfId(step.id)) || unitOfId(store.get('kedr-last', null)) || UNITS[0];
+    const EGE_HOME = document.documentElement.classList.contains('ege'), goal = EGE_HOME ? null : nearGoal(step && step.id);
     const speech = planted && !animatePlant ? SPEECHES.find(sp => !heard[sp.id] && sp.when(n)) : null;
     root.innerHTML = `
       <svg id="homeSvg" viewBox="0 0 1400 860" preserveAspectRatio="xMidYMid slice"></svg>
@@ -482,11 +498,13 @@ window.KedrHome = function(ctx){
         <div class="kicker">Your cedar</div>
         <div class="stage">${S.name}</div>
         <div class="hand" style="font-size:20px;margin:-2px 0 10px">${S.note}</div>
-        <div class="bar2"><i style="width:${Math.round(100*n/total)}%"></i></div>
-        <div class="small">${n} of ${total} problems solved</div>
+        ${goal ? `<div class="small">Nearest goal: <b>${goal.title}</b></div>
+        <div class="bar2" style="margin-top:6px"><i style="width:${Math.round(100*goal.k/goal.n)}%"></i></div>
+        <div class="small">${goal.n === goal.k ? 'topic finished' : (goal.n - goal.k) + (goal.n - goal.k === 1 ? ' problem' : ' problems') + ' to go'}${n ? ' · ' + n + ' solved so far' : ''}</div>` : EGE_HOME ? `<div class="bar2"><i style="width:${Math.round(100*n/total)}%"></i></div>
+        <div class="small">${n} of ${total} problems solved</div>` : `<div class="small">${n} solved</div>`}
         <svg class="rings" viewBox="-60 -60 120 120" id="ringsSvg"></svg>
         <div class="small" style="text-align:center;margin-top:-4px">each ring — one unit: ${UNITS[0]} inside → ${UNITS[UNITS.length-1]} outside</div>
-        ${step ? `<a class="cta" href="#${step.id}">${step.label}</a><div class="goal">${goalText(step.id)}</div>` : `<a class="cta" href="#map">All solved — open the map</a>`}
+        ${step ? `<a class="cta" href="#${step.id}">${step.label}</a><div class="goal">${step.note || goalText(step.id)}</div>` : `<a class="cta" href="#map">All solved — open the map</a>`}
         <a class="cta ghost" href="#map" id="unitMapBtn">Map: ${mapUnit}</a>
       </div>` : ''}
       ${speech ? `<div class="say"><div class="hand">${speech.text}</div><button class="next">Got it</button></div>` : ''}

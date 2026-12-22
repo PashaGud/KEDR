@@ -9,7 +9,7 @@
     projectId:"cedar-phy",
     appId:"1:554571166525:web:d902825ed39c5b2a344b54"
   };
-  const SYNC_KEYS = ['kedr-seen','kedr-solved','kedr-rating','kedr-planted','kedr-welcomed','kedr-last-stage','kedr-heard','kedr-unit','kedr-last','kedr-welcomed-ege','kedr-level'];
+  const SYNC_KEYS = ['kedr-seen','kedr-solved','kedr-rating','kedr-planted','kedr-welcomed','kedr-last-stage','kedr-heard','kedr-unit','kedr-last','kedr-welcomed-ege','kedr-level','kedr-learn'];
   const LOCAL_KEYS = ['kedr-owner','kedr-ask','kedr-reset','kedr-reset-pending'];   // служебные, в аккаунт не уходят
   const LOG_KEYS = { 'kedr-seen': 'open', 'kedr-solved': 'solved', 'kedr-rating': 'rating' };
   const ASK_AFTER = 3, ASK_AGAIN = 10;     // гостю: предложить аккаунт после 3 решённых; после отказа — ещё через 10
@@ -161,6 +161,7 @@
     if (A && B && typeof A === 'object' && typeof B === 'object' && !Array.isArray(A)) {
       const r = Object.assign({}, A, B);
       if (k === 'kedr-rating') Object.keys(A).forEach(i => { if ((A[i] || 0) > (B[i] || 0)) r[i] = A[i]; });
+      if (k === 'kedr-learn') Object.keys(A).forEach(i => { if (((A[i] || {}).at || 0) > ((B[i] || {}).at || 0)) r[i] = A[i]; });   // новее то, что трогали позже
       return JSON.stringify(r);
     }
     return b;
