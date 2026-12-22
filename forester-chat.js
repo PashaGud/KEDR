@@ -4,7 +4,7 @@
    Класс html.kedr-letter — «пришёл ответ»: лесник машет письмом, на «My cedar» точка. */
 (function () {
   // Google-форма для писем Павлу: строку выдаёт setup() из firebase/уведомления.gs. Пусто — письма не шлём, чат работает. Почту сюда не писать!
-  const MAIL = null;
+  const MAIL = { form: '1FAIpQLScF0tgyqOVHVDSi6GYsoXZqxbfTe1AVDGOsHZ1H0hSVlN4gPw', q: 'entry.169439513', name: 'entry.831777629', task: 'entry.1390465553', uid: 'entry.52686387' };
   const MAX = 1500, GAP = 6000;                       // в правилах базы: 1500 знаков и не чаще раза в 5 секунд
   const DRAFT = 'kedr-chat-draft', REOPEN = 'kedr-chat-open';   // sessionStorage: черновик переживает вход и перезагрузку
   if (document.documentElement.classList.contains('ege')) return;
