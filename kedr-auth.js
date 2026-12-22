@@ -29,7 +29,7 @@
 
   // ---------- тексты: IB — английский, ЕГЭ — русский ----------
   const TX = RU ? {
-    signin: 'Войти', signout: 'выйти', title: 'Сохрани свой кедр', lead: 'С аккаунтом прогресс сохраняется на любом устройстве. Без него сайт тоже работает.',
+    signin: 'Войти', signout: 'выйти', acc: 'Твой аккаунт', saveName: 'Сохранить имя', title: 'Сохрани свой кедр', lead: 'С аккаунтом прогресс сохраняется на любом устройстве. Без него сайт тоже работает.',
     google: 'Войти через Google', or: 'или по почте', name: 'Имя и фамилия', mail: 'Почта', pass: 'Пароль (от 6 символов)', go: 'Войти', reg: 'Зарегистрироваться',
     toReg: 'Нет аккаунта? Зарегистрироваться', toIn: 'Уже есть аккаунт? Войти', close: 'Закрыть', needName: 'Напиши имя', needMail: 'Напиши почту и пароль', wait: 'Подожди…', forgot: 'Забыли пароль?', forgotMail: 'Напиши почту, и мы пришлём ссылку', sent: 'Если для этой почты есть аккаунт, ссылка отправлена. Проверь и папку «Спам».',
     nudge: n => `Решено задач: ${n}. Сохрани кедр в аккаунте, чтобы он не потерялся.`, save: 'Сохранить прогресс', later: 'Не сейчас',
@@ -37,7 +37,7 @@
     unsaved: 'Последние шаги ещё не сохранились: нет связи. Всё равно выйти?',
     err: { cred: 'Неверная почта или пароль', used: 'Эта почта уже зарегистрирована — войди', weak: 'Пароль короче 6 символов', mail: 'Неверная почта', many: 'Слишком много попыток. Подожди немного', net: 'Нет связи с сервером. Проверь интернет', other: 'Не получилось. Попробуй ещё раз' }
   } : {
-    signin: 'Sign in', signout: 'sign out', title: 'Keep your cedar', lead: 'An account saves your progress on every device. The site works without one too.',
+    signin: 'Sign in', signout: 'sign out', acc: 'Your account', saveName: 'Save name', title: 'Keep your cedar', lead: 'An account saves your progress on every device. The site works without one too.',
     google: 'Continue with Google', or: 'or by email', name: 'First and last name', mail: 'Email', pass: 'Password (6 characters or more)', go: 'Sign in', reg: 'Create account',
     toReg: 'No account yet? Create one', toIn: 'Already have an account? Sign in', close: 'Close', needName: 'Please write your name', needMail: 'Please fill in your email and password', wait: 'One moment…', forgot: 'Forgot password?', forgotMail: 'Fill in your email and we will send you a link', sent: 'If this email has an account, a link is on its way. Check your spam folder too.',
     nudge: n => `You have solved ${n} problems. Save your cedar to an account so it does not get lost.`, save: 'Save my progress', later: 'Not now',
@@ -128,11 +128,20 @@
     ready(() => {
       let c = document.getElementById('kedr-chip'); if (!c) { c = document.createElement('div'); c.id = 'kedr-chip'; const at = document.querySelector('header.bar .spacer'); at ? at.after(c) : document.body.appendChild(c); }
       c.innerHTML = '';
-      if (name != null) { const s = document.createElement('span'); s.className = 'n'; s.textContent = s.title = name; c.appendChild(s); }
+      if (name != null) { const s = document.createElement('span'); s.className = 'n'; s.textContent = s.title = name; s.setAttribute('role', 'button'); s.tabIndex = 0; s.style.cursor = 'pointer'; s.onclick = account; s.onkeydown = e => { if (e.key === 'Enter') account(); }; c.appendChild(s); }
       const a = document.createElement('a'); a.setAttribute('role', 'button'); a.tabIndex = 0; a.textContent = name != null ? TX.signout : TX.signin;
       a.onclick = name != null ? signOut : () => showLogin(false); a.onkeydown = e => { if (e.key === 'Enter') a.onclick(); };
       c.appendChild(a);
     });
+  }
+
+  // ---------- нажали на имя: какая это почта и как меня подписывать ----------
+  function account() {
+    const u = auth.currentUser; if (!uid || !u) return;
+    const w = dialog(`<button class="x" aria-label="${TX.close}">×</button><h2>${TX.acc}</h2><p id="ka-mail"></p><form><input id="ka-name" maxlength="60" autocomplete="name" placeholder="${TX.name}" aria-label="${TX.name}"><div class="err" role="alert"></div><button class="g">${TX.saveName}</button></form>`, () => {});
+    const $ = s => w.d.querySelector(s); $('#ka-mail').textContent = u.email || ''; $('#ka-name').value = myName; $('.x').onclick = w.close;
+    $('form').onsubmit = async e => { e.preventDefault(); const n = $('#ka-name').value.trim(); if (!n) { $('.err').textContent = TX.needName; return; }
+      try { await db.doc('users/' + uid).set({ name: n }, { merge: true }); myName = n; chip(n); w.close(); } catch (x) { $('.err').textContent = TX.err.net; } };
   }
 
   // ---------- гость: предложить аккаунт ----------
@@ -167,7 +176,48 @@
     return b;
   }
   const summary = p => ({ nSolved: count(p['kedr-solved']), nSeen: count(p['kedr-seen']), level: J(p['kedr-level'] || '""') || '', lastActive: FV.serverTimestamp() });
-  function save() { clearTimeout(pushTimer); pushTimer = null; const p = localProgress(); return db.doc('users/' + uid).set(Object.assign({ progress: p }, summary(p)), { merge: true }); }
+  /* 22.12.2026: телефон и компьютер открыты одновременно. base — что эта страница и аккаунт знали вместе в прошлый раз.
+     В аккаунт уходит только то, что изменилось здесь; чужие изменения не затираются. */
+  let base = {}, syncing = false;
+  const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
+  function merge3(cloud, local, was) {   // строки одного ключа
+    if (local === was) return cloud;
+    if (local == null) return cloud === was ? undefined : cloud;
+    const C = J(cloud || '{}'), L = J(local), W = J(was || '{}');
+    if (!isObj(C) || !isObj(L) || !isObj(W)) return local;
+    const r = Object.assign({}, C);
+    Object.keys(L).forEach(i => { if (JSON.stringify(L[i]) !== JSON.stringify(W[i])) r[i] = L[i]; });
+    Object.keys(W).forEach(i => { if (!(i in L)) delete r[i]; });
+    return JSON.stringify(r);
+  }
+  async function save() {
+    clearTimeout(pushTimer); pushTimer = null;
+    const p = localProgress(), was = base, ref = db.doc('users/' + uid);
+    const all = await db.runTransaction(async t => {
+      const s = await t.get(ref), cloud = (s.exists && s.data().progress) || {}, out = {};
+      SYNC_KEYS.forEach(k => { const v = merge3(cloud[k], p[k], was[k]); if (v != null) out[k] = v; });
+      t.set(ref, Object.assign({ progress: out }, summary(out)), { merge: true });
+      return out;
+    });
+    base = p; return all;
+  }
+  // Вернулись на вкладку: забрать то, что сделано на другом устройстве, и показать
+  let pulling = false, hiddenAt = 0;
+  async function pull() {
+    if (!uid || pulling || syncing) return; pulling = true;
+    try {
+      const all = await save(), now = localProgress();
+      if (SYNC_KEYS.every(k => now[k] === base[k])) {   // пока ждали, здесь ничего не нажали
+        let shown = false;
+        SYNC_KEYS.forEach(k => { if (all[k] === now[k]) return; if (all[k] == null) del(k); else set(k, all[k]); if (LOG_KEYS[k] || k === 'kedr-learn' || k === 'kedr-level') shown = true; });
+        base = localProgress();
+        if (shown) { location.reload(); return; }
+      }
+    } catch (e) { console.warn('Kedr pull', e); }
+    pulling = false;
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { hiddenAt = Date.now(); if (uid && pushTimer) save().catch(() => {}); } else if (Date.now() - hiddenAt > 3000) pull(); });
+  addEventListener('pageshow', e => { if (e.persisted) pull(); });
   function push() { if (!uid) return; clearTimeout(pushTimer); pushTimer = setTimeout(() => save().catch(() => {}), 1500); }
 
   Storage.prototype.setItem = function (k, v) {
@@ -206,7 +256,6 @@
       w.d.querySelector('.g').onclick = () => { w.close(); res(true); }; w.d.querySelector('.e').onclick = () => { w.close(); res(false); }; });
   }
 
-  let syncing = false;
   async function sync(user) {
     if (syncing) return; syncing = true;
     const ref = db.doc('users/' + user.uid);
@@ -231,7 +280,7 @@
       await ref.set({ name, email: user.email || '', exam: mode || 'ib', createdAt: data.createdAt || FV.serverTimestamp(), lastSeen: FV.serverTimestamp(),
         visits: FV.increment(first ? 1 : 0), device: navigator.userAgent.slice(0, 120) }, { merge: true });
       sessionStorage.setItem('kedr-visit', '1');
-      uid = user.uid; hadUser = true; await Promise.race([save().catch(() => {}), new Promise(r => setTimeout(r, 3000))]);
+      base = cloud; uid = user.uid; hadUser = true; await Promise.race([save().catch(() => {}), new Promise(r => setTimeout(r, 3000))]);
       closeLogin(); const nd = document.getElementById('kedr-nudge'); if (nd) nd.remove();
       if (changed) { location.reload(); return; }                                          // страница нарисована по старым данным
       myName = name; chip(name || user.email || ''); tell();
