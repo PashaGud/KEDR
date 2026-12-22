@@ -85,11 +85,12 @@ function toggle(){
   if (document.querySelector('.kedr-mode')) return;
   const bar = document.querySelector('header.bar'); if (!bar) return;
   const css = document.createElement('style'); css.textContent = `.kedr-mode{display:inline-flex;border:1.5px solid currentColor;border-radius:999px;overflow:hidden;margin-right:12px;font:600 13px 'Bricolage Grotesque',system-ui,sans-serif;vertical-align:middle;flex:none}
-.kedr-mode button{all:unset;cursor:pointer;padding:3px 10px;opacity:.6}.kedr-mode button.on{background:#33291f;color:#f4ecdc;opacity:1}`;
+.kedr-mode button{all:unset;cursor:pointer;padding:3px 10px;opacity:.6}.kedr-mode button.on{background:#33291f;color:#f4ecdc;opacity:1}
+@media(max-width:760px){.kedr-mode{margin-right:0;font-size:12px}.kedr-mode button{padding:4px 7px}header.bar .kedr-lvl{margin-right:0;font-size:12px}}`;
   document.head.appendChild(css);
-  const d = document.createElement('div'); d.className = 'kedr-mode'; d.title = MODE === 'ege' ? 'IB — English · ЕГЭ — по-русски · КОШ — 3D-модель базы' : 'IB in English · ЕГЭ in Russian · КОШ: 3D model';
-  d.innerHTML = `<button data-m="ib" class="${MODE==='ib'?'on':''}">IB</button><button data-m="ege" class="${MODE==='ege'?'on':''}">ЕГЭ</button><button data-m="kosh">КОШ</button>`;   // 22.12.2026 (Павел): КОШ — 3D-прогулка по базе, отдельная страница kosh/
-  d.onclick = e => { const m = e.target.dataset && e.target.dataset.m; if (!m || m === MODE) return; if (m === 'kosh'){ location.href = 'kosh/index.html'; return; } try { localStorage.setItem('kedr-mode', m); } catch(_){} location.reload(); };
+  const d = document.createElement('div'); d.className = 'kedr-mode'; d.title = MODE === 'ege' ? 'IB — English · ЕГЭ — по-русски · КОШ и Талдура — 3D-прогулки' : 'IB in English · ЕГЭ in Russian · КОШ, Талдура: 3D walks';
+  d.innerHTML = `<button data-m="ib" class="${MODE==='ib'?'on':''}">IB</button><button data-m="ege" class="${MODE==='ege'?'on':''}">ЕГЭ</button><button data-m="kosh">КОШ</button><button data-m="taldura">Талдура</button>`;   // 22.12.2026 (Павел): КОШ — 3D-прогулка по базе, отдельная страница kosh/; 23.12: Талдура — 3D-прогулка по лагерю, taldura/
+  d.onclick = e => { const m = e.target.dataset && e.target.dataset.m; if (!m || m === MODE) return; if (m === 'kosh' || m === 'taldura'){ location.href = m + '/index.html'; return; } try { localStorage.setItem('kedr-mode', m); } catch(_){} location.reload(); };
   bar.insertBefore(d, bar.firstChild);
 }
 /* ---------- SL / HL (22.12.2026, этап 2) ----------
