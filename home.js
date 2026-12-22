@@ -432,17 +432,27 @@ function snowfall(svg){
 
 /* ---------- home page ---------- */
 window.KedrHome = function(ctx){
-  const { K, order, seenMap, solvedMap, P, T, lbl, UNITS, unitOfId, setUnit } = ctx;
+  const { K, order, seenMap, solvedMap, P, T, lbl, UNITS, unitOfId, setUnit, route = {} } = ctx;
   const root = document.getElementById('home'); let drawnPhone = null;
   const probs = K.problems.map(p => p.id), total = probs.length;
   const solvedCount = () => probs.filter(id => solvedMap()[id]).length;
-  const stageOf = n => STAGES.reduce((s, st, i) => (st.share === 'first' ? n > 0 : n >= Math.ceil(st.share * total)) ? i : s, 0);
+  /* Доля роста. Раздел с маршрутом пройден, когда решён маршрут; раздел без маршрута — все его задачи. Разделы равны, B.4 для SL не считается.
+     Берём большее из старого счёта и нового, чтобы ни у кого кедр не уменьшился. */
+  const w1 = id => solvedMap()[id] ? (window.KedrLearn ? KedrLearn.weight(id, solvedMap()) : 1) : 0;
+  function grown(n){
+    if (document.documentElement.classList.contains('ege')) return n / total;
+    const sl = store.get('kedr-level', '') === 'SL', parts = UNITS.map(u => { const ids = route[u] ? route[u].map(g => g.main).filter(id => P[id]) : probs.filter(id => unitOfId(id) === u && !(sl && P[id].level === 'HL')); return ids.length ? ids.reduce((s, id) => s + w1(id), 0) / ids.length : null; }).filter(x => x != null);
+    return Math.max(n / total, parts.reduce((s, x) => s + x, 0) / Math.max(1, parts.length));
+  }
+  const stageOf = n => { const g = grown(n) + 1e-9; return STAGES.reduce((s, st, i) => (st.share === 'first' ? n > 0 : g >= st.share) ? i : s, 0); };
   // 22.12.2026, этап 4: задача, решённая с подсказкой, даёт кедру половину (learn.js); остальное решённое — как раньше, 1
   const LEARN = window.KedrLearn, growth = () => probs.reduce((s, id) => s + (solvedMap()[id] ? (LEARN ? LEARN.weight(id, solvedMap()) : 1) : 0), 0);
   // ближайшая цель вместо «n of 416»: тема, в которой ученик сейчас, и сколько в ней осталось
   const topic = p => p.linkLevel === 'card' ? p.anchors[0].split('#')[0] + '#__syn' : p.anchors[0];
   function nearGoal(id){
     if (!id) return null;
+    const U = unitOfId(id), R = route[U];
+    if (R) { const ids = R.map(g => g.main).filter(x => P[x]), k = ids.filter(x => solvedMap()[x]).length; if (k < ids.length) return { title: U + ' route', k, n: ids.length }; }
     const left = K.problems.filter(p => !solvedMap()[p.id]);
     const key = P[id] ? topic(P[id]) : T[id] ? ((T[id].anchors || []).map(a => id + '#' + a.id).find(k => left.some(p => topic(p) === k)) || (left.some(p => topic(p) === id + '#__syn') ? id + '#__syn' : null)) : null;
     if (!key) return null;
@@ -461,13 +471,21 @@ window.KedrHome = function(ctx){
     const last = store.get('kedr-last', null), anySeen = Object.keys(seenMap()).length;
     const first = UNITS.map(u => inOrder.find(id => unitOfId(id) === u)).find(Boolean);
     if (!anySeen && !last) return { id: first, label: 'Start → ' + unitOfId(first) };
+    const onRoute = u => { const r = (route[u] || []).map(g => g.main).filter(id => P[id]), id = r.find(x => !done(x)); if (!id) return null;
+      const c = P[id].anchors[0].split('#')[0]; return T[c] && !T[c].stub && !seenMap()[c] ? c : id; };
+    if (last && P[last] && !solvedMap()[last]) {   // не получилась — другая задача на тот же навык
+      const g = (route[unitOfId(last)] || []).find(x => x.main === last || x.more.includes(last)), r = store.get('kedr-rating', {})[last];
+      const q = g && r != null && r < 3 && [g.main, ...g.more].find(x => x !== last && P[x] && !done(x));
+      if (q) return { id: q, label: 'Try a similar one → ' + nm(q), note: 'the same skill as ' + nm(last) };
+    }
     if (last && P[last] && !solvedMap()[last]) return { id: last, label: 'Back to ' + nm(last) };
     if (last && (P[last] || T[last])){
       const u = unitOfId(last), i = inOrder.indexOf(last);
-      const same = inOrder.slice(i + 1).concat(inOrder.slice(0, i)).find(id => unitOfId(id) === u && !done(id));
+      const rt = onRoute(u); if (rt) return { id: rt, label: 'Next → ' + nm(rt) };
+      const same = !route[u] && inOrder.slice(i + 1).concat(inOrder.slice(0, i)).find(id => unitOfId(id) === u && !done(id));
       if (same) return { id: same, label: 'Next → ' + nm(same) };
       for (let k = 1; k <= UNITS.length; k++){
-        const U = UNITS[(unitIdx(last) + k) % UNITS.length], id = inOrder.find(x => unitOfId(x) === U && !done(x));
+        const U = UNITS[(unitIdx(last) + k) % UNITS.length], id = route[U] ? onRoute(U) : inOrder.find(x => unitOfId(x) === U && !done(x));
         if (id) return { id, label: 'Next unit → ' + U };
       }
       return null;

@@ -293,6 +293,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pp-what-a{margin-top:12px;background:#f6f0e2;border-radius:10px;padding:12px 16px}
 @media (max-width:760px){.pp{padding:22px 18px}.pp-st{font-size:17px}}
 
+/* ---------- маршрут ---------- */
+.rt-bar{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;margin:0 0 30px;font-family:var(--f-struct);font-size:14px;color:var(--ink-muted)}
+.rt-sw{display:inline-flex;border:1px solid var(--border-inner);border-radius:999px;padding:3px;background:var(--card)}
+.rt-sw button{border:0;background:none;border-radius:999px;padding:8px 16px;font-family:var(--f-struct);font-size:14px;color:var(--ink-muted)} .rt-sw .on{background:var(--ink);color:#fff;font-weight:600}
+.rt-tx{flex:1 1 280px;line-height:1.45;max-width:62ch} .rt-pr{min-width:150px;color:var(--ink)} .rt-pr .bar2{margin:5px 0 0}
+.rt{display:flex;gap:12px;align-items:flex-start;padding:8px;margin:0 -8px;border-radius:14px} .rt>.chip{flex:none;min-width:56px} .rt>div{min-width:0;font-family:var(--f-struct);font-size:15px;line-height:1.3;padding-top:4px} .rt b{font-weight:600}
+.rt.now{background:#fbf3e2} .rt-now{display:block;font-size:12.5px;color:#8a5a00;margin-top:2px}
+.rt summary{cursor:pointer;font-size:13px;color:var(--ink-muted);padding:5px 0} .rt details .chips{gap:7px;padding:6px 0 4px} .rt details .chip{min-width:40px;height:40px;border-radius:20px;font-size:12.5px;border-width:1.5px}
+.chip.route{border-color:var(--marigold);color:var(--ink)}
+.rt-tag{font-family:var(--f-struct);font-size:13.5px;color:var(--ink-muted);margin:-12px 0 18px} .rt-tag a,#xSim a{color:var(--teacher)} #xSim{margin-top:12px;color:var(--ink)}
+
 /* ---------- phone ---------- */
 @media (max-width: 760px){
   .bar{flex-wrap:wrap;gap:8px;padding:10px 16px}
@@ -354,11 +365,12 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
   </div>
   <div id="mathsRow"></div>
+  <div class="rt-bar" id="routeBar" style="display:none"></div>
   <div class="board" id="board">
     <svg id="wires"></svg>
     <div class="cols" id="cols"></div>
   </div>
-  <p class="foot">Hover a problem to see what it builds on and where it leads. Click anything to open it.</p>
+  <p class="foot" id="mapFoot">Hover a problem to see what it builds on and where it leads. Click anything to open it.</p>
 </main>
 
 <section id="view"></section>
@@ -371,8 +383,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script src="forester-chat.js?v=20261222h"></script>
 <script src="course.js?v=20261222l"></script>
 <script src="cards/ru/T04_problems.js?v=20261130b"></script>
-<script src="learn.js?v=20261222j"></script>
-<script src="home.js?v=20261222j"></script>
+<script src="learn.js?v=20261222m"></script>
+<script src="route.js?v=20261222m"></script>
+<script src="home.js?v=20261222m"></script>
 <script src="feedback.js?v=20261118b"></script>
 <script src="kedr-lang.js?v=20261222g"></script>
 <script>
@@ -442,13 +455,19 @@ const LBL = {}; K.theory.forEach(t => { const n = /^T\d+$/.test(t.id) ? parseInt
 const lbl = id => LBL[id] || id;
 const BYLBL = {}; Object.keys(LBL).forEach(id => BYLBL[LBL[id]] = id);
 
+/* ---------- маршрут (22.12.2026): главная задача на каждый навык, остальные — тренировка; список — route.js ---------- */
+const ROUTE = EGE ? {} : (window.KEDR_ROUTE || {}), RT = {};   // RT[id] = { unit, g, i, main }
+Object.keys(ROUTE).forEach(u => ROUTE[u].forEach((g, i) => [g.main, ...g.more].forEach(id => { if (P[id]) RT[id] = { unit: u, g, i, main: id === g.main }; })));
+const similar = id => { const r = RT[id]; if (!r) return null; const rest = [r.g.main, ...r.g.more].filter(q => q !== id && P[q]); return rest.find(q => !solved[q]) || rest[0] || null; };
+let mapAll = false; try { mapAll = localStorage.getItem('kedr-map-all') === '1'; } catch(e) {}
+
 /* ---------- chips ---------- */
 function egeMark(root){ if (!EGE || !root) return; root.querySelectorAll('a[href^="#"]').forEach(a => { if (EGE_OK(a.getAttribute('href').slice(1))) a.classList.add('ege-ok'); }); }
 function chip(p){
   const dots = '<span class="d">' + '<i></i>'.repeat(p.difficulty||0) + '</span>';
   const st = solved[p.id] ? ' solved' : (seen[p.id] ? ' opened' : '');
-  const bk = p.source === 'booklet' ? ' booklet' : '';
-  return `<a class="chip ${p.images && p.images.length ? 'styled' : 'draft'}${st}${bk}" href="#${p.id}" data-p="${p.id}"${bk ? ' title="From the school booklet"' : ''}>${lbl(p.id)}${p.level==='HL'?'<sup class="hl">HL</sup>':''}${dots}${solved[p.id]?'<span class="ok">✓</span>':''}</a>`;
+  const bk = (p.source === 'booklet' ? ' booklet' : '') + (RT[p.id] && RT[p.id].main ? ' route' : '');
+  return `<a class="chip ${p.images && p.images.length ? 'styled' : 'draft'}${st}${bk}" href="#${p.id}" data-p="${p.id}"${p.source === 'booklet' ? ' title="From the school booklet"' : ''}>${lbl(p.id)}${p.level==='HL'?'<sup class="hl">HL</sup>':''}${dots}${solved[p.id]?'<span class="ok">✓</span>':''}</a>`;
 }
 
 /* ---------- map ---------- */
@@ -464,6 +483,13 @@ function renderMap(){
   if (K.problems.some(p => p.source === 'booklet' && TH.some(t => t.id === home(p).card))) $('#unitTabs').insertAdjacentHTML('beforeend', '<span class="booklet-legend"><i></i>school booklet</span>');
   $('#unitTabs').querySelectorAll('a').forEach(a => a.onclick = () => { setUnit(a.dataset.u); $('#crumbs').innerHTML = '<b>' + esc(a.dataset.u) + '</b>'; renderMap(); });
   cols.style.setProperty('--n', TH.length);
+  const RU = ROUTE[unit], byRoute = RU && !mapAll, rb = $('#routeBar');
+  if (RU) { const k = RU.filter(g => solved[g.main]).length, N = Object.keys(RT).filter(id => RT[id].unit === unit).length;
+    rb.innerHTML = `<div class="rt-sw" role="group" aria-label="What to show"><button class="${byRoute ? 'on' : ''}" data-m="0">Route · ${RU.length}</button><button class="${byRoute ? '' : 'on'}" data-m="1">All problems · ${N}</button></div>
+      <div class="rt-tx">${byRoute ? `One key problem for every skill. Solve these ${RU.length} and you have the main skills of the unit. The rest is extra practice.` : 'The key problems of the route have a golden ring.'}</div><div class="rt-pr"><b>${k} of ${RU.length}</b><div class="bar2"><i style="width:${Math.round(100 * k / RU.length)}%"></i></div></div>`;
+    rb.querySelectorAll('button').forEach(b => b.onclick = () => { mapAll = b.dataset.m === '1'; try { localStorage.setItem('kedr-map-all', mapAll ? '1' : '0'); } catch(e) {} renderMap(); }); }
+  rb.style.display = RU ? '' : 'none'; $('#mapFoot').style.display = byRoute ? 'none' : '';
+  const nextR = byRoute ? RU.findIndex(g => !solved[g.main]) : -1;
   cols.innerHTML = TH.map(t => {
     const mine = K.problems.filter(p => home(p).card === t.id);
     const groups = (t.anchors||[]).map(a => {
@@ -471,7 +497,10 @@ function renderMap(){
       return `<div class="anchor" data-a="${t.id}#${a.id}"><h3>${esc(a.title)}</h3>
         ${ps.length ? '<div class="chips">'+ps.map(chip).join('')+'</div>' : '<div class="empty">no problems yet</div>'}</div>`;
     });
-    const syn = mine.filter(p => home(p).anchor === '__syn').sort((x,y)=>ladder(x.id,y.id));
+    if (byRoute) { groups.length = 0;
+      RU.forEach((g, i) => { if (!P[g.main] || home(P[g.main]).card !== t.id) return; const more = g.more.filter(q => P[q]), dn = more.filter(q => solved[q]).length;
+        groups.push(`<div class="rt${i === nextR ? ' now' : ''}">${chip(P[g.main])}<div><b>${esc(g.skill)}</b>${i === nextR ? '<span class="rt-now">you are here</span>' : ''}${more.length ? `<details><summary>${more.length} more${dn ? ' · ' + dn + ' solved' : ''}</summary><div class="chips">${more.map(q => chip(P[q])).join('')}</div></details>` : ''}</div></div>`); }); }
+    const syn = byRoute ? [] : mine.filter(p => home(p).anchor === '__syn').sort((x,y)=>ladder(x.id,y.id));
     if (syn.length) groups.push(`<div class="anchor syn"><h3>Whole-card challenges</h3><div class="chips">${syn.map(chip).join('')}</div></div>`);
     if (!groups.length) groups.push(`<div class="anchor"><div class="empty">problems coming soon</div></div>`);
     return `<div class="col">
@@ -479,7 +508,7 @@ function renderMap(){
         ${seen[t.id]?'<span class="seen">✓</span>':''}
         <span class="num">${cardNo(t.id)}</span>
         <h2>${esc(t.title)}</h2>
-        <div class="meta">${mine.length} problem${mine.length===1?'':'s'}${t.after && t.after.length ? ' · after '+t.after.map(cardNo).join(', ') : ' · start here'}</div>
+        <div class="meta">${byRoute ? groups.length + ' on the route' : mine.length + ' problem' + (mine.length===1?'':'s')}${t.after && t.after.length ? ' · after '+t.after.map(cardNo).join(', ') : ' · start here'}</div>
         ${t.stub && !EGE ? '<span class="soon">theory coming soon</span>' : ''}
       </a>
       <div class="anchors">${groups.join('')}</div>
@@ -717,10 +746,12 @@ function problemPage(p, pv, nx){
   const atitle = a ? anchorTitle(a) : '';
   const d = p.difficulty || 0;
   const fam = p.family ? K.problems.filter(q => q.family === p.family && q.id !== p.id) : [];
-  const twin = fam.find(q => !solved[q.id]) || fam[0];
+  const R = RT[p.id], sim = similar(p.id), twin = sim ? P[sim] : fam.find(q => !solved[q.id]) || fam[0];
+  const nr = R && R.main ? ROUTE[R.unit].slice(R.i + 1).find(g => P[g.main]) : null;
   const r = rating[p.id];
   return `<div class="pp">
   <div class="pp-top"><span><b class="pp-num">${lbl(p.id)}</b>${p.source === 'booklet' ? '<span class="pp-bk">school booklet</span>' : ''}${p.level === 'HL' ? '<span class="pp-bk">HL only</span>' : ''}${p.ege ? '<span class="pp-bk">ЕГЭ '+esc(p.ege)+'</span> ' : ''}${card ? `<a href="#${card}">${esc(cardNo(card))} · ${esc(atitle)}</a>` : ''}</span><span class="pp-dots" title="difficulty ${d} of 4">${'●'.repeat(d)}<i>${'●'.repeat(Math.max(0, 4 - d))}</i><span class="pp-uid">${esc(p.id)}</span></span></div>
+  ${R ? `<div class="rt-tag">${R.main ? `Route ${R.i + 1} of ${ROUTE[R.unit].length}` : 'Extra practice'} · ${esc(R.g.skill)}${R.main ? '' : ` · <a href="#${R.g.main}">key problem ${lbl(R.g.main)}</a>`}</div>` : ''}
   <div class="pp-st" id="xSt">${partsHtml(p.statement, p.figure ? `<figure class="pp-fig"><img src="${esc(p.figure)}" alt="figure for problem ${esc(p.id)}"></figure>` : '').replace(/(?:<p[^>]*>)?\[Figure (\d)\](?:<\/p>)?/g, (m, n) => p.figures && p.figures[n - 1] ? `<figure class="pp-fig"><img src="${esc(p.figures[n - 1])}" alt="figure ${n}"></figure>` : '')}</div>
   <div class="pp-btns">
     ${p.keyInfo ? '<button class="pp-btn g" id="bKey">Highlight what matters</button>' : ''}
@@ -735,9 +766,9 @@ function problemPage(p, pv, nx){
     ${whatIfHtml(p.whatIf, p.whatFig)}
   </div>
   <div class="pp-block pp-rate" id="xRate" ${r == null ? 'hidden' : ''}>How well did you understand it?
-    <div class="pp-chips">${RATES.map((t, k) => `<button class="pp-chip${r === k ? ' on' + (k < 3 ? ' low' : '') : ''}" data-r="${k}">${t}</button>`).join('')}</div></div>
+    <div class="pp-chips">${RATES.map((t, k) => `<button class="pp-chip${r === k ? ' on' + (k < 3 ? ' low' : '') : ''}" data-r="${k}">${t}</button>`).join('')}</div><div id="xSim"></div></div>
   ${EGE ? '' : '<a class="pp-forester" href="#home">Stuck? The forester is waiting by your cedar</a>'}
-  <div class="pp-nav"><a href="${pv ? '#' + pv : '#map'}">← previous</a>${twin ? `<a href="#${twin.id}">similar problem ↻</a>` : '<span></span>'}<a href="${nx ? '#' + nx : '#map'}">next →</a></div>
+  <div class="pp-nav"><a href="${pv ? '#' + pv : '#map'}">← previous</a>${twin ? `<a href="#${twin.id}">similar problem ↻</a>` : '<span></span>'}<a href="${nr ? '#' + nr.main : nx ? '#' + nx : '#map'}">${nr ? 'next on the route' : 'next'} →</a></div>
 </div>`;
 }
 function bindProblemPage(p){
@@ -753,8 +784,9 @@ function bindProblemPage(p){
     const R = document.getElementById('xRate'); if (R) R.hidden = !(rating[p.id] != null || !document.getElementById('xSol').hidden);
   };
   pairs.forEach(([b, x]) => { const B = document.getElementById(b), X = document.getElementById(x); if (B && X) B.onclick = () => { X.hidden = !X.hidden; sync(); }; });
+  const low = () => { const X = document.getElementById('xSim'), q = similar(p.id); if (X) X.innerHTML = q && rating[p.id] != null && rating[p.id] < 3 ? `Not there yet, and that is fine. Try another one on the same skill: <a href="#${q}">${lbl(q)}</a>` : ''; }; low();
   document.querySelectorAll('.pp-chip').forEach(c => c.onclick = () => {
-    const k = +c.dataset.r; setRating(p.id, k);
+    const k = +c.dataset.r; setRating(p.id, k); low();
     document.querySelectorAll('.pp-chip').forEach(o => o.className = 'pp-chip' + (+o.dataset.r === k ? ' on' + (k < 3 ? ' low' : '') : ''));
   });
   const bW = document.getElementById('bWhat'), xW = document.getElementById('xWhat');
@@ -792,7 +824,8 @@ function show(id){
     const c = item.anchors[0] ? item.anchors[0].split('#')[0] : '';
     $('#crumbs').innerHTML = `<a href="#map">${esc(U)}</a><span>›</span>${c?`<a href="#${c}">${cardNo(c)}</a><span>›</span>`:''}<b>Problem ${lbl(id)}</b>`;
     if (window.KedrLearn && KedrLearn.has(id)){   // этап 4: новое обучение (пока 3.36)
-      const A = { esc, subs, md, solBody, splitParts, partsHtml, whatIfHtml, markKeys, lbl, card: c, cardTitle: cardNo(c) + ' · ' + anchorTitle(item.anchors[0]), solved: () => !!solved[id], solvedId: q => !!solved[q], setSolved: () => setSolved(id, true) };
+      const R = RT[id], nr = R && ROUTE[R.unit].slice(R.i + 1).find(g => P[g.main]);
+      const A = { route: R ? `Route ${R.i + 1} of ${ROUTE[R.unit].length} · ${esc(R.g.skill)}` : '', nextRoute: nr && nr.main, esc, subs, md, solBody, splitParts, partsHtml, whatIfHtml, markKeys, lbl, card: c, cardTitle: cardNo(c) + ' · ' + anchorTitle(item.anchors[0]), solved: () => !!solved[id], solvedId: q => !!solved[q], setSolved: () => setSolved(id, true) };
       v.innerHTML = `<div class="pview">${KedrLearn.page(item, pv, nx, A)}</div>`; KedrLearn.bind(item, A); window.scrollTo(0,0); return; }
     v.innerHTML = `<div class="pview">${window.KedrLearn ? KedrLearn.banner(id, solved, lbl) : ''}${problemPage(item, pv, nx)}</div>`;
     egeMark(v); bindProblemPage(item); window.scrollTo(0,0); return;
@@ -813,7 +846,7 @@ function show(id){
   if (ut) ut.onclick = () => rerender(false);
   window.scrollTo(0,0);
 }
-const HOME = window.KedrHome({ K, order, seenMap: () => seen, solvedMap: () => solved, P, T, lbl, UNITS, unitOfId: id => T[id] ? unitOf(T[id]) : P[id] ? unitOf(T[home(P[id]).card]) : null, setUnit });
+const HOME = window.KedrHome({ K, order, seenMap: () => seen, solvedMap: () => solved, P, T, lbl, UNITS, route: ROUTE, unitOfId: id => T[id] ? unitOf(T[id]) : P[id] ? unitOf(T[home(P[id]).card]) : null, setUnit });
 if (window.KedrChat) KedrChat.init({ story: () => HOME.welcome(), label: id => P[id] ? 'Problem ' + lbl(id) : T[id] ? 'Theory · ' + T[id].title : M[id] ? 'Maths card · ' + M[id].title : '' });
 const route = () => { let id = (location.hash.replace(/^#\/?/,'') || ''); try { id = decodeURIComponent(id); } catch(e) {} id = id.toUpperCase().replace(/^E(\d\.)/, 'Э$1');   // #Э2.9 и #E2.9 — номер ЕГЭ-задачи
   if (BYLBL[id]) id = BYLBL[id];

@@ -94,11 +94,11 @@
   const STEPS = ['Predict', 'Explore', 'Explain', 'Solve'];
   const TIMES = [['1', 'the same'], ['2', 'twice as much'], ['4', 'four times as much']];
   function page(p, pv, nx, A) {
-    return `<div class="pp kl" id="kl"><div class="pp-top"><span><b class="pp-num">${A.lbl(p.id)}</b><a href="#${A.card}">${A.esc(A.cardTitle)}</a></span><span id="klDone"></span></div>
+    return `<div class="pp kl" id="kl"><div class="pp-top"><span><b class="pp-num">${A.lbl(p.id)}</b><a href="#${A.card}">${A.esc(A.cardTitle)}</a></span><span id="klDone"></span></div>${A.route ? `<div class="rt-tag">${A.route}</div>` : ''}
       <nav class="kl-steps" aria-label="Steps">${STEPS.map((s, i) => `<button data-s="${i}"><i>${i + 1}</i>${s}</button>`).join('')}</nav>
       <div id="klBody"></div>
       <a class="pp-forester" href="#home">Stuck? The forester is waiting by your cedar</a>
-      <div class="pp-nav"><a href="${pv ? '#' + pv : '#map'}">← previous</a><a href="${nx ? '#' + nx : '#map'}">next →</a></div></div>`;
+      <div class="pp-nav"><a href="${pv ? '#' + pv : '#map'}">← previous</a><a href="${A.nextRoute ? '#' + A.nextRoute : nx ? '#' + nx : '#map'}">${A.nextRoute ? 'next on the route' : 'next'} →</a></div></div>`;
   }
 
   function bind(p, A) {
