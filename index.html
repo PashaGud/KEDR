@@ -465,7 +465,9 @@ const BYLBL = {}; Object.keys(LBL).forEach(id => BYLBL[LBL[id]] = id);
 /* ---------- маршрут (22.12.2026): главная задача на каждый навык, остальные — тренировка; список — route.js ---------- */
 const ROUTE = EGE ? {} : (window.KEDR_ROUTE || {}), RT = {};   // RT[id] = { unit, g, i, main }
 Object.keys(ROUTE).forEach(u => ROUTE[u].forEach((g, i) => [g.main, ...g.more].forEach(id => { if (P[id]) RT[id] = { unit: u, g, i, main: id === g.main }; })));
-const similar = id => { const r = RT[id]; if (!r) return null; const rest = [r.g.main, ...r.g.more].filter(q => q !== id && P[q]); return rest.find(q => !solved[q]) || rest[0] || null; };
+/* 25.12.2026 (Павел): «similar problem» идёт по группе по кругу, а не прыгает между двумя: следующая нерешённая после этой; все решены — просто следующая */
+const nextIn = (L, id) => { const i = L.indexOf(id), rest = [...L.slice(i + 1), ...L.slice(0, Math.max(i, 0))]; return rest.find(q => !solved[q]) || rest[0] || null; };
+const similar = id => { const r = RT[id]; if (!r) return null; return nextIn([r.g.main, ...r.g.more].filter(q => P[q]), id); };
 let mapAll = false; try { mapAll = localStorage.getItem('kedr-map-all') === '1'; } catch(e) {}
 
 /* ---------- chips ---------- */
@@ -752,8 +754,8 @@ function problemPage(p, pv, nx){
   const a = (p.anchors[0] || ''), card = a.split('#')[0], T0 = T[card];
   const atitle = a ? anchorTitle(a) : '';
   const d = p.difficulty || 0;
-  const fam = p.family ? K.problems.filter(q => q.family === p.family && q.id !== p.id) : [];
-  const R = RT[p.id], sim = similar(p.id), twin = sim ? P[sim] : fam.find(q => !solved[q.id]) || fam[0];
+  const fam = p.family ? K.problems.filter(q => q.family === p.family) : [];
+  const R = RT[p.id], sim = similar(p.id), twin = P[sim || nextIn(fam.map(q => q.id), p.id)];
   const nr = R && R.main ? ROUTE[R.unit].slice(R.i + 1).find(g => P[g.main]) : null;
   const r = rating[p.id];
   return `<div class="pp">
