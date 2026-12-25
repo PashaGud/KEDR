@@ -2,9 +2,11 @@
    Группа = навык: main — главная задача, она в маршруте; more — остальные задачи на тот же навык, дополнительная тренировка.
    Внутренние номера, потому что номера сайта сдвигаются при добавлении задач. Список с номерами сайта и причинами — 05_Claude/МАРШРУТ_Kinematics.md */
 /* 25.12.2026: раздел Quantum & nuclear (E.1–E.5): группа = якорь = навык. Для SL главные задачи HL скрываются (index.html, applyLevel). */
+/* 25.12.2026: задачи, добавленные после того, как номера уже пошли к ученикам. Номер у них — следующий свободный в карточке, чтобы старые номера (3.36) не сдвигались. Новые дописывать в конец списка. */
+window.KEDR_LATE = ["P161", "P162", "P163", "P164", "P165", "A2-P071", "A2-P072", "A2-P073", "A2-P074", "A2-P075", "A2-P076", "A2-P077", "A2-P078", "A2-P079", "A2-P080", "A3-P045", "A3-P046", "A3-P047", "A3-P048", "A3-P049", "A3-P050", "A3-P051", "B1-P089", "B1-P090", "B1-P091", "B1-P092", "B1-P093", "B4-P066", "B4-P067", "B4-P068", "B4-P069"];
 window.KEDR_ROUTE = {
   "Kinematics": [
-    {"main": "P01", "skill": "Distance and displacement", "more": ["P03", "P02", "P108"]},
+    {"main": "P01", "skill": "Distance and displacement", "more": ["P03", "P02", "P108", "P165"]},
     {"main": "P07", "skill": "Average speed and units", "more": ["P30", "P31", "P32", "P33", "P34", "P109", "P08", "P09", "P35"]},
     {"main": "P26", "skill": "Two moving bodies: where they meet", "more": ["P11", "P25", "P27", "P114", "P39"]},
     {"main": "P15", "skill": "Velocity from the slope of x(t)", "more": ["P12", "P13", "P20", "P21", "P14", "P16", "P17", "P18", "P19"]},
@@ -15,14 +17,14 @@ window.KEDR_ROUTE = {
     {"main": "P47", "skill": "Speeding up or slowing down: signs", "more": ["P46", "P48", "P159"]},
     {"main": "P49", "skill": "Acceleration from the slope of v(t)", "more": ["P144", "P50"]},
     {"main": "P113", "skill": "From a(t) to v(t)", "more": ["P51"]},
-    {"main": "P54", "skill": "Displacement from the area under v(t)", "more": ["P52", "P128", "P53", "P112", "P55", "P56", "P157"]},
+    {"main": "P54", "skill": "Displacement from the area under v(t)", "more": ["P52", "P128", "P53", "P112", "P55", "P56", "P157", "P163"]},
     {"main": "P135", "skill": "When the acceleration is not constant", "more": ["P151"]},
-    {"main": "P57", "skill": "Choosing the right formula", "more": ["P58", "P126", "P136", "P141", "P147", "P59", "P61", "P65"]},
+    {"main": "P57", "skill": "Choosing the right formula", "more": ["P58", "P126", "P136", "P141", "P147", "P59", "P61", "P65", "P161"]},
     {"main": "P62", "skill": "Reacting and braking", "more": ["P154", "P60", "P63", "P134", "P64"]},
     {"main": "P68", "skill": "Turning round at constant acceleration", "more": ["P142", "P66", "P67", "P145"]},
     {"main": "P70", "skill": "The equation x(t) with acceleration", "more": ["P69", "P110", "P71", "P111", "P72", "P73"]},
-    {"main": "P74", "skill": "Free fall from rest", "more": ["P75", "P133", "P76", "P148"]},
-    {"main": "P78", "skill": "Thrown up, then down past the start", "more": ["P153", "P77", "P79", "P140", "P80", "P81", "P82", "P83"]},
+    {"main": "P74", "skill": "Free fall from rest", "more": ["P75", "P133", "P76", "P148", "P162"]},
+    {"main": "P78", "skill": "Thrown up, then down past the start", "more": ["P153", "P77", "P79", "P140", "P80", "P81", "P82", "P83", "P164"]},
     {"main": "P84", "skill": "A projectile is two motions", "more": ["P150", "P156", "P86"]},
     {"main": "P89", "skill": "Splitting a velocity into components", "more": ["P29", "P28", "P90", "P127", "P155"]},
     {"main": "P92", "skill": "Time, height and range", "more": ["P85", "P93", "P94", "P95", "P96", "P103"]},

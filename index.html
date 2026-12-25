@@ -390,10 +390,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="kedr-auth.js?v=20261222k"></script>
 <script src="forester-chat.js?v=20261222h"></script>
-<script src="course.js?v=20261225e"></script>
+<script src="course.js?v=20261225f"></script>
 <script src="cards/ru/T04_problems.js?v=20261130b"></script>
 <script src="learn.js?v=20261222m"></script>
-<script src="route.js?v=20261225e"></script>
+<script src="route.js?v=20261225f"></script>
 <script src="home.js?v=20261225e"></script>
 <script src="feedback.js?v=20261225a"></script>
 <script src="kedr-lang.js?v=20261225e"></script>
@@ -460,7 +460,8 @@ K.theory.forEach(t => {
 K.problems.forEach(p => { if (!order.includes(p.id)) order.push(p.id); });
 /* Card numbers for students (Pavel, 04.11.2026): "1.4" = theory card T01, 4th problem of its ladder on the map.
    Internal ids (P108) stay in the database and in file names; #1.4 in the address also works. */
-const LBL = {}; K.theory.forEach(t => { const n = /^T\d+$/.test(t.id) ? parseInt(t.id.slice(1), 10) : /^E\d$/.test(t.id) ? 'Э' + t.id.slice(1) : t.id; let k = 0; order.forEach(id => { if (P[id] && home(P[id]).card === t.id) LBL[id] = n + '.' + (++k); }); });
+const LBL = {}; K.theory.forEach(t => { const n = /^T\d+$/.test(t.id) ? parseInt(t.id.slice(1), 10) : /^E\d$/.test(t.id) ? 'Э' + t.id.slice(1) : t.id; let k = 0; const late = new Set(window.KEDR_LATE || []);   // 25.12.2026: новые задачи получают следующие свободные номера, старые номера не сдвигаются
+  [0, 1].forEach(z => order.forEach(id => { if (P[id] && home(P[id]).card === t.id && +late.has(id) === z) LBL[id] = n + '.' + (++k); })); });
 const lbl = id => LBL[id] || id;
 const BYLBL = {}; Object.keys(LBL).forEach(id => BYLBL[LBL[id]] = id);
 
@@ -704,6 +705,7 @@ function markVars(l){
     } else if (/^[AI]$/.test(tok)) return all;
     if (/^[A-D]$/.test(tok) && /^\s*(?:\(|—|\.\s|$)/.test(str.slice(off + all.length))) return all;   // answer options A–D
     const before = str.slice(Math.max(0, off - 8), off) + pre;
+    if (/°$/.test(before)) return all;   // °C
     if (/\d[\s\u00a0]*(?:(?:m|s|kg|g|N|J|W|km|h|cm|mm|Pa|K|V|Hz|rad)[\s\u00a0/·]*)?$/.test(before) && !/^\d/.test(tok)) return all;   // a unit after a number
     return pre + '\uE000' + tok + '\uE001';
   });

@@ -1227,7 +1227,7 @@ window.KEDR = {
     {
       id: "P53", status: "draft", difficulty: 2, linkLevel: "point",
       anchors: ["T03#area-under-vt"],
-      buildsOn: ["P51", "P52"], leadsTo: ["P135", "P54", "P55"],
+      buildsOn: ["P51", "P52"], leadsTo: ["P135", "P163", "P54", "P55"],
       concept: "Distance as total area under a multi-stage v(t); checking a stage with formula (2)",
       images: [], sketch: "cards/sketches/P53.svg", solutionFig: "cards/solutions/P53.svg", keyInfo: "at a constant 9.0 m/s → u, a = 0\nfor 5.0 s → Δt_1\nspeeds up at 2.0 m/s² → a_2\nfor 4.0 s → Δt_2\nkeeps the speed it has reached → v = const\nfor another 5.0 s → Δt_3\nSketch v(t) → draw v(t)\nUse areas under your graph to find how far the lifeboat travels → find S\nCheck the distance covered while speeding up → find S_2 by the formula",
       statement: "A lifeboat heads out of the harbour at a constant 9.0 m/s for 5.0 s. Once past the harbour wall, it speeds up at 2.0 m/s² for 4.0 s, and then keeps the speed it has reached for another 5.0 s.\n(a) Sketch v(t) for the 14 s.\n(b) Use areas under your graph to find how far the lifeboat travels.\n(c) Check the distance covered while speeding up with the formula S = u·t + a·t²/2.",
@@ -1479,7 +1479,7 @@ window.KEDR = {
     {
       id: "P74", status: "draft", difficulty: 1, linkLevel: "point",
       anchors: ["T04#vertical-motion"],
-      buildsOn: ["P50", "P54"], leadsTo: ["P133", "P135", "P75", "P98"],
+      buildsOn: ["P50", "P54"], leadsTo: ["P133", "P135", "P162", "P75", "P98"],
       concept: "Free fall from rest as uniformly accelerated motion with a = g",
       images: [], sketch: "cards/sketches/P74.svg", keyInfo: "lets go of a pebble → u = 0\n2.3 s → t\nTake g = 9.8 m/s² → g\nignore air resistance → a = g\nHow deep is the well → find h\nHow fast is the pebble moving when it hits the water → find v\nSound travels at about 340 m/s → v_s\nWas that fair → compare the times",
       statement: "To find out how deep an old well is, a girl lets go of a pebble at the top and counts the time until she hears the splash: 2.3 s. Take g = 9.8 m/s² and ignore air resistance.\n(a) How deep is the well, down to the water?\n(b) How fast is the pebble moving when it hits the water?\n(c) We ignored the time the sound takes to come back up. Sound travels at about 340 m/s. Was that fair?",
@@ -1887,7 +1887,7 @@ window.KEDR = {
     {
       id: "P108", status: "draft", difficulty: 2, linkLevel: "point",
       anchors: ["T01#distance-vs-displacement"],
-      buildsOn: ["P02"], leadsTo: ["P106"],
+      buildsOn: ["P02"], leadsTo: ["P106", "P165"],
       concept: "Distance along an arc vs displacement along the chord",
       images: [], sketch: "cards/sketches/P108.svg", solutionFig: "cards/solutions/P108.svg", keyInfo: "minute hand → T = 60 min\n15 cm long → r\nfind the distance travelled and the size of the displacement → find S and |Sₓ|\nto the nearest cm → round to cm",
       statement: "The minute hand of a kitchen clock is 15 cm long. For the tip of the hand, find the distance travelled and the size of the displacement:\n(a) from 12:00 to 12:15;\n(b) from 12:00 to 12:30;\n(c) from 12:00 to 13:00.\nGive your answers to the nearest cm.",
@@ -2151,7 +2151,7 @@ window.KEDR = {
     {
       id: "P134", status: "draft", difficulty: 2, linkLevel: "point",
       anchors: ["T03#displacement-formulas"],
-      buildsOn: ["P61"], leadsTo: [],
+      buildsOn: ["P61"], leadsTo: ["P161"],
       concept: "Average acceleration from two speeds and a distance, no time: v² = u² + 2aS",
       images: [], sketch: "cards/sketches/P134.svg", figure: "cards/figures/P134.svg", keyInfo: "straight up → straight line\nno atmosphere → only gravity\n2.40·10³ m/s → u\n1.80·10⁵ m further → S\n2.30·10³ m/s → v\nDetermine the average gravitational field strength → find g",
       statement: "A probe is launched straight up from the surface of a moon with no atmosphere. Radar tracks it along its straight path. At point P its speed is 2.40·10³ m/s; at point Q, 1.80·10⁵ m further from the moon, its speed has dropped to 2.30·10³ m/s. Determine the average gravitational field strength (the average free-fall acceleration) between P and Q.",
@@ -2355,7 +2355,7 @@ window.KEDR = {
     {
       id: "P153", status: "draft", difficulty: 1, linkLevel: "point",
       anchors: ["T04#vertical-motion"],
-      buildsOn: ["P74"], leadsTo: [],
+      buildsOn: ["P74"], leadsTo: ["P164"],
       concept: "Thrown downwards: height from u, t and g, S = u·t + g·t²/2",
       images: [], sketch: "cards/sketches/P153.svg", keyInfo: "straight down → one axis, down positive\n4.0 m/s → u\n3.0 s later → t\nAir resistance is negligible → a = g\ntake g = 9.8 m/s² → g\nWhat is the height → find h",
       statement: "A climber throws a stone straight down from the top of a cliff with a speed of 4.0 m/s. It hits the ground 3.0 s later. Air resistance is negligible; take g = 9.8 m/s². What is the height of the cliff?\nA. 32 m\nB. 44 m\nC. 56 m\nD. 100 m",
@@ -2435,6 +2435,66 @@ window.KEDR = {
       answer: "a_1 = Δv/Δt = +1.5 m/s² (0–8 s), then a_2 = −3.0 m/s² (8–20 s), constant on each piece",
       meaning: "Where the line crosses the time axis the trolley turns round — but the line keeps the same slope, so the acceleration does not care. \"Zero velocity\" and \"zero acceleration\" are different things.",
       whatIf: "What if someone said \"the acceleration is negative only after the trolley starts moving backwards\" — is that right? No. From 8 s on the acceleration is negative while the trolley still moves forwards: it is slowing down. Negative a means \"the velocity is getting more negative\", not \"moving backwards\"."
+    },
+    {
+      id: "P161", status: "draft", difficulty: 2, linkLevel: "point",
+      anchors: ["T03#displacement-formulas"],
+      buildsOn: ["P134"], leadsTo: [],
+      concept: "A graph of v² against S: the gradient is 2a",
+      images: [], figure: "cards/figures/P161.svg", keyInfo: "starts from rest → u = 0\nv² against S → y-axis is v², not v\nwhy this graph is a straight line through the origin → explain\nthe acceleration of the trolley → find a\nthe speed of the trolley at S = 3.0 m → find v",
+      statement: "A trolley starts from rest and rolls down a straight track. A sensor measures its speed v at different distances S from the start. The graph shows v² against S.\n(a) Explain why this graph is a straight line through the origin if the acceleration is constant. [2]\n(b) Determine the acceleration of the trolley. [2]\n(c) Calculate the speed of the trolley at S = 3.0 m. [2]",
+      solution: "(a) The formula without time is:\nv² = u² + 2aS\nThe trolley starts from rest, u = 0:\nv² = 2aS\nIf a is constant, v² grows in proportion to S. This is a straight line through the origin, and its gradient is 2a.\n(b) Take the last point of the graph, (2.0, 3.2):\ngradient = 3.2/2.0 = 1.6 m s⁻²\nThe gradient is 2a:\na = 1.6/2 = 0.80 m s⁻²\n(c) Continue the line:\nv² = 1.6 × 3.0 = 4.8 m² s⁻²\nv = 2.2 m s⁻¹",
+      answer: "(a) v² = 2aS: v² is proportional to S\n(b) a = 0.80 m s⁻²\n(c) v = 2.2 m s⁻¹",
+      meaning: "A graph of v against S would be a curve, and a curve is hard to read. Plotting v² turns it into a straight line, and one gradient gives the acceleration.",
+      whatIf: "What if the trolley already had some speed at S = 0? The line would have the same gradient 2a, but it would start at u² on the vertical axis."
+    },
+    {
+      id: "P162", status: "draft", difficulty: 3, linkLevel: "point",
+      anchors: ["T04#vertical-motion"],
+      buildsOn: ["P74"], leadsTo: [],
+      concept: "Measuring g by a falling ball: uncertainty of a result",
+      images: [], keyInfo: "from rest → u = 0\n1.200 m ± 0.006 m → h and Δh\n0.495 s ± 0.005 s → t and Δt\npercentage uncertainty in this value of g → add the percentages\nwhy a greater height would give a better result → explain",
+      statement: "A student drops a small steel ball from rest and measures the time of the fall with a sensor. The height is 1.200 m ± 0.006 m. The time is 0.495 s ± 0.005 s.\n(a) Calculate the value of g from these data. [2]\n(b) Determine the percentage uncertainty in this value of g. [3]\n(c) State the result with its absolute uncertainty, and decide if it agrees with 9.8 m s⁻². [2]\n(d) Suggest why a greater height would give a better result. [2]",
+      solution: "(a) The ball falls from rest:\nh = gt²/2\ng = 2h/t²\ng = (2 × 1.200)/0.495² = 9.79 m s⁻²\n(b) Uncertainty of the height:\n0.006/1.200 = 0.5 %\nUncertainty of the time:\n0.005/0.495 = 1.0 %\nIn the formula t is squared, so its percentage counts twice:\n0.5 % + 2 × 1.0 % = 2.5 %\n(c) 2.5 % of 9.79 is about 0.2:\ng = 9.8 ± 0.2 m s⁻²\nThe value 9.8 m s⁻² lies inside this interval, so the result agrees with it.\n(d) The fall takes longer, but the sensor is still wrong by the same 0.005 s.\nThe same error in a longer time is a smaller percentage.",
+      answer: "(a) g = 9.79 m s⁻²\n(b) 2.5 %\n(c) g = 9.8 ± 0.2 m s⁻², it agrees\n(d) longer time, so a smaller percentage uncertainty in t",
+      meaning: "Most of the uncertainty comes from the time, because the time is squared. To improve the experiment, improve the timing first, not the ruler.",
+      whatIf: "What if the student used a stopwatch by hand, with an error of about 0.1 s? The error in the time would be about 20 %, and in g about 40 %. The result would be useless."
+    },
+    {
+      id: "P163", status: "draft", difficulty: 3, linkLevel: "point",
+      anchors: ["T03#area-under-vt"],
+      buildsOn: ["P53"], leadsTo: [],
+      concept: "Catching up on a v(t) graph: equal speeds are not equal distances",
+      images: [], figure: "cards/figures/P163.svg", keyInfo: "At this moment, t = 0 → same place at the start\nwhat is special about the moment t = 8.0 s → the two lines cross\nhow far the car is behind the tram → find the difference of areas\nthe time at which the car catches up → find t for equal areas\nthe speed of the car at this time → find v",
+      statement: "A tram moves past a car that is standing at a traffic light. At this moment, t = 0, the car starts to move in the same direction. The graph shows the velocities of the tram and the car.\n(a) State what is special about the moment t = 8.0 s. [1]\n(b) Calculate how far the car is behind the tram at t = 8.0 s. [2]\n(c) Determine the time at which the car catches up with the tram. [2]\n(d) Find the speed of the car at this time. [1]",
+      solution: "(a) The lines cross, so the two velocities are equal. The car has not caught up yet.\n(b) Distance is the area under the graph.\nTram, a rectangle:\nS = 12 × 8.0 = 96 m\nCar, a triangle:\nS = (12 × 8.0)/2 = 48 m\nThe car is behind by:\n96 − 48 = 48 m\n(c) The car catches up when the areas are equal.\nUp to 8.0 s the triangle is half of the rectangle.\nAfter 8.0 s the car is faster, and it wins back the same area in the next 8.0 s.\nt = 16 s\nCheck, tram:\nS = 12 × 16 = 192 m\nCheck, car:\nS = (24 × 16)/2 = 192 m\n(d) The velocity of the car grows by 12 m s⁻¹ every 8.0 s:\nv = 24 m s⁻¹",
+      answer: "(a) the velocities are equal\n(b) 48 m\n(c) t = 16 s\n(d) v = 24 m s⁻¹",
+      meaning: "The lines cross at 8.0 s, but this is the moment when the car is furthest behind. The car catches up only at double the time, with double the speed of the tram.",
+      whatIf: "What if the car accelerated twice as fast? The speeds would be equal at 4.0 s, and the car would catch up at 8.0 s. The rule \"double the time, double the speed\" stays."
+    },
+    {
+      id: "P164", status: "draft", difficulty: 3, linkLevel: "point",
+      anchors: ["T04#vertical-motion"],
+      buildsOn: ["P153"], leadsTo: [],
+      concept: "Falling past a window: from the average speed back to the start",
+      images: [], keyInfo: "falls from rest → u = 0 at the roof\n1.8 m high → distance past the window\n0.20 s → time past the window\naverage speed of the snow → find v_av\nthe speed of the snow at the top of the window → find v₁\nthe height of the roof above the top of the window → find h",
+      statement: "A lump of snow falls from rest from the edge of a roof. Lower down it falls past a window. The window is 1.8 m high, and the snow takes 0.20 s to pass it. Ignore air resistance.\n(a) Calculate the average speed of the snow while it passes the window. [1]\n(b) Determine the speed of the snow at the top of the window. [2]\n(c) Determine the height of the roof above the top of the window. [2]",
+      solution: "(a) Distance divided by time:\nv_av = 1.8/0.20 = 9.0 m s⁻¹\n(b) The acceleration is constant, so the snow has this average speed exactly in the middle of the time, 0.10 s after the top of the window.\n0.10 s earlier it was slower:\nv₁ = 9.0 − 9.8 × 0.10 = 8.0 m s⁻¹\n(c) From the roof to the top of the window the snow starts from rest:\nv₁² = 2gh\nh = (v₁²)/(2g)\nh = 8.02²/(2 × 9.8) = 3.3 m",
+      answer: "(a) 9.0 m s⁻¹\n(b) 8.0 m s⁻¹\n(c) h = 3.3 m",
+      meaning: "The window tells you nothing about the roof directly. But it gives the speed at one point, and one speed is enough to find where a free fall began.",
+      whatIf: "What if the snow passed the window in 0.10 s? It would be moving about twice as fast, so the roof would be much higher: about 16 m above the window."
+    },
+    {
+      id: "P165", status: "draft", difficulty: 1, linkLevel: "point",
+      anchors: ["T01#distance-vs-displacement"],
+      buildsOn: ["P108"], leadsTo: [],
+      concept: "Two straight legs: the possible size of the displacement",
+      images: [], keyInfo: "300 m in a straight line → first leg\n500 m in a straight line in another direction → second leg\nThe angle of the turn is not known → any angle is possible\ncould be the magnitude of its displacement → between the smallest and the largest",
+      statement: "A drone flies 300 m in a straight line. Then it turns and flies 500 m in a straight line in another direction. The angle of the turn is not known.\nWhich value could be the magnitude of its displacement? [1]\nA. 150 m\nB. 450 m\nC. 850 m\nD. 900 m",
+      solution: "The displacement is largest when both legs point the same way:\n300 + 500 = 800 m\nIt is smallest when the drone turns straight back:\n500 − 300 = 200 m\nFor any other turn the displacement is between these two values.\nOnly 450 m is between 200 m and 800 m.",
+      answer: "B",
+      meaning: "The distance is 800 m for any turn. The displacement can be anything from 200 m to 800 m: it depends on the direction.",
+      whatIf: "What if both legs were 400 m long? Then the displacement could be anything from 0 to 800 m. With equal legs the drone can come back exactly to the start."
     },
     {
       id: "B4-P001", status: "draft", difficulty: 1, linkLevel: "point",
@@ -2715,7 +2775,7 @@ window.KEDR = {
     {
       id: "B4-P028", status: "draft", difficulty: 2, linkLevel: "point",
       anchors: ["B4.1#first-law"],
-      buildsOn: ["B4-P027"], leadsTo: ["B4-P031"],
+      buildsOn: ["B4-P027"], leadsTo: ["B4-P031", "B4-P066"],
       concept: "Adding heat does not have to raise the temperature", level: "HL",
       images: [], keyInfo: "receives 400 J of thermal energy → Q = +400 J\ndoes 400 J of work on the piston → W = +400 J (BY the gas)\nHeat was added, so the temperature of the gas must have gone up → claim to check\nDetermine the change in internal energy of the gas → find ΔU\nState and explain whether Lena is right → T follows ΔU, not Q",
       statement: "A gas in a cylinder receives 400 J of thermal energy. While this happens the gas expands and does 400 J of work on the piston.\nLena says: \"Heat was added, so the temperature of the gas must have gone up.\"\n(a) Determine the change in internal energy of the gas.\n(b) State and explain whether Lena is right.",
@@ -2727,7 +2787,7 @@ window.KEDR = {
     {
       id: "B4-P029", status: "draft", difficulty: 2, linkLevel: "point",
       anchors: ["B4.2#isovolumetric"],
-      buildsOn: ["B4-P023"], leadsTo: ["B4-P030", "B4-P056"],
+      buildsOn: ["B4-P023"], leadsTo: ["B4-P030", "B4-P056", "B4-P069"],
       concept: "Constant volume: W = 0, so Q = ΔU = 3/2·V·Δp", level: "HL",
       images: [], keyInfo: "sealed rigid steel bottle → V = const\n5.0 × 10⁻³ m³ → V\nmonatomic ideal gas → U = 3/2·pV\n2.0 × 10⁵ Pa → p₁\nrises to 2.6 × 10⁵ Pa → p₂\nState the work done by the gas → find V\nCalculate the thermal energy absorbed by the gas → find Q",
       statement: "A sealed rigid steel bottle of volume 5.0 × 10⁻³ m³ contains a monatomic ideal gas at a pressure of 2.0 × 10⁵ Pa. The bottle is left in the sun and the pressure of the gas rises to 2.6 × 10⁵ Pa.\n(a) State the work done by the gas.\n(b) Calculate the thermal energy absorbed by the gas.",
@@ -2739,7 +2799,7 @@ window.KEDR = {
     {
       id: "B4-P030", status: "draft", difficulty: 2, linkLevel: "point",
       anchors: ["B4.2#isobaric"],
-      buildsOn: ["B4-P029"], leadsTo: [],
+      buildsOn: ["B4-P029"], leadsTo: ["B4-P068", "B4-P069"],
       concept: "Constant pressure: W, ΔU and Q — heat shared 2 : 3 between work and internal energy", level: "HL",
       images: [], keyInfo: "freely moving piston → p = const\n0.20 mol → n\nmonatomic ideal gas → U = 3/2·nRT\nconstant pressure of 1.0 × 10⁵ Pa → p = const\nfrom 300 K to 450 K → T₁, T₂\nCalculate the work done by the gas → find W\nCalculate the change in internal energy of the gas → find ΔU\nCalculate the thermal energy supplied to the gas → find Q",
       statement: "A cylinder with a freely moving piston holds 0.20 mol of a monatomic ideal gas. The gas is heated at a constant pressure of 1.0 × 10⁵ Pa, and its temperature rises from 300 K to 450 K.\n(a) Calculate the work done by the gas.\n(b) Calculate the change in internal energy of the gas.\n(c) Calculate the thermal energy supplied to the gas.",
@@ -2763,7 +2823,7 @@ window.KEDR = {
     {
       id: "B4-P032", status: "draft", difficulty: 2, linkLevel: "point",
       anchors: ["B4.2#adiabatic"],
-      buildsOn: ["B4-P023"], leadsTo: ["B4-P034", "B4-P035", "B4-P058"],
+      buildsOn: ["B4-P023"], leadsTo: ["B4-P034", "B4-P035", "B4-P058", "B4-P067"],
       concept: "Adiabatic expansion: new pressure from pV^(5/3) = const, temperature ratio from pV", level: "HL",
       images: [], keyInfo: "monatomic ideal gas → pV^(5/3) = const on an adiabat\ninsulated cylinder → Q = 0\n4.86 × 10⁵ Pa → p₁\n2.0 × 10⁻⁴ m³ → V₁\nexpands adiabatically → Q = 0, pV^(5/3) = const\n5.4 × 10⁻³ m³ → V₂\nCalculate the final pressure of the gas → find p₂\nDetermine the ratio of the final temperature to the initial temperature → find T₂ ÷ T₁",
       statement: "Argon, a monatomic ideal gas, is held in an insulated cylinder at a pressure of 4.86 × 10⁵ Pa and a volume of 2.0 × 10⁻⁴ m³. The gas expands adiabatically to a volume of 5.4 × 10⁻³ m³.\n(a) Calculate the final pressure of the gas.\n(b) Determine the ratio of the final temperature to the initial temperature.",
@@ -3003,7 +3063,7 @@ window.KEDR = {
     {
       id: "B4-P052", status: "draft", difficulty: 3, linkLevel: "card",
       anchors: ["B4.4#microstates"],
-      buildsOn: ["B4-P051"], leadsTo: [],
+      buildsOn: ["B4-P051"], leadsTo: ["B4-P066"],
       concept: "Counting microstates of molecules in two halves of a box; probability of the ordered state; ΔS for doubling the volume, from 4 molecules to 1 mole", level: "HL",
       images: [], keyInfo: "divided into a left half and a right half → each molecule: L or R\nFour gas molecules → N = 4\nlabelled 1, 2, 3 and 4 → molecules can be told apart\nequally likely to be found in either half → every microstate equally likely\nShow that there are 16 microstates in total → find Ω_total\nall four molecules in the left half → find Ω for LLLL\ntwo molecules in each half → find Ω\nCalculate the probability → find P\nCalculate the difference in entropy between the macrostates → find ΔS\n1.0 mol of gas in the left half → N = N_A\nfills the whole box at the same temperature → each molecule: twice the room\nShow that the entropy of the gas increases by → Ω grows 2^N times\nCalculate this increase → find ΔS for N",
       statement: "A box is divided into a left half and a right half. Four gas molecules, labelled 1, 2, 3 and 4, move randomly; each is equally likely to be found in either half. A microstate says which molecule is in which half.\n(a) Show that there are 16 microstates in total.\n(b) Determine the number of microstates for the macrostate\n(i) \"all four molecules in the left half\",\n(ii) \"two molecules in each half\".\n(c) Calculate the probability of finding all four molecules in the left half at a given moment.\n(d) Calculate the difference in entropy between the macrostates in (b)(ii) and (b)(i). k_B = 1.38 × 10⁻²³ J K⁻¹.\n(e) A partition first keeps 1.0 mol of gas in the left half; the right half is empty. The partition is removed and the gas fills the whole box at the same temperature.\n(i) Show that the entropy of the gas increases by N·k_B·ln 2, where N is the number of molecules.\n(ii) Calculate this increase. N_A = 6.02 × 10²³ mol⁻¹.",
@@ -3015,7 +3075,7 @@ window.KEDR = {
     {
       id: "B4-P053", status: "draft", difficulty: 2, linkLevel: "point",
       anchors: ["B4.1#internal-energy"],
-      buildsOn: ["B4-P023"], leadsTo: [],
+      buildsOn: ["B4-P023"], leadsTo: ["B4-P067"],
       concept: "Internal energy from a p–1/V graph at constant temperature: gradient = pV = nRT, U = 3/2·pV", level: "HL",
       images: [], figures: ["cards/figures/B4-P053_1.svg"], keyInfo: "ideal monatomic gas → U = 3/2·nRT = 3/2·pV\nkept at constant temperature → pV = const\nThe graph shows how the pressure p of the gas varies with → read the graph\nWhat is the internal energy of the gas → find U",
       statement: "A sample of helium, an ideal monatomic gas, is kept at constant temperature while its volume is changed. The graph shows how the pressure p of the gas varies with 1/V, where V is the volume of the gas.\n[Figure 1]\nWhat is the internal energy of the gas?\nA. 4.0 × 10³ J\nB. 6.0 × 10³ J\nC. 9.0 × 10³ J\nD. 1.8 × 10⁴ J",
@@ -3169,6 +3229,54 @@ window.KEDR = {
       whatIf: "What if the isobaric step only increased the volume by half (to 45 cm³)? The loop would be thinner, and the net work smaller — less fuel burnt per cycle, less work out."
     },
     {
+      id: "B4-P066", status: "draft", difficulty: 3, linkLevel: "point",
+      anchors: ["B4.4#microstates"],
+      buildsOn: ["B4-P028", "B4-P052"], leadsTo: [],
+      concept: "Expansion into a vacuum: Q = 0, W = 0, but the entropy grows", level: "HL",
+      images: [], figures: ["cards/figures/B4-P066_1.svg"], keyInfo: "insulated box → Q = 0\nThe other half is a vacuum → nothing to push, W = 0\ntwo equal halves → the volume doubles\nthe internal energy of the gas does not change → use the first law\nits final pressure → find p₂\nits entropy increases → count the ways to place the molecules",
+      statement: "An insulated box is divided into two equal halves. One half contains an ideal gas at 300 K and 1.2 × 10⁵ Pa. The other half is a vacuum. The wall between the halves is suddenly removed, and the gas fills the whole box.\n[Figure 1]\n(a) Explain why the internal energy of the gas does not change. [3]\n(b) State the final temperature of the gas and calculate its final pressure. [2]\n(c) No heat enters the gas, but its entropy increases. Explain this with microstates. [2]\n(d) State why the gas never goes back into one half by itself. [1]",
+      solution: "(a) The box is insulated, so no heat enters:\nQ = 0\nThe gas expands into empty space. There is nothing to push, so it does no work:\nW = 0\nFirst law:\nΔU = Q − W = 0\n(b) For an ideal gas U depends only on T, so the temperature stays 300 K.\npV is constant and the volume doubles:\np₂ = (1.2 × 10⁵)/2 = 6.0 × 10⁴ Pa\n(c) Now every molecule can be in the left half or in the right half. There are many more ways to place the molecules, so Ω grows.\nEntropy is S = k_B ln Ω, so it grows too.\n(d) The state with all molecules in one half is only one of a huge number of microstates, so its probability is practically zero.",
+      answer: "(a) Q = 0 and W = 0, so ΔU = 0\n(b) 300 K, 6.0 × 10⁴ Pa\n(c) more microstates, so S = k_B ln Ω is larger\n(d) it is possible, but far too improbable",
+      meaning: "This is a process with Q = 0 in which the entropy still grows. The formula ΔS = Q/T works only for reversible heat transfer, and this expansion is not reversible.",
+      whatIf: "What if the gas pushed a piston while it expanded in the same insulated box? Then W is not zero: the gas would lose internal energy and get colder."
+    },
+    {
+      id: "B4-P067", status: "draft", difficulty: 4, linkLevel: "point",
+      anchors: ["B4.2#adiabatic"],
+      buildsOn: ["B4-P032", "B4-P053"], leadsTo: [],
+      concept: "A straight-line graph for an adiabatic process: p against V^(−5/3)", level: "HL",
+      images: [], figures: ["cards/figures/B4-P067_1.svg"], keyInfo: "monatomic ideal gas expands adiabatically → pV^(5/3) = const\nplots p against x → y-axis p, x-axis V^(−5/3)\nwhy this graph is a straight line through the origin → explain\nthe gradient of the line → find K\nits volume is 2.5 × 10⁻³ m³ → V\nthe graph would show that a process is not adiabatic → explain",
+      statement: "A monatomic ideal gas expands adiabatically. A student measures its pressure p and volume V. She calculates x = V^(−5/3) for every volume and plots p against x.\n[Figure 1]\n(a) Explain why this graph is a straight line through the origin. [2]\n(b) Determine the gradient of the line, with its unit. [2]\n(c) Calculate the pressure of the gas when its volume is 2.5 × 10⁻³ m³. [2]\n(d) State how the graph would show that a process is not adiabatic. [1]",
+      solution: "(a) For an adiabatic process:\npV^(5/3) = K\nHere K is a constant. Then:\np = K × V^(−5/3) = Kx\np is proportional to x. This is a straight line through the origin with gradient K.\n(b) Take the point (3.0 × 10⁴, 3.0 × 10⁵):\nK = (3.0 × 10⁵)/(3.0 × 10⁴) = 10 Pa m⁵\n(c) First find x:\nx = (2.5 × 10⁻³)^(−5/3) = 2.17 × 10⁴ m⁻⁵\np = Kx = 10 × 2.17 × 10⁴ = 2.2 × 10⁵ Pa\n(d) The points would not lie on a straight line through the origin.",
+      answer: "(a) p = K × V^(−5/3)\n(b) 10 Pa m⁵\n(c) p = 2.2 × 10⁵ Pa\n(d) the points do not lie on a straight line through the origin",
+      meaning: "On a pV diagram an adiabat and an isotherm are both curves, and by eye they look alike. A graph that should be straight tells them apart at once.",
+      whatIf: "What if the process were isothermal? Then p is proportional to 1/V. To get a straight line the student should plot p against 1/V."
+    },
+    {
+      id: "B4-P068", status: "draft", difficulty: 3, linkLevel: "point",
+      anchors: ["B4.2#isobaric"],
+      buildsOn: ["B4-P030"], leadsTo: [],
+      concept: "Reading processes on a graph of V against T", level: "HL",
+      images: [], figures: ["cards/figures/B4-P068_1.svg"], keyInfo: "0.20 mol → n\nmonatomic ideal gas → U = 3nRT/2\nif continued, passes through the origin → V is proportional to T\nthe process AB and the process BC → what stays constant\nthe pressure of the gas at A → find p\nthe work done by the gas from A to B → find W\nthe thermal energy that leaves the gas from B to C → find Q",
+      statement: "The graph shows how the volume V of 0.20 mol of a monatomic ideal gas changes with its temperature T. The gas goes from A to B and then from B to C. The line AB, if continued, passes through the origin.\n[Figure 1]\n(a) Identify the process AB and the process BC. Give a reason for each. [4]\n(b) Calculate the pressure of the gas at A. [2]\n(c) Calculate the work done by the gas from A to B. [2]\n(d) Calculate the thermal energy that leaves the gas from B to C. [2]",
+      solution: "(a) AB: V is proportional to T. From pV = nRT this means that p is constant. The process is isobaric.\nBC: the volume does not change. The process is isovolumetric.\n(b) p = nRT/V\np = (0.20 × 8.31 × 300)/(4.0 × 10⁻³) = 1.25 × 10⁵ Pa\n(c) The pressure is constant:\nW = pΔV\nW = 1.25 × 10⁵ × (6.0 − 4.0) × 10⁻³ = 250 J\n(d) The volume is constant, so W = 0 and all the heat comes from the internal energy:\nΔU = 3nRΔT/2\nΔU = −(3 × 0.20 × 8.31 × 150)/2 = −374 J\nQ = 370 J leaves the gas.",
+      answer: "(a) AB isobaric, BC isovolumetric\n(b) p = 1.25 × 10⁵ Pa\n(c) W = 250 J\n(d) 370 J",
+      meaning: "The same process looks different on different axes. On a pV diagram an isobaric line is horizontal; here it is a sloping line that points to the origin. First read the axes, then name the process.",
+      whatIf: "What if the gas went from B to a larger volume along a vertical line? The temperature would stay the same, so this would be an isothermal expansion."
+    },
+    {
+      id: "B4-P069", status: "draft", difficulty: 2, linkLevel: "point",
+      anchors: ["B4.2#isovolumetric"],
+      buildsOn: ["B4-P029", "B4-P030"], leadsTo: [],
+      concept: "Why heating at constant pressure takes more energy", level: "HL",
+      images: [], figures: ["cards/figures/B4-P069_1.svg"], keyInfo: "1.0 mol → n\nthe piston is fixed → V constant, W = 0\nthe pressure stays constant → the gas expands and does work\ntemperature rises by 40 K → ΔT, the same for both\nthe change in internal energy of the two gases → depends only on ΔT\nwhy more thermal energy is needed for Y → explain\nthe thermal energy supplied to each gas → find Q_X, Q_Y",
+      statement: "Two cylinders each contain 1.0 mol of the same monatomic ideal gas at the same temperature. In cylinder X the piston is fixed. In cylinder Y the piston can move freely, so the pressure stays constant. Both gases are heated until their temperature rises by 40 K.\n[Figure 1]\n(a) Compare the change in internal energy of the two gases. [1]\n(b) Explain why more thermal energy is needed for Y than for X. [2]\n(c) Calculate the thermal energy supplied to each gas. [4]",
+      solution: "(a) It is the same. The internal energy of an ideal gas depends only on n and T.\n(b) In X all the heat goes into internal energy.\nIn Y the gas also expands and pushes the piston. The heat must pay for the same internal energy and for the work.\n(c) Change in internal energy:\nΔU = 3nRΔT/2\nΔU = (3 × 1.0 × 8.31 × 40)/2 = 499 J\nIn X there is no work:\nQ_X = 499 J\nIn Y the pressure is constant, so W = pΔV = nRΔT:\nW = 1.0 × 8.31 × 40 = 332 J\nQ_Y = 499 + 332 = 831 J",
+      answer: "(a) the same\n(b) the gas in Y also does work on the piston\n(c) Q_X = 499 J, Q_Y = 831 J",
+      meaning: "The ratio is 831/499 = 5/3. It is the same for any amount of a monatomic gas and any rise in temperature. This is the 5/3 from the adiabatic equation.",
+      whatIf: "What if both gases got the same heat, 499 J each? Then Y would warm up less, only by 24 K, because part of the heat goes into work."
+    },
+    {
       id: "A2-P001", status: "draft", difficulty: 1, linkLevel: "point",
       anchors: ["A2.1#newtons-laws"],
       buildsOn: [], leadsTo: ["A2-P004"],
@@ -3243,7 +3351,7 @@ window.KEDR = {
     {
       id: "A2-P007", status: "draft", difficulty: 2, linkLevel: "point",
       anchors: ["A2.1#f-ma"],
-      buildsOn: ["A2-P004"], leadsTo: ["A2-P008"],
+      buildsOn: ["A2-P004"], leadsTo: ["A2-P008", "A2-P080"],
       concept: "Resultant of forces along one line, then a = F/m",
       images: [], keyInfo: "rises vertically → air resistance acts downward\nupward thrust of 12 MN → T (MN → N)\nweight of the rocket is 7.0 MN → W, downward\nair resistance on it is 400 kN → D, against the motion (kN → N)\nDetermine the resultant force → find F_res\n7.1 × 10⁵ kg → m\nCalculate its acceleration → find a",
       statement: "A rocket rises vertically. Its engines give an upward thrust of 12 MN. The weight of the rocket is 7.0 MN and the air resistance on it is 400 kN.\n(a) Determine the resultant force on the rocket.\n(b) The mass of the rocket is 7.1 × 10⁵ kg. Calculate its acceleration.",
@@ -3327,7 +3435,7 @@ window.KEDR = {
     {
       id: "A2-P014", status: "draft", difficulty: 1, linkLevel: "point",
       anchors: ["A2.2#friction"],
-      buildsOn: [], leadsTo: ["A2-P015"],
+      buildsOn: [], leadsTo: ["A2-P015", "A2-P073"],
       concept: "Friction: static vs dynamic, F_f ≤ μ_s·N, direction of friction",
       images: [], keyInfo: "NOT correct → find the false statement\nStatic friction acts between two surfaces that do not slide → F_f ≤ μ_s·F_N\nDynamic friction on a sliding body → F_f",
       statement: "Which statement about friction is NOT correct?\nA. Static friction acts between two surfaces that do not slide over each other.\nB. Friction always acts in the direction opposite to the motion of the body.\nC. The static friction force can be anything from zero up to μ_s·F_N.\nD. Dynamic friction on a sliding body is μ_d·F_N, and μ_d is usually smaller than μ_s.",
@@ -3339,7 +3447,7 @@ window.KEDR = {
     {
       id: "A2-P015", status: "draft", difficulty: 2, linkLevel: "point",
       anchors: ["A2.2#friction"],
-      buildsOn: ["A2-P003"], leadsTo: ["A2-P016"],
+      buildsOn: ["A2-P003"], leadsTo: ["A2-P016", "A2-P072"],
       concept: "Block at rest on a slope: the minimum μ_s = tan θ",
       images: [], figures: ["cards/figures/A2-P015_1.svg"], keyInfo: "6.0 kg → m\ntilted at 25° → θ\ndoes not move → friction balances mg sin θ\nminimum possible value of the coefficient of static friction → find μ_s, min",
       statement: "A 6.0 kg block rests on a rough plank that is tilted at 25° to the horizontal. It does not move, and a friction force acts on it.\n[Figure 1]\nDetermine the minimum possible value of the coefficient of static friction.",
@@ -3411,7 +3519,7 @@ window.KEDR = {
     {
       id: "A2-P021", status: "draft", difficulty: 2, linkLevel: "point",
       anchors: ["A2.3#impulse"],
-      buildsOn: ["A2-P020"], leadsTo: ["A2-P022"],
+      buildsOn: ["A2-P020"], leadsTo: ["A2-P022", "A2-P077"],
       concept: "Impulse on a ball that reverses: Δp = m(v − u) with signs, then F = Δp/Δt",
       images: [], keyInfo: "mass 57 g → m (g → kg)\nto the left at 25 m s⁻¹ → u = −25 m s⁻¹ (right = +)\nto the right at 35 m s⁻¹ → v = +35 m s⁻¹\nCalculate the impulse → find J\nState the direction → sign of J\n4.0 ms → Δt (ms → s)\nCalculate the average force → find F",
       statement: "A tennis ball of mass 57 g moves horizontally to the left at 25 m s⁻¹. A racket hits it, and the ball leaves horizontally to the right at 35 m s⁻¹.\n(a) Calculate the impulse of the racket on the ball.\n(b) State the direction of this impulse.\n(c) The ball is in contact with the racket for 4.0 ms. Calculate the average force of the racket on the ball.",
@@ -3507,7 +3615,7 @@ window.KEDR = {
     {
       id: "A2-P029", status: "draft", difficulty: 3, linkLevel: "point",
       anchors: ["A2.4#explosions"],
-      buildsOn: ["A2-P027"], leadsTo: ["A2-P030"],
+      buildsOn: ["A2-P027"], leadsTo: ["A2-P030", "A2-P075"],
       concept: "Explosion from rest: equal and opposite momenta; E_k = p²/2m → lighter piece gets more energy",
       images: [], keyInfo: "at rest → total momentum = 0 before and after\ntwo pieces of mass 2M and M → m₁ = 2M, m₂ = M\nWhat are the ratios → find E₁/E₂ and p₁/p₂",
       statement: "A firework of mass 3M is at rest. It explodes into two pieces of mass 2M and M.\nWhat are the ratios (kinetic energy of 2M)/(kinetic energy of M) and (momentum of 2M)/(momentum of M)?\n\n| | (kinetic energy of 2M)/(kinetic energy of M) | (momentum of 2M)/(momentum of M) |\n|---|---|---|\n| A. | 1 | −1 |\n| B. | 1/4 | 2 |\n| C. | 1/2 | −1 |\n| D. | 1/2 | −2 |",
@@ -3543,7 +3651,7 @@ window.KEDR = {
     {
       id: "A2-P032", status: "draft", difficulty: 4, linkLevel: "point",
       anchors: ["A2.4#collisions-2d"],
-      buildsOn: ["A2-P028"], leadsTo: [],
+      buildsOn: ["A2-P028"], leadsTo: ["A2-P075", "A2-P076"],
       concept: "Collision in 2D: conserve momentum along x and along y separately", level: "HL",
       images: [], figures: ["cards/figures/A2-P032_1.svg"], keyInfo: "mass 0.20 kg → m_P\nspeed u₁ → find u₁\nmass 0.30 kg that is at rest → m_Q, u_Q = 0\nangles of 40° and 50° → split momenta into x and y\n0.60 m s⁻¹ → v_Q\nFriction is negligible → momentum conserved\nfinal speed v₁ of P → find v₁",
       statement: "An air-hockey puck P of mass 0.20 kg slides with speed u₁ and hits a puck Q of mass 0.30 kg that is at rest. After the collision the pucks move off at angles of 40° and 50° to the original direction of P, as shown. Q moves at 0.60 m s⁻¹. Friction is negligible.\n[Figure 1]\nCalculate the initial speed u₁ and the final speed v₁ of P.",
@@ -3555,7 +3663,7 @@ window.KEDR = {
     {
       id: "A2-P033", status: "draft", difficulty: 1, linkLevel: "point",
       anchors: ["A2.5#what-provides"],
-      buildsOn: [], leadsTo: ["A2-P034"],
+      buildsOn: [], leadsTo: ["A2-P034", "A2-P079"],
       concept: "Centripetal force: what it is, which force provides it, F = mv²/r, a = ω²r, maximum speed from μ_s",
       images: [], keyInfo: "uniform circular motion → constant speed, a towards the centre\nDescribe centripetal force → explain\ntype of force → friction\nmass of 600 kg → m\nlinear speed of 10 m s⁻¹ → v\nradius of the roundabout is 15 m → r\ncentripetal force → find F\nradius 25 m → r\nangular speed at this roundabout is 0.25 rad s⁻¹ → ω\ncentripetal acceleration → find a\ngreatest speed possible before it would skid → friction at its maximum\nμ_s = ω²r/g → find μ_s",
       statement: "(a) A car moves with uniform circular motion and experiences a centripetal force.\n(i) Describe centripetal force. [3]\n(ii) State the type of force that provides the centripetal force on the car. [1]\n(b) The car has a mass of 600 kg and drives round a roundabout at a linear speed of 10 m s⁻¹. The radius of the roundabout is 15 m. Determine the centripetal force on the car. [2]\n(c) The car moves on to another roundabout, of radius 25 m. Its angular speed at this roundabout is 0.25 rad s⁻¹. Calculate the centripetal acceleration of the car at this roundabout. [3]\n(d) At this second roundabout, the car moves at the greatest speed possible before it would skid. The coefficient of static friction then satisfies μ_s = ω²r/g, where ω is the angular speed, r is the radius of the roundabout and g is the acceleration due to gravity. Determine the coefficient of static friction between the tyres and the road. [2]",
@@ -3603,7 +3711,7 @@ window.KEDR = {
     {
       id: "A2-P037", status: "draft", difficulty: 3, linkLevel: "point",
       anchors: ["A2.5#vertical-circles"],
-      buildsOn: ["A2-P034"], leadsTo: ["A2-P038"],
+      buildsOn: ["A2-P034"], leadsTo: ["A2-P038", "A2-P074"],
       concept: "Top of a vertical loop: N + mg = mv²/r; speed at the bottom from energy",
       images: [], figures: ["cards/figures/A2-P037_1.svg"], keyInfo: "vertical circle → at the top a points down, to the centre\nradius of 6.0 m → r\nmass 65 kg → m\n9.0 m s⁻¹ at the highest point → v_top\ncentripetal acceleration → find a\nforce that the seat exerts on the passenger → find N\nStating any assumptions → no friction, no air resistance\nexit from loop → bottom: 2r lower than the top",
       statement: "(a) The \"loop-the-loop\" is a fairground ride in which passengers in cars travel round a vertical circle.\n[Figure 1]\nThe loop has a radius of 6.0 m, and a passenger of mass 65 kg moves at 9.0 m s⁻¹ at the highest point of the loop.\nCalculate, at the highest point:\n(i) the centripetal acceleration of the passenger [1]\n(ii) the force that the seat exerts on the passenger. [2]\n(b) Stating any assumptions you make, calculate the speed of the passenger at the point marked \"exit from loop\". [3]",
@@ -3783,7 +3891,7 @@ window.KEDR = {
     {
       id: "A2-P052", status: "draft", difficulty: 4, linkLevel: "point",
       anchors: ["A2.3#rate-of-momentum"],
-      buildsOn: ["A2-P025"], leadsTo: [],
+      buildsOn: ["A2-P025"], leadsTo: ["A2-P078"],
       concept: "Conveyor belt: F = (Δm/Δt)v; power Fv is twice the rate of gain of kinetic energy",
       images: [], keyInfo: "20 kg every second → Δm/Δt\nno horizontal speed → u = 0\nconstant 3.0 m s⁻¹ → v\nextra force → find F\npower → find P\nrate at which the kinetic energy of the sand increases → ½(Δm/Δt)v²\nExplain the difference → explain",
       statement: "In a quarry, sand drops vertically onto a horizontal conveyor belt at a steady 20 kg every second. It arrives with no horizontal speed. The belt moves at a constant 3.0 m s⁻¹.\n(a) Calculate the extra force needed to keep the belt moving at constant speed.\n(b) Calculate the power needed for this.\n(c) Calculate the rate at which the kinetic energy of the sand increases.\n(d) Explain the difference between (b) and (c).",
@@ -3975,7 +4083,7 @@ window.KEDR = {
     {
       id: "A2-P068", status: "draft", difficulty: 2, linkLevel: "point",
       anchors: ["A2.2#friction"],
-      buildsOn: ["A2-P016"], leadsTo: ["A2-P069"],
+      buildsOn: ["A2-P016"], leadsTo: ["A2-P069", "A2-P071"],
       concept: "μ_d from pull and acceleration: F − μmg = ma",
       images: [], figures: ["cards/figures/A2-P068_1.svg"], keyInfo: "mass 4.0 kg → m\nhorizontal floor → N = mg\nforce of 20 N → F\naccelerates at 1.5 m s⁻² → a\ncoefficient of dynamic friction → find μ",
       statement: "A crate of mass 4.0 kg on a horizontal floor is pulled horizontally by a force of 20 N and accelerates at 1.5 m s⁻².\n[Figure 1]\nWhat is the coefficient of dynamic friction between the crate and the floor?\nA. 0.15\nB. 0.36\nC. 0.51\nD. 0.66",
@@ -4007,6 +4115,126 @@ window.KEDR = {
       answer: "(a) F = mv/Δt ≈ 1.8·10² N\n(b)(i) t = x/(v cos 20°) ≈ 0.61 s (ii) y ≈ 2.55 m > 2.5 m → the ball just clears the wall, it does not hit it\n(c) up: greater than g; down: less than g\n(d) ω = v/r ≈ 15 rad s⁻¹",
       meaning: "One kick touches A.1 (projectile), A.2 (impulse, drag) and circular motion (rolling): exam questions like to tie topics together.",
       whatIf: "What if the wall were 20 m away? t ≈ 1.01 s, y ≈ 7.18·1.01 − 4.9·1.03 ≈ 2.2 m < 2.5 m — now the ball hits the wall, on its way down."
+    },
+    {
+      id: "A2-P071", status: "draft", difficulty: 3, linkLevel: "point",
+      anchors: ["A2.2#friction"],
+      buildsOn: ["A2-P068"], leadsTo: [],
+      concept: "Pulling or pushing at an angle: the force changes N, so it changes friction",
+      images: [], figures: ["cards/figures/A2-P071_1.svg"], keyInfo: "mass 20 kg → m\ncoefficient of dynamic friction is 0.20 → μ_d\n80 N at 30° above the horizontal → F pulls up a little\n80 N at 30° below the horizontal → F presses down a little\nthe normal force on the sledge for each way → find N₁, N₂\nthe acceleration of the sledge for each way → find a₁, a₂\nwhy it is easier to pull than to push → explain",
+      statement: "A loaded sledge of mass 20 kg stands on level snow. The coefficient of dynamic friction is 0.20. A person can move it in two ways. Way 1: pull a rope with 80 N at 30° above the horizontal. Way 2: push the sledge from behind with 80 N at 30° below the horizontal.\n[Figure 1]\n(a) Calculate the normal force on the sledge for each way. [3]\n(b) Calculate the acceleration of the sledge for each way. [4]\n(c) Explain why it is easier to pull than to push. [2]",
+      solution: "Weight of the sledge:\nmg = 20 × 9.8 = 196 N\nVertical part of the 80 N force:\n80 × sin 30° = 40 N\n(a) The sledge does not move up or down, so the vertical forces balance.\nWay 1, the rope helps to hold the sledge:\nN₁ = 196 − 40 = 156 N\nWay 2, the push presses the sledge down:\nN₂ = 196 + 40 = 236 N\n(b) The horizontal part of the force is the same in both ways:\n80 × cos 30° = 69.3 N\nFriction for way 1:\nF_f = 0.20 × 156 = 31.2 N\na₁ = (69.3 − 31.2)/20 = 1.9 m s⁻²\nFriction for way 2:\nF_f = 0.20 × 236 = 47.2 N\na₂ = (69.3 − 47.2)/20 = 1.1 m s⁻²\n(c) The rope lifts the sledge a little. The normal force is smaller, so friction is smaller.\nThe push presses the sledge into the snow. The normal force is larger, so friction is larger.",
+      answer: "(a) N₁ = 156 N, N₂ = 236 N\n(b) a₁ = 1.9 m s⁻², a₂ = 1.1 m s⁻²\n(c) pulling up makes N and friction smaller, pushing down makes them larger",
+      meaning: "The normal force is not always mg. Any force with a vertical part changes it, and friction changes with it.",
+      whatIf: "What if there were no friction? Then N would not matter, and both ways would give the same acceleration, 3.5 m s⁻²."
+    },
+    {
+      id: "A2-P072", status: "draft", difficulty: 3, linkLevel: "point",
+      anchors: ["A2.2#friction"],
+      buildsOn: ["A2-P015"], leadsTo: [],
+      concept: "Sliding down a rough slope: a = g(sin θ − μ cos θ)",
+      images: [], keyInfo: "starts from rest → u = 0\nangle θ with the horizontal → split the weight along the slope and across it\ncoefficient of dynamic friction between the sledge and the snow is μ → friction = μN\nthe acceleration for θ = 20° and μ = 0.15 → find a\nthe speed after 30 m → find v\nhow the acceleration changes → explain",
+      statement: "A child on a sledge starts from rest and slides straight down a snowy hill. The slope makes an angle θ with the horizontal. The coefficient of dynamic friction between the sledge and the snow is μ. Ignore air resistance.\n(a) Show that the acceleration is a = g(sin θ − μ cos θ). [3]\n(b) Calculate the acceleration for θ = 20° and μ = 0.15. [1]\n(c) Calculate the speed after 30 m. [2]\n(d) A heavier child takes the same sledge down the same hill. State and explain how the acceleration changes. [2]",
+      solution: "(a) Across the slope the forces balance:\nN = mg cos θ\nFriction acts up the slope:\nF_f = μN = μmg cos θ\nAlong the slope:\nmg sin θ − μmg cos θ = ma\nDivide by m:\na = g(sin θ − μ cos θ)\n(b) a = 9.8 × (0.342 − 0.15 × 0.940) = 2.0 m s⁻²\n(c) v² = 2aS\nv² = 2 × 1.97 × 30 = 118 m² s⁻²\nv = 11 m s⁻¹\n(d) It does not change.\nA heavier child has a larger force along the slope and larger friction, both in proportion to m. The mass cancels.",
+      answer: "(a) shown\n(b) a = 2.0 m s⁻²\n(c) v = 11 m s⁻¹\n(d) no change, m cancels",
+      meaning: "Without friction the acceleration would be 3.4 m s⁻². Even good snow with μ = 0.15 takes away about 40 % of it.",
+      whatIf: "What if the hill were less steep, with tan θ smaller than μ? Then the bracket is negative: a moving sledge would slow down and stop on the slope."
+    },
+    {
+      id: "A2-P073", status: "draft", difficulty: 2, linkLevel: "point",
+      anchors: ["A2.2#friction"],
+      buildsOn: ["A2-P014"], leadsTo: [],
+      concept: "Pressed against a wall: friction holds the weight",
+      images: [], figures: ["cards/figures/A2-P073_1.svg"], keyInfo: "mass 1.5 kg → m\nhorizontal force F → presses the book to the wall\nthe book does not move → forces balance in both directions\ncoefficient of static friction between the book and the wall is 0.40 → μ_s\nthe smallest force F → find F_min\nthe size of the friction force → find F_f",
+      statement: "A student holds a book of mass 1.5 kg against a vertical wall. She pushes it with a horizontal force F, and the book does not move. The coefficient of static friction between the book and the wall is 0.40. Friction between the book and her hand can be ignored.\n[Figure 1]\n(a) State which force balances the weight of the book. [1]\n(b) Determine the smallest force F that can hold the book. [3]\n(c) She now pushes with twice this force. State the size of the friction force. [1]",
+      solution: "(a) The static friction from the wall. It acts upwards.\n(b) Vertical direction, friction holds the weight:\nF_f = mg = 1.5 × 9.8 = 14.7 N\nHorizontal direction, the wall pushes back as hard as the hand:\nN = F\nFriction cannot be larger than μ_s N:\n14.7 = 0.40 × F\nF = 14.7/0.40 = 37 N\n(c) The book is still at rest, so friction still equals the weight:\nF_f = 14.7 N",
+      answer: "(a) static friction from the wall, upwards\n(b) F = 37 N\n(c) 14.7 N, about 15 N, the same as before",
+      meaning: "To hold a book of 15 N you must push with 37 N. The push does not hold the book itself. It only makes the friction possible.",
+      whatIf: "What if the wall were wet, with a coefficient of 0.20? She would have to push twice as hard, 74 N, but the friction force would still be 14.7 N."
+    },
+    {
+      id: "A2-P074", status: "draft", difficulty: 2, linkLevel: "point",
+      anchors: ["A2.5#vertical-circles"],
+      buildsOn: ["A2-P037"], leadsTo: [],
+      concept: "A car on the top of a hump: the road pushes less than mg",
+      images: [], figures: ["cards/figures/A2-P074_1.svg"], keyInfo: "mass 1200 kg → m\ncircle of radius 40 m → r\nspeed of the car is 12 m s⁻¹ → v\nthe direction of the resultant force → towards the centre of the circle\nthe normal force on the car at the top → find N\nthe largest speed at which the car stays on the road → N becomes 0",
+      statement: "A car of mass 1200 kg drives over a hump in the road. The top of the hump is part of a circle of radius 40 m. The speed of the car is 12 m s⁻¹.\n[Figure 1]\n(a) State the direction of the resultant force on the car at the top of the hump. [1]\n(b) Calculate the normal force on the car at the top. [3]\n(c) Determine the largest speed at which the car stays on the road at the top. [2]",
+      solution: "(a) Vertically down, towards the centre of the circle.\n(b) The weight acts down and the normal force acts up. Together they give the centripetal force, down:\nmg − N = mv²/r\nN = mg − mv²/r\nN = 1200 × 9.8 − (1200 × 12²)/40\nN = 11 760 − 4320 = 7.4 × 10³ N\n(c) At the largest speed the road does not push at all, N = 0. Only the weight is left:\nmg = mv²/r\nv = √(gr)\nv = √(9.8 × 40) = 20 m s⁻¹",
+      answer: "(a) down\n(b) N = 7.4 × 10³ N\n(c) v = 20 m s⁻¹",
+      meaning: "At 12 m s⁻¹ the driver feels lighter: the seat pushes with only about 63 % of the usual force. At 20 m s⁻¹, about 71 km/h, the wheels lose the road.",
+      whatIf: "What if it were a dip instead of a hump? The centre of the circle would be above the car, so N = mg + mv²/r and the driver would feel heavier."
+    },
+    {
+      id: "A2-P075", status: "draft", difficulty: 3, linkLevel: "point",
+      anchors: ["A2.4#collisions-2d"],
+      buildsOn: ["A2-P029", "A2-P032"], leadsTo: [],
+      concept: "Three pieces: momentum in two directions adds to zero", level: "HL",
+      images: [], keyInfo: "stops for a moment → momentum before is 0\nflies east at 30 m s⁻¹ → p₁, x-direction\nflies north at 15 m s⁻¹ → p₂, y-direction\nmass of 0.25 kg → m₃\ntotal momentum of the three pieces → same as before\nthe speed of the third piece → find v₃\nthe direction in which the third piece flies → find the angle",
+      statement: "A firework shell stops for a moment at its highest point and explodes into three pieces. A piece of mass 0.20 kg flies east at 30 m s⁻¹. A piece of mass 0.30 kg flies north at 15 m s⁻¹. The third piece has a mass of 0.25 kg.\n(a) State the total momentum of the three pieces just after the explosion. Give a reason. [2]\n(b) Calculate the speed of the third piece. [3]\n(c) Determine the direction in which the third piece flies. [2]",
+      solution: "(a) Zero. Before the explosion the shell was at rest, and the explosion is so short that outside forces have no time to change the momentum.\n(b) East:\np₁ = 0.20 × 30 = 6.0 kg m s⁻¹\nNorth:\np₂ = 0.30 × 15 = 4.5 kg m s⁻¹\nThese two are at a right angle. Their sum is:\np = √(6.0² + 4.5²) = 7.5 kg m s⁻¹\nThe third piece must have the same momentum in the opposite direction:\nv₃ = 7.5/0.25 = 30 m s⁻¹\n(c) It flies to the south-west side, opposite to the sum of the first two.\ntan α = 4.5/6.0 = 0.75\nα = 37°\nThe direction is 37° south of west.",
+      answer: "(a) zero, the shell was at rest\n(b) v₃ = 30 m s⁻¹\n(c) 37° south of west",
+      meaning: "One of the pieces always \"pays\" for the others. Whatever the first two carry away to the north-east, the third must carry to the south-west.",
+      whatIf: "What if the shell was still moving up when it exploded? Then the total momentum would not be zero. The three momenta would have to add up to the momentum of the shell."
+    },
+    {
+      id: "A2-P076", status: "draft", difficulty: 4, linkLevel: "point",
+      anchors: ["A2.4#collisions-2d"],
+      buildsOn: ["A2-P032"], leadsTo: [],
+      concept: "Equal masses, elastic, not head-on: they part at a right angle", level: "HL",
+      images: [], keyInfo: "mass 0.16 kg → m, same for both\n2.0 m s⁻¹ → speed before\nwhich is at rest → no momentum before\nA moves at 1.6 m s⁻¹ and B moves at 1.2 m s⁻¹ → speeds after\nthe collision is elastic → compare kinetic energy\nat a right angle to each other → use the triangle of momenta\nthe angle between the new direction of A and its original direction → find α",
+      statement: "A billiard ball A of mass 0.16 kg moves at 2.0 m s⁻¹ and hits an identical ball B, which is at rest. The hit is not head-on. After the collision A moves at 1.6 m s⁻¹ and B moves at 1.2 m s⁻¹, in different directions.\n(a) Show that the collision is elastic. [2]\n(b) Show that the balls move at a right angle to each other after the collision. [3]\n(c) Determine the angle between the new direction of A and its original direction. [2]",
+      solution: "(a) Kinetic energy before:\nE_k = (0.16 × 2.0²)/2 = 0.32 J\nAfter:\nE_k = (0.16 × 1.6²)/2 + (0.16 × 1.2²)/2\nE_k = 0.205 + 0.115 = 0.32 J\nThe kinetic energy is the same, so the collision is elastic.\n(b) Momentum before:\np = 0.16 × 2.0 = 0.32 kg m s⁻¹\nAfter:\np_A = 0.16 × 1.6 = 0.256 kg m s⁻¹\np_B = 0.16 × 1.2 = 0.192 kg m s⁻¹\nMomentum is a vector, so p_A and p_B together make p. The three arrows form a triangle.\nCheck the squares:\n0.256² + 0.192² = 0.1024\n0.32² = 0.1024\nThey are equal. By Pythagoras, the angle between p_A and p_B is 90°.\n(c) In this right-angled triangle p is the longest side:\ncos α = 0.256/0.32 = 0.80\nα = 37°",
+      answer: "(a) E_k is 0.32 J before and after\n(b) p_A² + p_B² = p², so the angle is 90°\n(c) α = 37°",
+      meaning: "For equal masses, conservation of kinetic energy is the theorem of Pythagoras for speeds. That is why billiard balls part at a right angle whenever the hit is not head-on.",
+      whatIf: "What if some kinetic energy were lost? Then p_A² + p_B² would be smaller than p², and the angle between the balls would be less than 90°."
+    },
+    {
+      id: "A2-P077", status: "draft", difficulty: 3, linkLevel: "point",
+      anchors: ["A2.3#impulse"],
+      buildsOn: ["A2-P021"], leadsTo: [],
+      concept: "A sideways hit: impulse adds a perpendicular velocity",
+      images: [], keyInfo: "mass 0.16 kg → m\nnorth at 9.0 m s⁻¹ → first component\nto the east with an average force of 48 N → force at 90° to the motion\n0.025 s → Δt\nthe impulse on the puck → find J\nthe velocity of the puck to the north after the hit → what the force cannot change\nthe speed and the direction of the puck → find v and the angle",
+      statement: "A hockey puck of mass 0.16 kg slides north at 9.0 m s⁻¹. A player hits it with a stick. The stick pushes the puck to the east with an average force of 48 N for 0.025 s. Ignore friction.\n(a) Calculate the impulse on the puck. [1]\n(b) State the velocity of the puck to the north after the hit. Explain your answer. [2]\n(c) Determine the speed and the direction of the puck after the hit. [4]",
+      solution: "(a) J = FΔt\nJ = 48 × 0.025 = 1.2 N s\n(b) Still 9.0 m s⁻¹. The force acts only to the east, so it changes only the momentum to the east.\n(c) Impulse is the change in momentum. To the east the puck had no velocity before:\nv_E = J/m\nv_E = 1.2/0.16 = 7.5 m s⁻¹\nNow add the two velocities at a right angle:\nv = √(9.0² + 7.5²) = 12 m s⁻¹\nDirection:\ntan α = 7.5/9.0 = 0.833\nα = 40° east of north",
+      answer: "(a) J = 1.2 N s\n(b) 9.0 m s⁻¹, no force acts along north\n(c) v = 12 m s⁻¹, 40° east of north",
+      meaning: "A sideways hit does not turn the puck to the east. The old velocity stays, and the hit only adds a new one.",
+      whatIf: "What if the player wants the puck to go exactly to the east? The stick must also push it to the south, to take away the 9.0 m s⁻¹ to the north."
+    },
+    {
+      id: "A2-P078", status: "draft", difficulty: 3, linkLevel: "point",
+      anchors: ["A2.3#rate-of-momentum"],
+      buildsOn: ["A2-P052"], leadsTo: [],
+      concept: "A jet of water on a wall: F = ρAv²",
+      images: [], keyInfo: "speed of 20 m s⁻¹ → v\narea of the nozzle is 1.5 × 10⁻³ m² → A\nthe water runs down the wall → horizontal velocity becomes 0\ndensity of water is 1000 kg m⁻³ → ρ\n30 kg of water hits the wall every second → mass per second\nthe force of the water on the wall → find F\nby what factor the force changes → two reasons",
+      statement: "Water leaves a fire hose with a speed of 20 m s⁻¹. The area of the nozzle is 1.5 × 10⁻³ m². The jet hits a vertical wall at a right angle, and then the water runs down the wall. The density of water is 1000 kg m⁻³.\n(a) Show that 30 kg of water hits the wall every second. [2]\n(b) Calculate the force of the water on the wall. [2]\n(c) The speed of the water is doubled. Explain by what factor the force changes. [2]",
+      solution: "(a) In one second a column of water 20 m long comes out of the hose. Its volume:\nV = 1.5 × 10⁻³ × 20 = 0.030 m³\nIts mass:\nm = 1000 × 0.030 = 30 kg\n(b) Every second 30 kg of water loses all its horizontal velocity. The change in momentum in one second:\nΔp = 30 × 20 = 600 kg m s⁻¹\nForce is the change in momentum per second. The wall pushes the water with 600 N, and by Newton's third law the water pushes the wall just as hard:\nF = 600 N\n(c) At double the speed twice as much water arrives every second.\nAnd each kilogram loses twice as much momentum.\nThe force becomes 2 × 2 = 4 times larger.",
+      answer: "(a) 30 kg every second\n(b) F = 600 N\n(c) 4 times larger",
+      meaning: "The force of a jet grows as v²: F = ρAv². 600 N is the weight of a person, so a fire hose cannot be held loosely.",
+      whatIf: "What if the water bounced straight back at the same speed? Its momentum would change by 2mv instead of mv, and the force would be twice as large, 1200 N."
+    },
+    {
+      id: "A2-P079", status: "draft", difficulty: 3, linkLevel: "point",
+      anchors: ["A2.5#horizontal-circles"],
+      buildsOn: ["A2-P033"], leadsTo: [],
+      concept: "On a turning table: friction must be large enough for ω²r",
+      images: [], figures: ["cards/figures/A2-P079_1.svg"], keyInfo: "0.15 m from the centre → r\ncoefficient of static friction between the cube and the table is 0.35 → μ_s\nthe force that keeps the cube on its circle → the only horizontal force\nthe angular speed at which the cube starts to slip → friction is at its largest\nwhich cube slips first → compare ω²r",
+      statement: "A small sugar cube lies on a round table that can turn. The cube is 0.15 m from the centre. The coefficient of static friction between the cube and the table is 0.35. The table starts to turn, slowly at first and then faster and faster.\n[Figure 1]\n(a) Name the force that keeps the cube on its circle, and state its direction. [2]\n(b) Determine the angular speed at which the cube starts to slip. [3]\n(c) A second identical cube lies 0.30 m from the centre. Explain which cube slips first. [2]",
+      solution: "(a) Static friction from the table. It points towards the centre.\n(b) Just before slipping friction has its largest value:\nμ_s mg = mω²r\nThe mass cancels:\nω = √(μ_s g/r)\nω = √((0.35 × 9.8)/0.15) = 4.8 rad s⁻¹\n(c) Both cubes have the same ω, because they are on the same table.\nThe needed force mω²r is larger for the larger r. The largest possible friction is the same for both.\nThe second cube, at 0.30 m, slips first.",
+      answer: "(a) static friction, towards the centre\n(b) ω = 4.8 rad s⁻¹\n(c) the cube at 0.30 m",
+      meaning: "4.8 rad s⁻¹ is one turn in 1.3 s. The mass is not in the answer: a heavy cube slips at the same ω as a light one.",
+      whatIf: "What if you want the cube to stay at a higher speed? Move it closer to the centre: at a quarter of the distance the table can turn twice as fast."
+    },
+    {
+      id: "A2-P080", status: "draft", difficulty: 3, linkLevel: "point",
+      anchors: ["A2.1#f-ma"],
+      buildsOn: ["A2-P007"], leadsTo: [],
+      concept: "A graph of a against F that misses the origin: mass and friction",
+      images: [], figures: ["cards/figures/A2-P080_1.svg"], keyInfo: "different forces F → x-axis\nmeasures its acceleration a → y-axis\nwhy the line does not pass through the origin → explain\nthe size of the resistive force → read from the F-axis\nthe mass of the trolley → use the gradient\nthe acceleration for F = 10.0 N → find a",
+      statement: "A student pulls a trolley along a horizontal track with different forces F and measures its acceleration a. The graph shows the results.\n[Figure 1]\n(a) Explain why the line does not pass through the origin. [2]\n(b) State the size of the resistive force on the trolley. [1]\n(c) Determine the mass of the trolley. [2]\n(d) Calculate the acceleration for F = 10.0 N. [2]",
+      solution: "(a) For small forces the trolley does not accelerate, although the student pulls it.\nThere is another force on the trolley, friction. Only the part of F that is larger than friction gives an acceleration.\n(b) The line starts at F = 0.8 N, so the resistive force is:\nF_f = 0.8 N\n(c) Newton's second law:\nF − F_f = ma\na = F/m − F_f/m\nCompare with a straight line: the gradient is 1 divided by m. Use the points (0.8, 0) and (8.0, 3.6):\ngradient = 3.6/(8.0 − 0.8) = 0.50 kg⁻¹\nm = 1/0.50 = 2.0 kg\n(d) a = (10.0 − 0.8)/2.0 = 4.6 m s⁻²",
+      answer: "(a) friction acts against the pull\n(b) 0.8 N\n(c) m = 2.0 kg\n(d) a = 4.6 m s⁻²",
+      meaning: "If the student took one point and wrote m = F/a, she would get 8.0/3.6 = 2.2 kg, which is wrong. The gradient does not care about friction, so it gives the true mass.",
+      whatIf: "What if she put 2.0 kg of extra load on the trolley? The gradient would be half as large. The line would also start further to the right, because friction grows with the weight."
     },
     {
       id: "A3-P001", status: "draft", difficulty: 1, linkLevel: "point",
@@ -4227,7 +4455,7 @@ window.KEDR = {
     {
       id: "A3-P019", status: "draft", difficulty: 2, linkLevel: "point",
       anchors: ["A3.4#efficiency"],
-      buildsOn: ["A3-P018"], leadsTo: ["A3-P020"],
+      buildsOn: ["A3-P018"], leadsTo: ["A3-P020", "A3-P048"],
       concept: "Motor lifting a load: useful power mgh/t, input power = useful/η",
       images: [], keyInfo: "efficiency of 40 % → η\n8.0 kg → m\nat constant speed → no gain in E_k\nheight of 6.0 m → Δh\nin 4.0 s → Δt\nuseful power output → find P_out\nelectrical power input → find P_in\nminimum power → explain",
       statement: "An electric motor with an efficiency of 40 % lifts an 8.0 kg load at constant speed through a height of 6.0 m in 4.0 s.\n(a) Calculate the useful power output of the motor.\n(b) Calculate the electrical power input to the motor.\n(c) Explain why the useful power calculated in (a) is the minimum power needed for this lift.",
@@ -4239,7 +4467,7 @@ window.KEDR = {
     {
       id: "A3-P020", status: "draft", difficulty: 3, linkLevel: "point",
       anchors: ["A3.4#efficiency"],
-      buildsOn: ["A3-P019"], leadsTo: [],
+      buildsOn: ["A3-P019"], leadsTo: ["A3-P047"],
       concept: "Hydro turbine: power from a mass flow rate falling through a height, times efficiency",
       images: [], figures: ["cards/figures/A3-P020_1.svg"], keyInfo: "75 m below the lake → Δh\n2400 kg of water → mass per minute\nevery minute → t = 60 s\nefficiency of 70 % → η\nChanges in the kinetic energy of the water can be ignored → only E_p matters\nWhat is the electrical power output → find P",
       statement: "Water flows from a mountain lake down a pipe to a turbine 75 m below the lake, as shown.\n[Figure 1]\n2400 kg of water passes through the turbine every minute. The turbine and generator have an overall efficiency of 70 %. Changes in the kinetic energy of the water can be ignored.\nWhat is the electrical power output?\nA. 2.1 kW\nB. 21 kW\nC. 29 kW\nD. 1.2 MW",
@@ -4263,7 +4491,7 @@ window.KEDR = {
     {
       id: "A3-P022", status: "draft", difficulty: 2, linkLevel: "point",
       anchors: ["A3.4#energy-density"],
-      buildsOn: ["A3-P019"], leadsTo: [],
+      buildsOn: ["A3-P019"], leadsTo: ["A3-P051"],
       concept: "Units of specific energy (J kg⁻¹) and energy density (J m⁻³)",
       images: [], keyInfo: "specific energy → energy per kilogram\nenergy density → energy per cubic metre\nWhich row → check",
       statement: "Engineers compare fuels when they design new cars.\nWhich row gives the units of specific energy and of energy density?\n\n| | Specific energy | Energy density |\n|---|---|---|\n| A. | J | J |\n| B. | J kg⁻¹ | J m⁻³ |\n| C. | N m | kg m⁻³ |\n| D. | kg m² s⁻² | J kg m⁻³ |",
@@ -4431,7 +4659,7 @@ window.KEDR = {
     {
       id: "A3-P036", status: "draft", difficulty: 2, linkLevel: "point",
       anchors: ["A3.3#with-losses"],
-      buildsOn: ["A3-P027"], leadsTo: [],
+      buildsOn: ["A3-P027"], leadsTo: ["A3-P049"],
       concept: "Sliding down at constant speed: work of the resistive force = loss of E_p → F = W·Δh/s",
       images: [], figures: ["cards/figures/A3-P036_1.svg"], keyInfo: "weight 0.90 kN → mg\nat constant speed → E_k constant\n40 m along the slope → s\nvertical distance of 12 m → Δh\naverage resistive force → find F",
       statement: "A loaded sledge of weight 0.90 kN slides down a snowy slope at constant speed. The sledge moves 40 m along the slope and through a vertical distance of 12 m.\n[Figure 1]\nWhat is the average resistive force acting on the sledge?\nA. 12/(0.90 × 40) kN\nB. (0.90 × 12)/40 kN\nC. (0.90 × 40)/12 kN\nD. 40/(0.90 × 12) kN",
@@ -4443,7 +4671,7 @@ window.KEDR = {
     {
       id: "A3-P037", status: "draft", difficulty: 3, linkLevel: "point",
       anchors: ["A3.2#elastic"],
-      buildsOn: ["A3-P007"], leadsTo: [],
+      buildsOn: ["A3-P007"], leadsTo: ["A3-P050"],
       concept: "Two springs: k from F and x; energy E = ½Fx",
       images: [], keyInfo: "spring constant k → k\nstores energy E → E\nA force 2F stretches it by only x/2 → F_Q = 2F, x_Q = x/2\nWhat are the spring constant of Q → find k_Q\nthe energy stored in Q → find E_Q",
       statement: "Spring P obeys Hooke's law and has spring constant k. A force F stretches it by x, and it then stores energy E.\nSpring Q also obeys Hooke's law. A force 2F stretches it by only x/2.\nWhat are the spring constant of Q and the energy stored in Q?\n\n| | Spring constant of Q | Energy stored in Q |\n|---|---|---|\n| A. | 2k | E |\n| B. | 4k | E |\n| C. | 4k | 2E |\n| D. | k/4 | 4E |",
@@ -4479,7 +4707,7 @@ window.KEDR = {
     {
       id: "A3-P040", status: "draft", difficulty: 2, linkLevel: "point",
       anchors: ["A3.1#work-energy"],
-      buildsOn: ["A3-P024"], leadsTo: ["A3-P043"],
+      buildsOn: ["A3-P024"], leadsTo: ["A3-P043", "A3-P045"],
       concept: "Work–energy theorem: final E_k = initial E_k + work of the resultant force",
       images: [], keyInfo: "kinetic energy is E → E_k at the bottom\nthe resultant force on her does work W → W\ngravitational potential energy increases by U → already included in W\nWhat is her kinetic energy at the top → find E_k",
       statement: "A skateboarder rolls up a ramp. At the bottom her kinetic energy is E. On the way up, the resultant force on her does work W (W is negative), and her gravitational potential energy increases by U.\nWhat is her kinetic energy at the top of the ramp?\nA. E − U\nB. E + W\nC. E + W − U\nD. E",
@@ -4503,7 +4731,7 @@ window.KEDR = {
     {
       id: "A3-P042", status: "draft", difficulty: 2, linkLevel: "point",
       anchors: ["A3.4#p-fv"],
-      buildsOn: ["A3-P016"], leadsTo: [],
+      buildsOn: ["A3-P016"], leadsTo: ["A3-P046"],
       concept: "Constant velocity against friction: F = μmg, P = Fv = μmgv",
       images: [], keyInfo: "mass m → m\nhorizontally → no change in E_p\nat constant velocity v → a = 0\ncoefficient of dynamic friction between the crate and the floor is μ → μ\nWhat is the power → find P",
       statement: "A winch pulls a crate of mass m horizontally across the floor at constant velocity v. The coefficient of dynamic friction between the crate and the floor is μ.\nWhat is the power developed by the winch?\nA. mgv/μ\nB. μmgv\nC. μmgv²\nD. mgv",
@@ -4535,6 +4763,90 @@ window.KEDR = {
       answer: "(a) t = √(2h/g) ≈ 0.25 s\n(b) straight line from (0, 0) to (0.25 s, 2.4 m s⁻¹)\n(c) height at the net ≈ 0.19 m > 0.152 m\n(d)(i) E_k ≈ 0.10 J (ii) F = 2mv/Δt ≈ 3.8 N",
       meaning: "A ball of less than 3 g briefly pushes the bat with the weight of a 390 g object — short contact times make big forces.",
       whatIf: "What if the hit were perfectly inelastic (the ball stops dead on the bat)? Δp halves and the force halves to ≈ 1.9 N."
+    },
+    {
+      id: "A3-P045", status: "draft", difficulty: 3, linkLevel: "point",
+      anchors: ["A3.4#power"],
+      buildsOn: ["A3-P040"], leadsTo: ["A3-P046"],
+      concept: "The area under P(t) is the work, and the work is the kinetic energy",
+      images: [], figures: ["cards/figures/A3-P045_1.svg"], keyInfo: "starts from rest → E_k = 0 at the start\ntotal mass is 70 kg → m\nwhat the area under this graph represents → power × time\nthe energy transferred in the first 10 s → find the area\nthe speed of the cyclist at t = 10 s → find v",
+      statement: "A cyclist starts from rest on a level road. The graph shows the useful power P that goes into the motion of the cyclist and the bicycle during the first 10 s. Their total mass is 70 kg. Ignore resistive forces.\n[Figure 1]\n(a) State what the area under this graph represents. [1]\n(b) Determine the energy transferred in the first 10 s. [2]\n(c) Calculate the speed of the cyclist at t = 10 s. [2]",
+      solution: "(a) Power multiplied by time is energy. The area is the work done.\n(b) From 0 to 6.0 s, a triangle:\nW₁ = (6.0 × 500)/2 = 1500 J\nFrom 6.0 s to 10 s, a rectangle:\nW₂ = 4.0 × 500 = 2000 J\nTogether:\nW = 3500 J\n(c) All this work becomes kinetic energy:\nmv²/2 = W\nv² = (2 × 3500)/70 = 100 m² s⁻²\nv = 10 m s⁻¹",
+      answer: "(a) the work done (energy transferred)\n(b) 3500 J\n(c) v = 10 m s⁻¹",
+      meaning: "You did not need the force or the acceleration, and both of them change all the time here. Energy goes straight from the graph to the speed.",
+      whatIf: "What if resistive forces were not ignored? Part of the 3500 J would heat the air and the tyres, and the speed would be less than 10 m s⁻¹."
+    },
+    {
+      id: "A3-P046", status: "draft", difficulty: 3, linkLevel: "point",
+      anchors: ["A3.4#power"],
+      buildsOn: ["A3-P042", "A3-P045"], leadsTo: [],
+      concept: "Constant power from rest: the car speeds up less and less",
+      images: [], keyInfo: "mass 1500 kg → m\nstarts from rest → E_k = 0 at the start\nconstant useful power of 60 kW → P\nthe speed of the car after 5.0 s → find v₁\nthe speed of the car after 20 s → find v₂\nthe driving force at each of these two moments → find F₁, F₂\nwhy the acceleration gets smaller → explain",
+      statement: "An electric car of mass 1500 kg starts from rest on a level road. Its motor gives a constant useful power of 60 kW. Ignore resistive forces.\n(a) Calculate the speed of the car after 5.0 s. [3]\n(b) Calculate the speed of the car after 20 s. [2]\n(c) Determine the driving force at each of these two moments. [2]\n(d) Explain why the acceleration gets smaller, although the motor always works at the same power. [2]",
+      solution: "(a) Work of the motor in 5.0 s:\nW = Pt = 60 000 × 5.0 = 3.0 × 10⁵ J\nIt becomes kinetic energy:\nmv²/2 = 3.0 × 10⁵\nv² = (2 × 3.0 × 10⁵)/1500 = 400 m² s⁻²\nv₁ = 20 m s⁻¹\n(b) Work in 20 s:\nW = 60 000 × 20 = 1.2 × 10⁶ J\nv² = (2 × 1.2 × 10⁶)/1500 = 1600 m² s⁻²\nv₂ = 40 m s⁻¹\n(c) Power is force times velocity, P = Fv:\nF₁ = (60 000)/20 = 3000 N\nF₂ = (60 000)/40 = 1500 N\n(d) The power Fv stays the same. When v grows, F must become smaller.\nA smaller force on the same mass gives a smaller acceleration.",
+      answer: "(a) v₁ = 20 m s⁻¹\n(b) v₂ = 40 m s⁻¹\n(c) 3000 N and 1500 N\n(d) F = P/v falls as v grows",
+      meaning: "The first 20 m s⁻¹ take 5 s, and the next 20 m s⁻¹ take 15 s. To double the speed the motor must give four times the energy.",
+      whatIf: "What if you use v = at here? You cannot: this formula needs a constant acceleration. At constant power the acceleration changes all the time, so use energy."
+    },
+    {
+      id: "A3-P047", status: "draft", difficulty: 4, linkLevel: "point",
+      anchors: ["A3.4#power"],
+      buildsOn: ["A3-P020"], leadsTo: [],
+      concept: "Power of the wind grows as v³",
+      images: [], keyInfo: "speed v → air moves v metres in one second\ncircle of area A → cross-section of the air\ndensity of the air is ρ → mass = ρ × volume\nevery second → t = 1 s\ntwice as fast → v → 2v\nelectrical power is 2.6 kW → useful power\nthe efficiency of the turbine → find η",
+      statement: "Wind of speed v blows straight at a wind turbine. The blades sweep a circle of area A. The density of the air is ρ.\n(a) Show that the kinetic energy of the air that reaches the blades every second is ρAv³/2. [3]\n(b) The wind becomes twice as fast. State by what factor this power grows. [1]\n(c) For a small turbine A = 50 m². The wind speed is 6.0 m s⁻¹, and the density of air is 1.2 kg m⁻³. The electrical power is 2.6 kW. Calculate the efficiency of the turbine. [3]",
+      solution: "(a) In one second the air moves a distance v. So a column of air of length v and area A reaches the blades.\nMass of this air:\nm = ρAv\nIts kinetic energy:\nE_k = mv²/2 = ρAv³/2\n(b) 2³ = 8 times.\n(c) Power of the wind:\nP = (1.2 × 50 × 6.0³)/2 = 6480 W\nη = 2600/6480 = 0.40",
+      answer: "(a) shown\n(b) 8 times\n(c) η = 0.40, or 40 %",
+      meaning: "The speed counts three times: twice in v², and once more because fast wind brings more air every second. That is why turbines are built where the wind is strong.",
+      whatIf: "What if the efficiency were 100 %? Then the air would stop completely behind the blades, and new air could not come. A real turbine must let the air pass, so it can never take all of its energy."
+    },
+    {
+      id: "A3-P048", status: "draft", difficulty: 3, linkLevel: "point",
+      anchors: ["A3.4#efficiency"],
+      buildsOn: ["A3-P019"], leadsTo: [],
+      concept: "A pump that lifts water and throws it out: two energies",
+      images: [], keyInfo: "12 m below the end of the pipe → h\nspeed of 8.0 m s⁻¹ → v\n5.0 kg of water every second → mass per second\nefficiency is 62 % → η\nthe energy that each kilogram of water gains → potential and kinetic\nthe useful power of the pump → find P_out\nthe electrical power that the pump takes → find P_in",
+      statement: "A pump takes water from a well. The surface of the water is 12 m below the end of the pipe. The water leaves the pipe with a speed of 8.0 m s⁻¹. The pump delivers 5.0 kg of water every second. Its efficiency is 62 %.\n(a) Calculate the energy that each kilogram of water gains. [3]\n(b) Calculate the useful power of the pump. [1]\n(c) Determine the electrical power that the pump takes. [2]",
+      solution: "(a) One kilogram is lifted by 12 m:\nE_p = 1.0 × 9.8 × 12 = 118 J\nIt also gets speed:\nE_k = (1.0 × 8.0²)/2 = 32 J\nTogether:\nE = 118 + 32 = 150 J\n(b) Every second 5.0 kg of water goes through the pump:\nP_out = 5.0 × 150 = 750 W\n(c) P_in = P_out/η\nP_in = 750/0.62 = 1.2 × 10³ W",
+      answer: "(a) 150 J\n(b) 750 W\n(c) 1.2 kW",
+      meaning: "About one fifth of the energy goes into the speed of the water, not into lifting. A wider pipe would let the same water out more slowly and save this energy.",
+      whatIf: "What if the pump only filled a tank slowly, so that the speed of the water was almost zero? Then only mgh is left, and 590 W of useful power would be enough."
+    },
+    {
+      id: "A3-P049", status: "draft", difficulty: 3, linkLevel: "point",
+      anchors: ["A3.3#with-losses"],
+      buildsOn: ["A3-P036"], leadsTo: [],
+      concept: "Up a rough ramp: where the work goes",
+      images: [], figures: ["cards/figures/A3-P049_1.svg"], keyInfo: "mass 30 kg → m\n6.0 m long → distance along the force\n1.5 m above the ground → h\nconstant force of 120 N → F\nstarts from rest → E_k = 0 at the start\nspeed of 1.2 m s⁻¹ → v at the top\nenergy that friction turns into thermal energy → find E_th\nthe friction force on the box → find F_f\nthe efficiency of this process → useful energy is mgh",
+      statement: "A worker pushes a box of mass 30 kg up a ramp. The ramp is 6.0 m long and its top is 1.5 m above the ground. The worker pushes along the ramp with a constant force of 120 N. The box starts from rest and reaches the top with a speed of 1.2 m s⁻¹.\n[Figure 1]\n(a) Calculate the work done by the worker. [1]\n(b) Determine the energy that friction turns into thermal energy. [3]\n(c) Calculate the friction force on the box. [1]\n(d) The aim is only to raise the box. Calculate the efficiency of this process. [2]",
+      solution: "(a) W = Fs\nW = 120 × 6.0 = 720 J\n(b) Part of the work raised the box:\nE_p = 30 × 9.8 × 1.5 = 441 J\nPart of it gave the box speed:\nE_k = (30 × 1.2²)/2 = 22 J\nThe rest went to friction:\nE_th = 720 − 441 − 22 = 257 J\n(c) Friction did this work along the whole ramp:\nF_f = 257/6.0 = 43 N\n(d) Only the potential energy is useful:\nη = 441/720 = 0.61",
+      answer: "(a) 720 J\n(b) 257 J, about 260 J\n(c) F_f = 43 N\n(d) η = 0.61, or 61 %",
+      meaning: "Every joule of the worker is found: 441 J in the height, 22 J in the speed, 257 J in heat. Energy is not lost, it only goes where you do not need it.",
+      whatIf: "What if the worker lifted the box straight up? He would need only 441 J, but a force of 294 N. The ramp costs more energy, but it needs a much smaller force."
+    },
+    {
+      id: "A3-P050", status: "draft", difficulty: 2, linkLevel: "point",
+      anchors: ["A3.2#elastic"],
+      buildsOn: ["A3-P037"], leadsTo: [],
+      concept: "Extra work to stretch a spring further: E grows as x²",
+      images: [], keyInfo: "stretch a spring by 2.0 cm from its natural length is E → first stage\nobeys Hooke's law → energy is kx²/2\nextra work is needed to stretch it from 2.0 cm to 6.0 cm → final energy minus E",
+      statement: "The work needed to stretch a spring by 2.0 cm from its natural length is E. The spring obeys Hooke's law.\nHow much extra work is needed to stretch it from 2.0 cm to 6.0 cm? [1]\nA. 2E\nB. 3E\nC. 8E\nD. 9E",
+      solution: "Elastic energy:\nE = kx²/2\nThe extension becomes 3 times larger, from 2.0 cm to 6.0 cm. The energy becomes 3² = 9 times larger:\nE₂ = 9E\nBut the spring already has E. The extra work is:\n9E − E = 8E",
+      answer: "C",
+      meaning: "The first 2 cm cost E, and the next 4 cm cost 8E. The further you stretch a spring, the harder it pulls, so each new centimetre costs more.",
+      whatIf: "What if the question asked for the total work from the natural length to 6.0 cm? Then the answer is 9E. Read carefully: from where does the stretching start?"
+    },
+    {
+      id: "A3-P051", status: "draft", difficulty: 2, linkLevel: "point",
+      anchors: ["A3.4#energy-density"],
+      buildsOn: ["A3-P022"], leadsTo: [],
+      concept: "Battery of a drone: watt-hours into joules and flight time",
+      images: [], keyInfo: "mass of 0.50 kg → m\n180 W h of energy → specific energy, per kilogram\nneeds 240 W → P\n1 W h is equal to 3600 J → 1 watt for 1 hour\nthe energy in the full battery, in joules → find E\nthe longest time the drone can hang in the air → find t\nwhy the flight time is less than doubled → explain",
+      statement: "The battery of a drone has a mass of 0.50 kg. One kilogram of this battery can store 180 W h of energy. The drone needs 240 W to hang in the air.\n(a) Show that 1 W h is equal to 3600 J. [1]\n(b) Calculate the energy in the full battery, in joules. [2]\n(c) Calculate the longest time the drone can hang in the air, in minutes. [2]\n(d) A student puts in a battery of twice the mass. Suggest why the flight time is less than doubled. [2]",
+      solution: "(a) One watt is one joule every second. One hour is 3600 s:\n1 W h = 1 × 3600 = 3600 J\n(b) E = 0.50 × 180 = 90 W h\nE = 90 × 3600 = 3.24 × 10⁵ J\n(c) t = E/P\nt = (3.24 × 10⁵)/240 = 1350 s\nThis is 1350/60 = 22.5, about 23 minutes.\n(d) There is twice as much energy.\nBut the drone is now heavier, and it needs more power to stay in the air. So the energy is used faster.",
+      answer: "(a) 1 W × 3600 s = 3600 J\n(b) 3.24 × 10⁵ J\n(c) 23 min\n(d) a heavier drone needs more power",
+      meaning: "A watt-hour is a unit of energy, not of power. It is what a 1 W device uses in one hour.",
+      whatIf: "What if the battery were replaced by petrol? One kilogram of petrol gives about 45 MJ, roughly 70 times more than one kilogram of this battery. That is why large aircraft still burn fuel."
     },
     {
       id: "B1-P001", status: "draft", difficulty: 1, linkLevel: "point",
@@ -4611,7 +4923,7 @@ window.KEDR = {
     {
       id: "B1-P007", status: "draft", difficulty: 2, linkLevel: "point",
       anchors: ["B1.3#q-mc-dt"],
-      buildsOn: ["B1-P004"], leadsTo: [],
+      buildsOn: ["B1-P004"], leadsTo: ["B1-P090", "B1-P091"],
       concept: "Part of kinetic energy heats a brake: ½Mv² → mcΔT",
       images: [], keyInfo: "of total mass M, moves at speed v → kinetic energy ½Mv²\nis stopped → v = 0\nOne third of the kinetic energy → 1/3 of Ek\nmass m and specific heat capacity c → m, c of the disc\nWhat is the rise in temperature of the disc → find ΔT in letters",
       statement: "An electric scooter with rider, of total mass M, moves at speed v and is stopped by its front brake. The brake disc has mass m and specific heat capacity c. One third of the kinetic energy of the scooter and rider goes into the disc.\nWhat is the rise in temperature of the disc? [1]\nA. Mv²/(6mc)\nB. Mv²/(3mc)\nC. mv²/(6Mc)\nD. Mv²/(2mc)",
@@ -4815,7 +5127,7 @@ window.KEDR = {
     {
       id: "B1-P024", status: "draft", difficulty: 3, linkLevel: "point",
       anchors: ["B1.5#fourier-law"],
-      buildsOn: ["B1-P022"], leadsTo: [],
+      buildsOn: ["B1-P022"], leadsTo: ["B1-P089"],
       concept: "Conduction through a pan base; why the calculated rate is unrealistic; convection",
       images: [], figures: ["cards/figures/B1-P024_1.svg"], keyInfo: "preheated to 200 °C → hot side of the base\nAt first the soup is at 20 °C → θ_cold\nan area of 0.050 m² → A\na thickness of 4.0 mm → Δx = 4.0 × 10⁻³ m\nthermal conductivity of the metal of the pan is 50 W m⁻¹ K⁻¹ → k\nthe initial temperature gradient → find ΔT/Δx\nthe initial rate, in kW → find ΔQ/Δt\nThe electrical power of the hot plate is 1.5 kW → compare with (a)(ii)\nhow thermal energy is spread → explain convection",
       statement: "A pan of soup is placed on an electric hot plate that has been preheated to 200 °C. At first the soup is at 20 °C.\n[Figure 1]\nThe base of the pan has an area of 0.050 m² and a thickness of 4.0 mm. The thermal conductivity of the metal of the pan is 50 W m⁻¹ K⁻¹.\n(a) Calculate:\n(i) the initial temperature gradient through the base of the pan, and state an appropriate unit for your answer. [2]\n(ii) the initial rate, in kW, of thermal energy transfer by conduction through the base of the pan. [1]\n(b) The electrical power of the hot plate is 1.5 kW. Comment, with reference to this value, on your answer to (a)(ii). [3]\n(c) Describe how thermal energy is spread through the whole volume of the soup. [2]",
@@ -4827,7 +5139,7 @@ window.KEDR = {
     {
       id: "B1-P025", status: "draft", difficulty: 1, linkLevel: "point",
       anchors: ["B1.5#convection"],
-      buildsOn: [], leadsTo: [],
+      buildsOn: [], leadsTo: ["B1-P093"],
       concept: "Evaporation is faster with a larger surface and a higher temperature",
       images: [], figures: ["cards/figures/B1-P025_1.svg"], keyInfo: "the same liquid → only surface area and temperature differ\nThe surroundings are the same → same air\nthe rate of evaporation the largest → find the container",
       statement: "Four open containers hold the same liquid. The surroundings are the same for all four. The figure shows the shape of each container and the temperature of the liquid.\n[Figure 1]\nIn which container is the rate of evaporation the largest? [1]",
@@ -5571,7 +5883,7 @@ window.KEDR = {
     {
       id: "B1-P087", status: "draft", difficulty: 2, linkLevel: "point",
       anchors: ["B1.6#stefan-boltzmann"],
-      buildsOn: ["B1-P032"], leadsTo: ["B1-P088"],
+      buildsOn: ["B1-P032"], leadsTo: ["B1-P088", "B1-P092"],
       concept: "Emissivity e = P/(σAT⁴)",
       images: [], keyInfo: "surface area of 0.80 m² → A\ntemperature of 450 K → T\nradiates energy at a rate of 1500 W → P\nthe emissivity → find e",
       statement: "A metal panel has a surface area of 0.80 m² and a temperature of 450 K. It radiates energy at a rate of 1500 W.\nCalculate the emissivity of the panel. [2]",
@@ -5591,6 +5903,66 @@ window.KEDR = {
       answer: "(a) ≈ 2.9 × 10⁶ J (b) ≈ 6.6 × 10⁵ J",
       meaning: "You radiate like an 800 W heater, but the room gives most of it back — the net loss is under 200 W, close to your body's resting power.",
       whatIf: "What if the room were at 37 °C? Net radiation loss would be zero — the body would have to get rid of its heat only by sweating."
+    },
+    {
+      id: "B1-P089", status: "draft", difficulty: 4, linkLevel: "point",
+      anchors: ["B1.5#fourier-law"],
+      buildsOn: ["B1-P024"], leadsTo: [],
+      concept: "A wall of two layers: the same rate through both",
+      images: [], figures: ["cards/figures/B1-P089_1.svg"], keyInfo: "0.20 m thick → Δx₁\nthermal conductivity 0.80 W m⁻¹ K⁻¹ → k₁\n0.050 m thick → Δx₂\nthermal conductivity 0.040 W m⁻¹ K⁻¹ → k₂\ntemperatures do not change with time → steady state\nwhy the rate of thermal energy transfer is the same → explain\nthe temperature where the brick meets the foam → find T\nthrough 12 m² → A",
+      statement: "The wall of a house has two layers. The inner layer is brick, 0.20 m thick, with thermal conductivity 0.80 W m⁻¹ K⁻¹. The outer layer is foam, 0.050 m thick, with thermal conductivity 0.040 W m⁻¹ K⁻¹. The inner surface of the wall is at 20 °C and the outer surface is at −10 °C. The temperatures do not change with time.\n[Figure 1]\n(a) Explain why the rate of thermal energy transfer is the same in both layers. [2]\n(b) Determine the temperature where the brick meets the foam. [3]\n(c) Calculate the rate of thermal energy transfer through 12 m² of this wall. [2]",
+      solution: "(a) Suppose more energy entered the place where the layers meet than left it. Then this place would get warmer.\nBut the temperatures do not change. So all the energy that comes through the brick goes on through the foam.\n(b) Rate through each layer:\nP = (kAΔT)/(Δx)\nThe rates and the areas are equal:\n0.80 × (20 − T)/0.20 = 0.040 × (T + 10)/0.050\n4.0 × (20 − T) = 0.80 × (T + 10)\n80 − 4.0T = 0.80T + 8.0\n4.8T = 72\nT = 15 °C\n(c) Use the brick, ΔT = 20 − 15 = 5 K:\nP = 0.80 × 12 × 5/0.20 = 240 W",
+      answer: "(a) steady state: no energy collects between the layers\n(b) T = 15 °C\n(c) 240 W",
+      meaning: "The brick takes only 5 K of the 30 K, and the thin foam takes 25 K. The layer that conducts worse takes the larger temperature difference.",
+      whatIf: "What if the foam were taken away? The brick alone would have the whole 30 K, and the rate would be 6 times larger, 1440 W."
+    },
+    {
+      id: "B1-P090", status: "draft", difficulty: 2, linkLevel: "point",
+      anchors: ["B1.4#q-ml"],
+      buildsOn: ["B1-P007"], leadsTo: [],
+      concept: "A sledge brakes on ice: kinetic energy melts the ice",
+      images: [], keyInfo: "mass 120 kg → m\nice is at 0 °C → no energy needed to warm it\nfrom 5.0 m s⁻¹ to rest → all the kinetic energy is lost\nHalf of the kinetic energy goes into melting the ice → Q = E_k/2\n3.34 × 10⁵ J kg⁻¹ → L_f\nthe mass of ice that melts → find m_ice\nwhy less ice would melt → explain",
+      statement: "A loaded sledge of mass 120 kg slides on the ice of a lake. The ice is at 0 °C. Friction slows the sledge from 5.0 m s⁻¹ to rest. Half of the kinetic energy goes into melting the ice. The specific latent heat of fusion of ice is 3.34 × 10⁵ J kg⁻¹.\n(a) Calculate the kinetic energy of the sledge before it slows down. [1]\n(b) Determine the mass of ice that melts. [2]\n(c) State one reason why less ice would melt if the ice were at −10 °C. [1]",
+      solution: "(a) E_k = (120 × 5.0²)/2 = 1500 J\n(b) Half of this melts the ice:\nQ = 1500/2 = 750 J\nQ = m_ice L_f\nm_ice = 750/(3.34 × 10⁵) = 2.2 × 10⁻³ kg\n(c) Part of the energy would first warm the ice from −10 °C to 0 °C.",
+      answer: "(a) 1500 J\n(b) 2.2 × 10⁻³ kg, about 2 g\n(c) some energy is needed to warm the ice to 0 °C",
+      meaning: "A heavy sledge at the speed of a runner melts only 2 grams of ice. Melting takes a lot of energy, and motion at everyday speeds has little.",
+      whatIf: "What if the sledge moved twice as fast? The kinetic energy would be 4 times larger, so 4 times more ice would melt, about 9 g."
+    },
+    {
+      id: "B1-P091", status: "draft", difficulty: 2, linkLevel: "point",
+      anchors: ["B1.3#q-mc-dt"],
+      buildsOn: ["B1-P007"], leadsTo: [],
+      concept: "Water warms up in a waterfall: gh = cΔT",
+      images: [], keyInfo: "60 m high → h\nall the potential energy of the water becomes its internal energy → mgh = mcΔT\n4200 J kg⁻¹ K⁻¹ → c\nthe rise in temperature for this waterfall → find ΔT\ndoes not depend on the amount of water → m cancels\ngives a smaller rise → where energy can go",
+      statement: "Water falls from the top of a waterfall 60 m high into a lake. Assume that all the potential energy of the water becomes its internal energy. The specific heat capacity of water is 4200 J kg⁻¹ K⁻¹.\n(a) Show that the rise in temperature is ΔT = gh/c. [2]\n(b) Calculate the rise in temperature for this waterfall. [1]\n(c) State why the answer does not depend on the amount of water. [1]\n(d) A careful measurement gives a smaller rise. Suggest one reason. [1]",
+      solution: "(a) Potential energy becomes internal energy:\nmgh = mcΔT\nDivide by mc:\nΔT = gh/c\n(b) ΔT = (9.8 × 60)/4200 = 0.14 K\n(c) More water brings more energy, but this energy has more water to warm. The mass cancels.\n(d) Some water evaporates on the way down, and evaporation takes energy from the water.",
+      answer: "(a) shown\n(b) ΔT = 0.14 K\n(c) m cancels\n(d) for example, some of the water evaporates",
+      meaning: "60 metres of falling give only 0.14 of a degree. You cannot feel it by hand, but a good thermometer can find it. James Joule tried to measure it at a waterfall.",
+      whatIf: "What if you want the water to warm by 1 K? The waterfall must be about 430 m high."
+    },
+    {
+      id: "B1-P092", status: "draft", difficulty: 2, linkLevel: "point",
+      anchors: ["B1.6#stefan-boltzmann"],
+      buildsOn: ["B1-P087"], leadsTo: [],
+      concept: "Black and shiny cans: good absorbers are good emitters",
+      images: [], keyInfo: "hot water at 60 °C → T in kelvin\nemissivity 0.95 → e of the black can\nemissivity 0.10 → e of the shiny can\nsurface area of each can is 0.030 m² → A\nthe power radiated by each can → find P₁, P₂\nwhich can cools faster → compare emission\nwhich can warms up faster → compare absorption",
+      statement: "Two identical cans are filled with the same amount of hot water at 60 °C and closed. One can is painted matt black, with emissivity 0.95. The other is polished metal, with emissivity 0.10. The surface area of each can is 0.030 m². The cans stand in a cool room.\n(a) Calculate the power radiated by each can at 60 °C. [3]\n(b) State and explain which can cools faster. [2]\n(c) Next day both cans, now filled with cold water, stand in the sun. State and explain which can warms up faster. [2]",
+      solution: "(a) Temperature in kelvin:\nT = 60 + 273 = 333 K\nPower radiated by a surface:\nP = eσAT⁴\nBlack can:\nP₁ = 0.95 × 5.67 × 10⁻⁸ × 0.030 × 333⁴ = 20 W\nShiny can:\nP₂ = 0.10 × 5.67 × 10⁻⁸ × 0.030 × 333⁴ = 2.1 W\n(b) The black can. It radiates almost 10 times more energy every second, and the other losses are the same.\n(c) The black can again. A matt black surface absorbs most of the sunlight, and a polished surface reflects most of it.",
+      answer: "(a) 20 W and 2.1 W\n(b) the black can: higher emissivity\n(c) the black can: it absorbs more",
+      meaning: "Black does not mean \"warm\". It means \"fast\": a black surface takes in radiation quickly and gives it out quickly.",
+      whatIf: "What if you want tea to stay hot for longer? Use a shiny pot. This is why the walls inside a thermos flask are covered with a mirror layer."
+    },
+    {
+      id: "B1-P093", status: "draft", difficulty: 2, linkLevel: "point",
+      anchors: ["B1.4#phase-change-molecular"],
+      buildsOn: ["B1-P025"], leadsTo: [],
+      concept: "Why evaporation cools: the fastest molecules leave",
+      images: [], keyInfo: "Water evaporates from her skin → liquid becomes gas below the boiling point\nin terms of molecules → use speeds and energies\n5.0 g of water → m\n2.4 × 10⁶ J kg⁻¹ → L_v\nthe energy that this takes → find Q\nwhy she feels colder in the wind → explain",
+      statement: "A swimmer comes out of a lake on a warm windy day and feels cold. Water evaporates from her skin.\n(a) Explain, in terms of molecules, why evaporation makes the water that stays on the skin colder. [3]\n(b) 5.0 g of water evaporates. The specific latent heat of vaporization at this temperature is 2.4 × 10⁶ J kg⁻¹. Calculate the energy that this takes from the skin and the water. [1]\n(c) Suggest why she feels colder in the wind. [1]",
+      solution: "(a) The molecules of water have different speeds.\nOnly the fastest molecules near the surface can break away from the others and leave.\nThe slower ones stay. Their average kinetic energy is smaller, and this means a lower temperature.\n(b) Q = mL_v\nQ = 5.0 × 10⁻³ × 2.4 × 10⁶ = 1.2 × 10⁴ J\n(c) The wind carries the vapour away, so evaporation goes faster and takes more energy every second.",
+      answer: "(a) the fastest molecules leave, so the average kinetic energy of the rest falls\n(b) 1.2 × 10⁴ J\n(c) wind makes evaporation faster",
+      meaning: "12 kJ is a lot for one teaspoon of water. It would cool a whole litre of water by almost 3 degrees. This is how sweat protects the body from overheating.",
+      whatIf: "What if the air were already full of water vapour? Then almost as many molecules come back as leave, and evaporation hardly cools. That is why wet heat feels worse than dry heat."
     },
     {
       id: "AE-P001", status: "draft", difficulty: 1, linkLevel: "point",
