@@ -1,6 +1,7 @@
 /* Kedr — обязательный маршрут (22.12.2026, выбрал Claude по навыкам, Павел ещё не проверил). Только IB.
    Группа = навык: main — главная задача, она в маршруте; more — остальные задачи на тот же навык, дополнительная тренировка.
    Внутренние номера, потому что номера сайта сдвигаются при добавлении задач. Список с номерами сайта и причинами — 05_Claude/МАРШРУТ_Kinematics.md */
+/* 25.12.2026: раздел Quantum & nuclear (E.1–E.5): группа = якорь = навык. Для SL главные задачи HL скрываются (index.html, applyLevel). */
 window.KEDR_ROUTE = {
   "Kinematics": [
     {"main": "P01", "skill": "Distance and displacement", "more": ["P03", "P02", "P108"]},
@@ -28,5 +29,49 @@ window.KEDR_ROUTE = {
     {"main": "P98", "skill": "Thrown horizontally", "more": ["P99", "P102", "P152"]},
     {"main": "P91", "skill": "Velocity just before landing", "more": ["P87", "P158", "P137", "P101", "P104"]},
     {"main": "P105", "skill": "Clearing an obstacle", "more": ["P88", "P138", "P97", "P100"]}
+  ],
+  "Quantum & nuclear": [
+    {"main": "AE-P002", "skill": "The gold foil experiment", "more": ["AE-P001"]},
+    {"main": "AE-P003", "skill": "Nuclides, isotopes and ions", "more": ["AE-P004"]},
+    {"main": "AE-P005", "skill": "A jump gives a photon: E = hf", "more": ["AE-P006"]},
+    {"main": "AE-P008", "skill": "Working with the ladder of levels", "more": ["AE-P007"]},
+    {"main": "AE-P010", "skill": "Emission and absorption spectra", "more": ["AE-P009"]},
+    {"main": "AE-P011", "skill": "Hydrogen: E = −13.6/n² eV", "more": []},
+    {"main": "AE-P012", "skill": "Why orbits are quantized", "more": []},
+    {"main": "AE-P013", "skill": "Distance of closest approach", "more": []},
+    {"main": "AE-P014", "skill": "Nuclear radius and density", "more": ["AE-P016", "AE-P015"]},
+    {"main": "AE-P017", "skill": "Threshold frequency", "more": []},
+    {"main": "AE-P018", "skill": "Einstein's equation", "more": ["AE-P019"]},
+    {"main": "AE-P021", "skill": "Stopping potential and graphs", "more": ["AE-P020"]},
+    {"main": "AE-P022", "skill": "Why a wave cannot explain it", "more": []},
+    {"main": "AE-P023", "skill": "The de Broglie wavelength", "more": ["AE-P024"]},
+    {"main": "AE-P025", "skill": "Electron diffraction", "more": ["AE-P026"]},
+    {"main": "AE-P027", "skill": "The shift in wavelength", "more": []},
+    {"main": "AE-P028", "skill": "Light has momentum", "more": []},
+    {"main": "AE-P029", "skill": "The strong nuclear force", "more": []},
+    {"main": "AE-P030", "skill": "Mass defect and binding energy", "more": []},
+    {"main": "AE-P031", "skill": "The binding energy curve", "more": []},
+    {"main": "AE-P032", "skill": "Which nuclei are stable", "more": []},
+    {"main": "AE-P033", "skill": "Decay equations", "more": ["AE-P034"]},
+    {"main": "AE-P035", "skill": "Penetration and ionization", "more": []},
+    {"main": "AE-P036", "skill": "The beta spectrum and the neutrino", "more": []},
+    {"main": "AE-P037", "skill": "Random and spontaneous", "more": []},
+    {"main": "AE-P038", "skill": "Half-life", "more": []},
+    {"main": "AE-P039", "skill": "Background radiation", "more": []},
+    {"main": "AE-P040", "skill": "Radioactive dating", "more": []},
+    {"main": "AE-P041", "skill": "The decay constant and A = λN", "more": []},
+    {"main": "AE-P042", "skill": "The exponential law", "more": []},
+    {"main": "AE-P043", "skill": "The ln A graph", "more": []},
+    {"main": "AE-P044", "skill": "Energy from fission", "more": []},
+    {"main": "AE-P045", "skill": "Chain reaction and critical mass", "more": []},
+    {"main": "AE-P047", "skill": "Inside a reactor", "more": ["AE-P046"]},
+    {"main": "AE-P048", "skill": "Nuclear waste", "more": []},
+    {"main": "AE-P049", "skill": "Energy from fusion", "more": ["AE-P050"]},
+    {"main": "AE-P051", "skill": "Temperature and density", "more": []},
+    {"main": "AE-P052", "skill": "Why a star is stable", "more": []},
+    {"main": "AE-P053", "skill": "Distance from parallax", "more": []},
+    {"main": "AE-P054", "skill": "The radius of a star", "more": []},
+    {"main": "AE-P055", "skill": "The HR diagram", "more": []},
+    {"main": "AE-P056", "skill": "The life of a star", "more": ["AE-P057"]}
   ]
 };

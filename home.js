@@ -540,7 +540,7 @@ window.KedrHome = function(ctx){
     const TRAIL = PHONE ? 'M150 840 C 300 820, 360 790, 470 770 S 600 730, 650 700 S 760 630, 800 605 S 830 585, 845 578' : 'M170 842 C 450 838, 750 830, 1000 820 C 1085 816, 1090 762, 1000 760 C 780 756, 560 750, 340 742 C 255 739, 250 692, 340 690 C 560 683, 790 672, 1000 660 C 1080 656, 1085 614, 1000 612 C 880 610, 760 612, 650 614';
     const trail = el('path', { d: TRAIL, fill: 'none', stroke: '#efe3c8', 'stroke-width': 5, 'stroke-dasharray': '2 12', 'stroke-linecap': 'round' }, svg);
     const L = trail.getTotalLength();
-    let units = [{ n: 'Kinematics', ready: true, unit: 'Kinematics' }, { n: 'Forces & momentum', ready: true, unit: 'Forces & momentum' }, { n: 'Energy', ready: true, unit: 'Energy' }, { n: 'Thermal energy', ready: true, unit: 'Thermal energy' }, { n: 'Thermodynamics', ready: true, unit: 'Thermodynamics' }, { n: 'Waves' }, { n: 'Fields' }, { n: 'Quantum & nuclear' }];
+    let units = [{ n: 'Kinematics', ready: true, unit: 'Kinematics' }, { n: 'Forces & momentum', ready: true, unit: 'Forces & momentum' }, { n: 'Energy', ready: true, unit: 'Energy' }, { n: 'Thermal energy', ready: true, unit: 'Thermal energy' }, { n: 'Thermodynamics', ready: true, unit: 'Thermodynamics' }, { n: 'Waves' }, { n: 'Fields' }, { n: 'Quantum & nuclear', ready: true, unit: 'Quantum & nuclear' }];
     let UNIT_AT = PHONE ? [.12, .22, .32, .42, .52, .63, .75, .88] : [.08, .20, .32, .44, .55, .635, .78, .94];   // places along the trail, away from the bends
     const EGE_MAP = document.documentElement.classList.contains('ege');
     if (EGE_MAP) {   // 09.12 (Павел): темы ЕГЭ по структуре КИМ ФИПИ-2026 — механика, молекулярная, электродинамика, квантовая; волн отдельно нет

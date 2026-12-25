@@ -83,6 +83,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .units a:hover{opacity:1}
 .units a.on{color:var(--ink);opacity:1;font-size:15px;border-color:var(--ink);background:var(--card)}  /* 07.12: other units faded */
 .board{position:relative}
+.cols.wrap{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));row-gap:56px}
 .cols{display:grid;grid-template-columns:repeat(var(--n),minmax(220px,1fr));gap:30px;position:relative;z-index:1}
 #wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
 
@@ -283,6 +284,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pp-forester{display:inline-block;margin-top:22px;padding:6px 0;font-family:var(--f-struct);font-size:14.5px;color:#1f6f4a}
 .pp-nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;font-family:var(--f-struct);font-size:13.5px}
 .pp-nav a{color:var(--ink-faint);text-decoration:none}.pp-nav a:hover{color:var(--ink)}
+.nuc{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:right;font-size:.62em;line-height:1.05;margin:0 1px 0 2px;text-indent:0}
 .pp sub{font-size:.62em;vertical-align:-.25em;line-height:0}
 .frac{text-indent:0;display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;line-height:1.15;margin:0 2px}.frac>span{padding:0 3px;text-indent:0}.frac>span:first-child{border-bottom:1px solid currentColor}
 .pp-num{font-family:var(--f-struct);font-size:15px;font-weight:700;color:var(--ink);margin-right:10px}.pp-uid{margin-left:10px;font-family:var(--f-struct);font-size:11px;letter-spacing:0;color:#c9bea4}
@@ -319,7 +321,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .maths{flex-wrap:wrap;gap:8px}
   .maths .hand{margin-left:0}
   .maths{margin-bottom:26px}
-  .cols{grid-template-columns:minmax(0,1fr);gap:38px} #wires{display:none}   /* карта столбиком */
+  .cols,.cols.wrap{grid-template-columns:minmax(0,1fr);gap:38px} #wires{display:none}   /* карта столбиком */
   .view{grid-template-columns:minmax(0,1fr)}
   .stage iframe{height:calc(100vh - 110px)}
   .side{position:static;height:auto;border-left:0;border-top:1px solid var(--border)}
@@ -388,13 +390,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="kedr-auth.js?v=20261222k"></script>
 <script src="forester-chat.js?v=20261222h"></script>
-<script src="course.js?v=20261222l"></script>
+<script src="course.js?v=20261225e"></script>
 <script src="cards/ru/T04_problems.js?v=20261130b"></script>
 <script src="learn.js?v=20261222m"></script>
-<script src="route.js?v=20261222m"></script>
-<script src="home.js?v=20261225a"></script>
+<script src="route.js?v=20261225e"></script>
+<script src="home.js?v=20261225e"></script>
 <script src="feedback.js?v=20261225a"></script>
-<script src="kedr-lang.js?v=20261225a"></script>
+<script src="kedr-lang.js?v=20261225e"></script>
 <script>
 (function(){
 const K = window.KEDR;
@@ -463,8 +465,13 @@ const lbl = id => LBL[id] || id;
 const BYLBL = {}; Object.keys(LBL).forEach(id => BYLBL[LBL[id]] = id);
 
 /* ---------- маршрут (22.12.2026): главная задача на каждый навык, остальные — тренировка; список — route.js ---------- */
-const ROUTE = EGE ? {} : (window.KEDR_ROUTE || {}), RT = {};   // RT[id] = { unit, g, i, main }
-Object.keys(ROUTE).forEach(u => ROUTE[u].forEach((g, i) => [g.main, ...g.more].forEach(id => { if (P[id]) RT[id] = { unit: u, g, i, main: id === g.main }; })));
+const ROUTE_ALL = EGE ? {} : (window.KEDR_ROUTE || {}), ROUTE = {}, RT = {};   // RT[id] = { unit, g, i, main }
+/* 25.12.2026: в разделе со смешанным уровнем ученику SL не показываем в маршруте навыки только для HL */
+function applyLevel(){ let sl = false; try { sl = JSON.parse(localStorage.getItem('kedr-level')) === 'SL'; } catch(e) {}
+  Object.keys(RT).forEach(k => delete RT[k]);
+  Object.keys(ROUTE_ALL).forEach(u => { ROUTE[u] = ROUTE_ALL[u].filter(g => P[g.main] && !(sl && P[g.main].level === 'HL'));
+    ROUTE[u].forEach((g, i) => [g.main, ...g.more].forEach(id => { if (P[id]) RT[id] = { unit: u, g, i, main: id === g.main }; })); }); }
+applyLevel();
 /* 25.12.2026 (Павел): «similar problem» идёт по группе по кругу, а не прыгает между двумя: следующая нерешённая после этой; все решены — просто следующая */
 const nextIn = (L, id) => { const i = L.indexOf(id), rest = [...L.slice(i + 1), ...L.slice(0, Math.max(i, 0))]; return rest.find(q => !solved[q]) || rest[0] || null; };
 const similar = id => { const r = RT[id]; if (!r) return null; return nextIn([r.g.main, ...r.g.more].filter(q => P[q]), id); };
@@ -491,7 +498,7 @@ function renderMap(){
   $('#unitTabs').innerHTML = UNITS.length > 1 ? UNITS.map(u => `<a class="${u === unit ? 'on' : ''} ege-ok" data-u="${esc(u)}">${esc(u)}</a>`).join('') : '';
   if (K.problems.some(p => p.source === 'booklet' && TH.some(t => t.id === home(p).card))) $('#unitTabs').insertAdjacentHTML('beforeend', '<span class="booklet-legend"><i></i>school booklet</span>');
   $('#unitTabs').querySelectorAll('a').forEach(a => a.onclick = () => { setUnit(a.dataset.u); $('#crumbs').innerHTML = '<b>' + esc(a.dataset.u) + '</b>'; renderMap(); });
-  cols.style.setProperty('--n', TH.length);
+  cols.style.setProperty('--n', TH.length); cols.classList.toggle('wrap', TH.length > 6);   // 25.12: в большом разделе карточки идут рядами
   const RU = ROUTE[unit], byRoute = RU && !mapAll, rb = $('#routeBar');
   if (RU) { const k = RU.filter(g => solved[g.main]).length, N = Object.keys(RT).filter(id => RT[id].unit === unit).length;
     rb.innerHTML = `<div class="rt-sw" role="group" aria-label="What to show"><button class="${byRoute ? 'on' : ''}" data-m="0">Route · ${RU.length}</button><button class="${byRoute ? '' : 'on'}" data-m="1">All problems · ${N}</button></div>
@@ -548,7 +555,7 @@ function drawSpine(){
     if (Math.abs((r1.x+r1.w) - r2.x) < 60) {               // neighbours: short arrow
       const y = r1.y + 30, x1 = r1.x + r1.w + 4, x2 = r2.x - 4;
       path(`M${x1},${y} L${x2},${y}`, '#9a8c70', 1.6); arrowHead(x2, y, '#9a8c70');
-    } else {                                               // skipping columns: arc above
+    } else if (!$('#cols').classList.contains('wrap')) {   // skipping columns: arc above
       const x1 = r1.cx, x2 = r2.cx, y = r1.y - 2, top = y - 26;
       path(`M${x1},${y} C${x1},${top} ${x2},${top} ${x2},${y-6}`, '#9a8c70', 1.6, '5 5');
       const p = document.createElementNS(svgNS,'path'); p.setAttribute('d', `M${x2-5},${y-13} L${x2},${y-5} L${x2+5},${y-13}`);
@@ -693,7 +700,7 @@ function markVars(l){
     if (/^[a-h]$/.test(tok) && /\($/.test(pre) && /^\)/.test(str.slice(off + all.length))) return all;   // part references (a), (b)…
     if (tok === 'a') {   // acceleration, not the article: "a is", "a = …", "without a:", "u, a and t"
       const nx = str.slice(off + all.length), pv = str.slice(0, off + pre.length);
-      if (!(/^\s*(?:=|is\b|:|,|;|\.|\)|and\b|$)/.test(nx) || /(?:without|with|and|find|,)\s*$/.test(pv))) return all;
+      if (!(/^\s*(?:=|is\b|:|,|;|\.|\)|and\b|$)/.test(nx) || /(?:without|with|and|find|,)\s*$/.test(pv) && !/^\s+(?!and\b|from\b|for\b|using\b|when\b|then\b|the\b|with\b)[a-z]{3,}/.test(nx))) return all;   // 25.12: «and a neutrino» — артикль
     } else if (/^[AI]$/.test(tok)) return all;
     if (/^[A-D]$/.test(tok) && /^\s*(?:\(|—|\.\s|$)/.test(str.slice(off + all.length))) return all;   // answer options A–D
     const before = str.slice(Math.max(0, off - 8), off) + pre;
@@ -730,7 +737,7 @@ function whatIfHtml(w, fig){
    Database text stays plain. Units like m/s, km/h, m/s² stay as they are. */
 const UNIT_NUM = /^(m|km|cm|mm|rad|rev|м|км|см|мм|рад|об)$/, UNIT_DEN = /^(s|h|min|s²|s\^2|с|ч|мин|с²)$/;
 function fracs(h){
-  const tok = '(\\([^()]*\\)[²³]?|(?:[A-Za-z0-9πωθυαβεℰ√²³ₓ_·Δ|\'А-яЁё]|[.,](?=[0-9]))+)';   // 24.11: υ, кириллица в индексах и десятичная запятая (ЕГЭ)
+  const tok = '(\\([^()]*\\)[²³]?|(?:[A-Za-z0-9πωθυαβεℰλΦρ√²³ₓ_·Δ|\'А-яЁё]|[.,](?=[0-9]))+)';   // 24.11: υ, кириллица в индексах и десятичная запятая (ЕГЭ)
   const re = new RegExp(tok + '\\s?/\\s?' + tok, 'g');
   return String(h).replace(re, (all, a, b) => {
     if (UNIT_NUM.test(a) && UNIT_DEN.test(b)) return all;
@@ -740,13 +747,15 @@ function fracs(h){
     return `<span class="frac"><span>${strip(a)}</span><span>${strip(b)}</span></span>`;
   });
 }
-function subs(h){ return fracs(String(h).replace(/\^\(([^()]+)\)/g, (m, x) => '<sup>' + x.replace(/\//g, '\u2044') + '</sup>')).replace(/(\d)·(?=\d)/g, '$1\u2009×\u2009').replace(/([A-Za-zΑ-Ωα-ω])_([A-Za-z0-9А-яЁё]{1,3})(?![A-Za-z0-9А-яЁё])/g, '$1<sub>$2</sub>').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]*⁰[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]*/g, m => '<sup>' + [...m].map(c => '0123456789−'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)]).join('') + '</sup>'); } // ⁰ has no good glyph in the page fonts (05.11.2026)
+/* 25.12.2026: нуклид ²³⁵₉₂U — A над Z, одинаковым размером */
+const nuc = h => String(h).replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)([₀₁₂₃₄₅₆₇₈₉]+)([A-Za-z]{1,2})/g, (m, a, z, el) => `<span style="white-space:nowrap"><span class="nuc"><span>${[...a].map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')}</span><span>${[...z].map(c => '₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).join('')}</span></span>${el}</span>`);
+function subs(h){ return fracs(nuc(h).replace(/\^\(([^()]+)\)/g, (m, x) => '<sup>' + x.replace(/\//g, '\u2044') + '</sup>')).replace(/(\d)·(?=\d)/g, '$1\u2009×\u2009').replace(/([A-Za-zΑ-Ωα-ω])_([A-Za-z0-9А-яЁё]{1,3})(?![A-Za-z0-9А-яЁё])/g, '$1<sub>$2</sub>').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]*⁰[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]*/g, m => '<sup>' + [...m].map(c => '0123456789−'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(c)]).join('') + '</sup>'); } // ⁰ has no good glyph in the page fonts (05.11.2026)
 function markKeys(html, spec){
   String(spec || '').split('\n').forEach(line => {
     const k = line.indexOf('→'); if (k < 0) return;
     const phrase = esc(line.slice(0, k).trim()).replace(/(\d)·(?=\d)/g, '$1\u2009×\u2009'), sym = line.slice(k + 1).trim(); if (!phrase) return;
-    const i = html.indexOf(phrase); if (i < 0) return;
-    html = html.slice(0, i) + `<mark class="pp-key">${phrase}<span class="pp-sym">${subs(esc(sym))}</span></mark>` + html.slice(i + phrase.length);
+    let ph = phrase, i = html.indexOf(ph); if (i < 0) { ph = subs(phrase); i = html.indexOf(ph); } if (i < 0) return;   // 25.12: степени и индексы на странице уже свёрстаны
+    html = html.slice(0, i) + `<mark class="pp-key">${ph}<span class="pp-sym">${subs(esc(sym))}</span></mark>` + html.slice(i + ph.length);
   });
   return html;
 }
@@ -890,7 +899,7 @@ function show(id){
 }
 const HOME = window.KedrHome({ K, order, seenMap: () => seen, solvedMap: () => solved, P, T, lbl, UNITS, route: ROUTE, unitOfId: id => T[id] ? unitOf(T[id]) : P[id] ? unitOf(T[home(P[id]).card]) : null, setUnit });
 if (window.KedrChat) KedrChat.init({ story: () => HOME.welcome(), label: id => P[id] ? 'Problem ' + lbl(id) : T[id] ? 'Theory · ' + T[id].title : M[id] ? 'Maths card · ' + M[id].title : '' });
-const route = () => { let id = (location.hash.replace(/^#\/?/,'') || ''); try { id = decodeURIComponent(id); } catch(e) {} id = id.toUpperCase().replace(/^E(\d\.)/, 'Э$1');   // #Э2.9 и #E2.9 — номер ЕГЭ-задачи
+const route = () => { let id = (location.hash.replace(/^#\/?/,'') || ''); try { id = decodeURIComponent(id); } catch(e) {} id = id.toUpperCase(); if (EGE) id = id.replace(/^E(\d\.)/, 'Э$1');   /* в IB E1.2 — карточка раздела E */   // #Э2.9 и #E2.9 — номер ЕГЭ-задачи
   if (BYLBL[id]) id = BYLBL[id];
   if (id === 'RESET') { let acc = null; try { acc = localStorage.getItem('kedr-owner'); } catch(e) {}
     if (!confirm('Start again from zero? This erases your solved problems and your cedar ' + (acc ? 'in your account, on every device.' : 'in this browser.'))) { location.hash = '#home'; return; }   // 22.12.2026: сначала спросить
@@ -899,6 +908,7 @@ const route = () => { let id = (location.hash.replace(/^#\/?/,'') || ''); try { 
     seen = {}; solved = {}; rating = {}; location.hash = '#home'; dispatchEvent(new Event('kedr-level')); return; }
   show(id); };
 addEventListener('hashchange', route);
+['kedr-level', 'kedr-level-set'].forEach(ev => addEventListener(ev, () => { applyLevel(); if ($('#map').style.display !== 'none') renderMap(); else if ($('#home').style.display !== 'none') HOME.render(false); }));
 addEventListener('resize', () => { if ($('#map').style.display !== 'none') drawSpine(); });
 document.fonts && document.fonts.ready.then(() => { if ($('#map').style.display !== 'none') drawSpine(); });
 route();

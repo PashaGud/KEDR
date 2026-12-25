@@ -128,7 +128,7 @@ function levels(){
     const d = document.createElement('div'); d.className = 'kedr-lvlask'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); const l = cur();
     d.innerHTML = `<div class="box"><h2>Which level are you taking?</h2><p>You can change this at any time at the top of the page.</p>
       <button data-l="SL" class="${l==='SL'?'on':''}">SL<small>Standard Level</small></button><button data-l="HL" class="${l==='HL'?'on':''}">HL<small>Higher Level</small></button><button data-l="?" class="${l==='?'?'on':''}">Not sure yet</button></div>`;
-    const done = v => { mem = v; try { localStorage.setItem('kedr-level', JSON.stringify(v)); } catch(e){} d.remove(); removeEventListener('keydown', key); paint(); };
+    const done = v => { mem = v; try { localStorage.setItem('kedr-level', JSON.stringify(v)); } catch(e){} d.remove(); removeEventListener('keydown', key); paint(); dispatchEvent(new Event('kedr-level-set')); };
     const key = e => { if (e.key === 'Escape') done(cur() || '?'); };
     d.onclick = e => { const t = e.target.closest('[data-l]'); if (t) done(t.dataset.l); else if (e.target === d) done(cur() || '?'); };
     addEventListener('keydown', key); document.body.appendChild(d); (d.querySelector('.on') || d.querySelector('button')).focus();
