@@ -86,15 +86,31 @@ function toggle(){
   const bar = document.querySelector('header.bar'); if (!bar) return;
   const css = document.createElement('style'); css.textContent = `.kedr-mode{display:inline-flex;border:1.5px solid currentColor;border-radius:999px;overflow:hidden;margin-right:12px;font:600 13px 'Bricolage Grotesque',system-ui,sans-serif;vertical-align:middle;flex:none}
 .kedr-mode button{all:unset;cursor:pointer;padding:3px 10px;opacity:.6}.kedr-mode button.on{background:#33291f;color:#f4ecdc;opacity:1}
-@media(max-width:760px){.kedr-mode{margin-right:0;font-size:12px}.kedr-mode button{padding:4px 7px}header.bar .kedr-lvl{margin-right:0;font-size:12px}}`;
+@media(max-width:760px){.kedr-mode{margin-right:0;font-size:12px}.kedr-mode button{padding:7px 9px}header.bar .kedr-lvl{margin-right:0;font-size:12px;padding:7px 9px}.kedr-mode [data-m=kosh],.kedr-mode [data-m=taldura]{display:none}
+.kedr-more{display:flex!important}header.bar #kedr-chip{display:none}}
+.kedr-more{all:unset;display:none;cursor:pointer;flex:none;box-sizing:border-box;width:36px;height:34px;align-items:center;justify-content:center;font-size:20px;color:#33291f;-webkit-tap-highlight-color:transparent}.kedr-more:focus-visible{outline:2px solid #1f6f4a;border-radius:8px}
+.kedr-menu{position:absolute;right:10px;top:calc(100% + 4px);min-width:210px;background:#fff;border:1px solid #d6d6d0;border-radius:14px;box-shadow:0 8px 30px #0003;padding:6px;font:600 15px 'Bricolage Grotesque',system-ui,sans-serif;color:#33291f}.kedr-menu[hidden]{display:none}
+.kedr-menu a{display:block;padding:12px 14px;border-radius:9px;color:inherit;text-decoration:none}.kedr-menu a:active{background:#eef5f0}.kedr-menu #kedr-chip{display:flex!important;justify-content:space-between;padding:8px 14px;border-top:1px solid #ecece8;margin-top:4px;font-size:15px}`;
   document.head.appendChild(css);
   const d = document.createElement('div'); d.className = 'kedr-mode'; d.title = MODE === 'ege' ? 'IB — English · ЕГЭ — по-русски · КОШ и Талдура — 3D-прогулки' : 'IB in English · ЕГЭ in Russian · КОШ, Талдура: 3D walks';
   d.innerHTML = `<button data-m="ib" class="${MODE==='ib'?'on':''}">IB</button><button data-m="ege" class="${MODE==='ege'?'on':''}">ЕГЭ</button><button data-m="kosh">КОШ</button><button data-m="taldura">Талдура</button>`;   // 22.12.2026 (Павел): КОШ — 3D-прогулка по базе, отдельная страница kosh/; 23.12: Талдура — 3D-прогулка по лагерю, taldura/
   d.onclick = e => { const m = e.target.dataset && e.target.dataset.m; if (!m || m === MODE) return; if (m === 'kosh' || m === 'taldura'){ location.href = m + '/index.html'; return; } try { localStorage.setItem('kedr-mode', m); } catch(_){} location.reload(); };
   bar.insertBefore(d, bar.firstChild);
+  /* 25.12.2026: телефон — в шапке одна строка, остальное (КОШ, Талдура, вход в аккаунт) в меню ☰ */
+  const more = document.createElement('button'), menu = document.createElement('div');
+  more.className = 'kedr-more'; more.textContent = '☰'; more.setAttribute('aria-label', MODE === 'ege' ? 'Меню' : 'Menu'); more.setAttribute('aria-expanded', 'false');
+  menu.className = 'kedr-menu'; menu.hidden = true; menu.innerHTML = '<a href="kosh/index.html">КОШ</a><a href="taldura/index.html">Талдура</a>';
+  const open = v => { const c = document.getElementById('kedr-chip'), sp = bar.querySelector('.spacer');
+    if (c && v) menu.appendChild(c); else if (c && sp && menu.contains(c)) sp.after(c);
+    menu.hidden = !v; more.setAttribute('aria-expanded', String(v)); };
+  more.onclick = e => { e.stopPropagation(); open(menu.hidden); };
+  menu.addEventListener('click', () => setTimeout(() => open(false), 0));
+  document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target)) open(false); });
+  addEventListener('hashchange', () => open(false)); addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { open(false); more.focus(); } });
+  bar.append(more, menu);
 }
 /* ---------- SL / HL (22.12.2026, этап 2) ----------
-   Спрашиваем один раз, когда ученик начал IB (после комикса лесника); потом меняется кнопкой в шапке.
+   Выбирается и меняется кнопкой в шапке; само окно не выскакивает (25.12.2026).
    Ключ kedr-level: "SL" | "HL" | "?" (ещё не знаю); вошедшему ученику сохраняется в аккаунт. */
 function levels(){
   const get = () => { try { return JSON.parse(localStorage.getItem('kedr-level')); } catch(e){ return null; } };
@@ -118,14 +134,8 @@ function levels(){
     addEventListener('keydown', key); document.body.appendChild(d); (d.querySelector('.on') || d.querySelector('button')).focus();
   }
   b.onclick = ask; paint();
-  addEventListener('kedr-level', () => { mem = null; paint(); wait(); });
-  // ждём, пока закроется комикс или окно входа, и только потом спрашиваем
-  let quiet = 0, timer = null;
-  function wait(){ clearInterval(timer); quiet = 0; timer = setInterval(() => {
-    if (cur()) { clearInterval(timer); paint(); return; }
-    const busy = document.querySelector('.comic, .kedr-dlg, .kedr-chat, #kedr-nudge') || document.documentElement.classList.contains('kedr-locked');
-    quiet = busy ? 0 : quiet + 1; if (quiet >= 4) { clearInterval(timer); ask(); } }, 500); }
-  wait();
+  addEventListener('kedr-level', () => { mem = null; paint(); });
+  // 25.12.2026 (Павел): само окно больше не выскакивает — уровень выбирают кнопкой в шапке; пока не выбран, прогресс считается как для HL
 }
 function start(){
   toggle();

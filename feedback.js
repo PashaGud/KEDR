@@ -23,6 +23,8 @@
     '.fb-row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}' +
     '.fb-row button{border:0;border-radius:999px;padding:7px 14px;font:600 13px system-ui,sans-serif;cursor:pointer}' +
     '.fb-send{background:#5a3d2b;color:#fdf6e8}.fb-send:disabled{opacity:.5;cursor:default}.fb-cancel{background:#efe8d8;color:#33291f}' +
+    /* 25.12.2026: на телефоне — узкий язычок у правого края, на полях страницы: текст и ссылки не закрывает */
+    '@media(max-width:760px){.fb-btn:not(.drag){right:0;bottom:96px;width:26px;height:46px;border-radius:12px 0 0 12px;border-width:2px 0 2px 2px;box-sizing:border-box;font-size:14px}.fb-tip{display:none}}' +
     '.fb-ok{font-weight:600;color:#4a7c59;margin-top:8px}';
   document.head.appendChild(css);
 

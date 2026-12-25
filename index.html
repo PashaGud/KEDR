@@ -304,32 +304,39 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chip.route{border-color:var(--marigold);color:var(--ink)}
 .rt-tag{font-family:var(--f-struct);font-size:13.5px;color:var(--ink-muted);margin:-12px 0 18px} .rt-tag a,#xSim a{color:var(--teacher)} #xSim{margin-top:12px;color:var(--ink)}
 
+.th-nav{display:none}
+.kzoom{position:fixed;inset:0;z-index:99995;background:#fff;overflow:hidden;cursor:zoom-out}
+#map{scroll-margin-top:90px}
 /* ---------- phone ---------- */
 @media (max-width: 760px){
-  .bar{flex-wrap:wrap;gap:8px;padding:10px 16px}
-  .bar .spacer{display:none}
-  .crumbs{order:9;width:100%;font-size:12.5px;overflow:hidden}
-  .btn{padding:5px 10px;font-size:12.5px}
+  /* 25.12.2026, этап 6: шапка в одну строку — IB/ЕГЭ, SL/HL, Map, My cedar, меню ☰ (kedr-lang.js) */
+  .bar{gap:7px;padding:8px 12px}
+  .bar .brand,.bar .crumbs,#prevBtn,#nextBtn{display:none !important}
+  .btn{padding:7px 11px;font-size:13px;white-space:nowrap}
   #map{padding:22px 16px 60px}
   .map-head h1{font-size:30px}
   .legend{gap:10px;font-size:12px}
   .maths{flex-wrap:wrap;gap:8px}
   .maths .hand{margin-left:0}
-  .board{overflow-x:auto;padding-bottom:10px}
-  .cols{grid-template-columns:repeat(var(--n),230px);gap:20px}
+  .maths{margin-bottom:26px}
+  .cols{grid-template-columns:minmax(0,1fr);gap:38px} #wires{display:none}   /* карта столбиком */
   .view{grid-template-columns:minmax(0,1fr)}
   .stage iframe{height:calc(100vh - 110px)}
   .side{position:static;height:auto;border-left:0;border-top:1px solid var(--border)}
   .pwrap{padding:18px 12px 40px}
+  .pp-sym{white-space:normal;border-radius:10px} .pp table{display:block;overflow-x:auto;max-width:100%}
+  .th-nav{display:flex;justify-content:space-between;gap:16px;margin-top:26px;padding-top:16px;border-top:1px solid var(--border);font-family:var(--f-struct);font-size:14.5px} .th-nav a{color:var(--teacher);text-decoration:none;padding:6px 0}
   .pcard{padding:22px 18px 26px}
   .pcard h2{font-size:24px}
   #home{height:auto;min-height:calc(100vh - 96px);padding:0 0 16px}
   #home > svg{height:62vh;bottom:auto}
-  .home-title{background:linear-gradient(rgba(239,232,216,.85),rgba(239,232,216,0));padding:0 8px 10px 0}
   .home-title{left:16px;top:18px}
   .home-title h1{font-size:54px} .home-title h1.logo svg{height:60px}
   .home-title .hand{font-size:21px}
-  .ycard{position:relative;right:auto;top:auto;width:auto;margin:58vh 16px 0}
+  /* 25.12.2026 (Павел): на телефоне рамки «Your cedar» со срезом нет — только цель и кнопки под картинкой */
+  .ycard{position:relative;right:auto;top:auto;width:auto;margin:0 16px;padding:calc(62vh + 16px) 0 0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+  .ycard a{pointer-events:auto}
+  .ycard>.kicker,.ycard>.stage,.ycard>.hand,.ycard>.rings,.ycard>.rings + .small{display:none}
   .comic{padding:10px}
   .comic .bubble{position:static;margin-top:10px;font-size:20px;padding:12px 14px}
   .comic .bubble::after{display:none}
@@ -385,9 +392,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script src="cards/ru/T04_problems.js?v=20261130b"></script>
 <script src="learn.js?v=20261222m"></script>
 <script src="route.js?v=20261222m"></script>
-<script src="home.js?v=20261222m"></script>
-<script src="feedback.js?v=20261118b"></script>
-<script src="kedr-lang.js?v=20261223a"></script>
+<script src="home.js?v=20261225a"></script>
+<script src="feedback.js?v=20261225a"></script>
+<script src="kedr-lang.js?v=20261225a"></script>
 <script>
 (function(){
 const K = window.KEDR;
@@ -793,6 +800,38 @@ function bindProblemPage(p){
   if (bW && xW) bW.onclick = () => { xW.hidden = !xW.hidden; bW.classList.toggle('on', !xW.hidden); bW.textContent = xW.hidden ? 'Think first — then show' : 'Hide'; };
   sync();
 }
+/* 25.12.2026: на телефоне карточка теории раскрыта во всю высоту — одна прокрутка вместо двух.
+   Файл, открытый с диска (file://), внутрь карточки не пускает — тогда остаётся окно с прокруткой. */
+/* 25.12.2026: телефон — нажал на рисунок, он открылся на весь экран (широкий — боком); ещё одно нажатие закрывает */
+function zoomable(d){
+  const w = d.defaultView, sel = 'svg, img';
+  const st = d.createElement('style'); st.textContent = '@media(max-width:760px){.kz{cursor:zoom-in}.kz-t{display:block;text-align:right;font:12px system-ui,sans-serif;color:#8a7d66;margin:2px 0 6px}}@media(min-width:761px){.kz-t{display:none}}'; d.head.appendChild(st);
+  let first = true;
+  d.querySelectorAll(sel).forEach(e => { if (e.closest('svg') !== (e.tagName === 'svg' ? e : null) || e.closest('a,button') || e.getBoundingClientRect().width < 150) return;
+    e.classList.add('kz'); if (first) { first = false; const t = d.createElement('span'); t.className = 'kz-t'; t.textContent = EGE ? 'нажми на рисунок, чтобы увеличить' : 'tap a picture to enlarge'; e.after(t); } });
+  d.addEventListener('click', ev => { const e = ev.target.closest && ev.target.closest('.kz'); if (e && innerWidth <= 760) zoom(e, w); });
+}
+function zoom(e, w){
+  const r = e.getBoundingClientRect(), c = e.cloneNode(true), wide = r.width > r.height * 1.15, W = innerWidth - 24, H = innerHeight - 24;
+  if (e.tagName === 'svg'){ const a = [e, ...e.querySelectorAll('*')], b = [c, ...c.querySelectorAll('*')];   // стили карточки остаются в карточке — переносим их на копию
+    a.forEach((x, i) => { const s = w.getComputedStyle(x); ['fill','stroke','stroke-width','stroke-dasharray','font-family','font-size','font-weight','font-style','text-anchor','opacity','letter-spacing','color','display'].forEach(k => b[i].style.setProperty(k, s.getPropertyValue(k))); }); }
+  const k = wide ? Math.min(H / r.width, W / r.height) : Math.min(W / r.width, H / r.height), o = document.createElement('div');
+  c.classList.remove('kz'); c.removeAttribute('id');
+  c.style.cssText += `;display:block;position:absolute;left:50%;top:50%;margin:0;max-width:none;max-height:none;width:${r.width * k}px;height:${r.height * k}px;transform:translate(-50%,-50%)${wide ? ' rotate(90deg)' : ''}`;
+  o.className = 'kzoom'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'picture'); o.appendChild(c);
+  const close = () => { o.remove(); removeEventListener('hashchange', close); removeEventListener('keydown', key); }, key = x => { if (x.key === 'Escape') close(); };
+  o.onclick = close; addEventListener('hashchange', close); addEventListener('keydown', key); document.body.appendChild(o);
+}
+document.addEventListener('click', ev => { const e = ev.target.closest && ev.target.closest('.pp-fig img, .pp-sketch img'); if (e && innerWidth <= 760) zoom(e, window); });
+function fitCard(f){
+  if (!f) return;
+  f.addEventListener('load', () => { try {
+    const d = f.contentDocument, root = d.getElementById('dc-root') || d.body, st = d.createElement('style');
+    st.textContent = '@media(max-width:760px){html,body,#dc-root,#dc-root>.sc-host{height:auto!important;min-height:0!important}[id]{scroll-margin-top:64px}}'; d.head.appendChild(st);
+    const fit = () => { if (!f.isConnected) return; f.style.height = innerWidth <= 760 ? Math.ceil(root.getBoundingClientRect().height + root.offsetTop) + 'px' : ''; };
+    fit(); new ResizeObserver(fit).observe(root); addEventListener('resize', fit); zoomable(d);
+  } catch(e) {} });
+}
 function show(id){
   const item = T[id] || M[id] || P[id];
   if (EGE && item && !EGE_OK(id)){ location.replace('#T04'); return; }
@@ -805,7 +844,7 @@ function show(id){
     HOME.render(false); window.scrollTo(0,0); return; }
   if (!item){ $('#map').style.display = '';
     $('#crumbs').innerHTML = '<b>' + esc(getUnit()) + '</b>'; ['#prevBtn','#nextBtn','#mapBtn'].forEach(s => $(s).style.display = 'none'); $('#homeBtn').style.display = '';
-    renderMap(); window.scrollTo(0, window._mapY || 0); return; }
+    renderMap(); { const y = window._mapY || 0; window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y)); } return; }
   markSeen(id); try { localStorage.setItem('kedr-last', JSON.stringify(id)); } catch(e) {}
   const U = T[id] ? unitOf(T[id]) : P[id] ? unitOf(T[home(P[id]).card]) : getUnit();
   if (T[id] || P[id]) setUnit(U);
@@ -831,7 +870,8 @@ function show(id){
     egeMark(v); bindProblemPage(item); window.scrollTo(0,0); return;
   }
   $('#crumbs').innerHTML = crumbs;
-  v.innerHTML = `<div class="view"><div class="stage">${stage}</div><aside class="side">${side}</aside></div>`;
+  v.innerHTML = `<div class="view"><div class="stage">${stage}</div><aside class="side">${side}<div class="th-nav"><a href="${pv ? '#' + pv : '#map'}">← ${pv ? lbl(pv) : 'Map'}</a><a href="${nx ? '#' + nx : '#map'}">${nx ? lbl(nx) : 'Map'} →</a></div></aside></div>`;
+  fitCard(v.querySelector('.stage iframe'));
   egeMark(v);
   bindChips(v);
   const r = $('#reveal'); if (r) r.onclick = () => { $('#sol').classList.remove('hidden'); r.remove(); };

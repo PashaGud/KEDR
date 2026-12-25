@@ -556,7 +556,7 @@ window.KedrHome = function(ctx){
       el('path', { d: 'M0 -34 L22 -28 L0 -22 Z', fill: u.ready ? '#d9a032' : '#cdbf9f' }, s);
       if (u.ready) el('circle', { cx: 0, cy: 0, r: 15, fill: '#f2c94c', opacity: .5, class: 'glow' }, s);
       el('circle', { cx: 0, cy: 0, r: 5, fill: u.ready ? '#33291f' : '#9a8c70' }, s);
-      el('text', { x: 10, y: -40, 'font-family': 'Bricolage Grotesque', 'font-weight': 600, 'font-size': u.ready ? 18 : 14, fill: u.ready ? '#33291f' : '#f4ecdc', stroke: u.ready ? '#f4ecdc' : '#3f5440', 'stroke-width': u.ready ? 4 : 3, 'paint-order': 'stroke' }, s, u.n + (u.ready || EGE_MAP ? '' : ' · soon'));
+      if (u.ready || !PHONE) el('text', { x: 10, y: -40, 'font-family': 'Bricolage Grotesque', 'font-weight': 600, 'font-size': u.ready ? 18 : 14, fill: u.ready ? '#33291f' : '#f4ecdc', stroke: u.ready ? '#f4ecdc' : '#3f5440', 'stroke-width': u.ready ? 4 : 3, 'paint-order': 'stroke' }, s, u.n + (u.ready || EGE_MAP ? '' : ' · soon'));
       if (u.ready) s.addEventListener('click', () => { window._kedrUnit = u.unit; try { localStorage.setItem('kedr-unit', u.unit); } catch(e) {} location.hash = '#map'; });
     });
     // the student's cedar at the end of the trail
