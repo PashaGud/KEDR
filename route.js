@@ -1,9 +1,7 @@
 /* Kedr — обязательный маршрут (22.12.2026, выбрал Claude по навыкам, Павел ещё не проверил). Только IB.
    Группа = навык: main — главная задача, она в маршруте; more — остальные задачи на тот же навык, дополнительная тренировка.
-   Внутренние номера, потому что номера сайта сдвигаются при добавлении задач. Список с номерами сайта и причинами — 05_Claude/МАРШРУТ_Kinematics.md */
+   Здесь внутренние коды; номера сайта закреплены в numbers.js. Список с номерами сайта и причинами — 05_Claude/МАРШРУТ_Kinematics.md */
 /* 25.12.2026: раздел Quantum & nuclear (E.1–E.5): группа = якорь = навык. Для SL главные задачи HL скрываются (index.html, applyLevel). */
-/* 25.12.2026: задачи, добавленные после того, как номера уже пошли к ученикам. Номер у них — следующий свободный в карточке, чтобы старые номера (3.36) не сдвигались. Новые дописывать в конец списка. */
-window.KEDR_LATE = ["P161", "P162", "P163", "P164", "P165", "A2-P071", "A2-P072", "A2-P073", "A2-P074", "A2-P075", "A2-P076", "A2-P077", "A2-P078", "A2-P079", "A2-P080", "A3-P045", "A3-P046", "A3-P047", "A3-P048", "A3-P049", "A3-P050", "A3-P051", "B1-P089", "B1-P090", "B1-P091", "B1-P092", "B1-P093", "B4-P066", "B4-P067", "B4-P068", "B4-P069", "AE-P058", "AE-P059", "AE-P060", "AE-P061", "AE-P062", "AE-P063", "AE-P064", "AE-P065", "AE-P066", "AE-P067", "AE-P068", "AE-P069", "AE-P070", "AE-P071", "AE-P072", "AE-P073", "AE-P074", "AE-P075", "AE-P076", "AE-P077", "AE-P078", "AE-P079", "AE-P080", "AE-P081", "AE-P082", "AE-P083", "AE-P084", "AE-P085", "AE-P086", "AE-P087", "AE-P088", "AE-P089", "AE-P090", "AE-P091", "AE-P092", "AE-P093", "AE-P094", "AE-P095", "AE-P096", "AE-P097", "AE-P098", "AE-P099", "AE-P100", "AE-P101", "AE-P102", "AE-P103", "AE-P104"];
 window.KEDR_ROUTE = {
   "Kinematics": [
     {"main": "P01", "skill": "Distance and displacement", "more": ["P03", "P02", "P108", "P165"]},
@@ -31,6 +29,31 @@ window.KEDR_ROUTE = {
     {"main": "P98", "skill": "Thrown horizontally", "more": ["P99", "P102", "P152"]},
     {"main": "P91", "skill": "Velocity just before landing", "more": ["P87", "P158", "P137", "P101", "P104"]},
     {"main": "P105", "skill": "Clearing an obstacle", "more": ["P88", "P138", "P97", "P100"]}
+  ],
+  "Thermal energy": [
+    {"main": "B1-P044", "skill": "How molecules are held together", "more": ["B1-P084"]},
+    {"main": "B1-P082", "skill": "Density", "more": ["B1-P001", "B1-P083"]},
+    {"main": "B1-P002", "skill": "Kelvin and Celsius", "more": ["B1-P040"]},
+    {"main": "B1-P076", "skill": "Average kinetic energy: 3/2·kT", "more": ["B1-P003", "B1-P077", "B1-P078", "B1-P079", "B1-P081"]},
+    {"main": "B1-P080", "skill": "Internal energy and thermal equilibrium", "more": ["B1-P045", "B1-P004", "B1-P054", "B1-P062"]},
+    {"main": "B1-P005", "skill": "Q = mcΔT", "more": ["B1-P042", "B1-P043", "B1-P057", "B1-P058", "B1-P048"]},
+    {"main": "B1-P091", "skill": "Mechanical energy turns into heat", "more": ["B1-P007", "B1-P049", "B1-P064"]},
+    {"main": "B1-P046", "skill": "Heating with a power P", "more": ["B1-P006", "B1-P060", "B1-P047"]},
+    {"main": "B1-P009", "skill": "Mixing: heat lost = heat gained", "more": ["B1-P008"]},
+    {"main": "B1-P010", "skill": "Measuring c in an experiment", "more": ["B1-P069", "B1-P075"]},
+    {"main": "B1-P011", "skill": "Why T stays constant in a phase change", "more": ["B1-P012", "B1-P013", "B1-P051"]},
+    {"main": "B1-P093", "skill": "Evaporation and cooling", "more": ["B1-P025"]},
+    {"main": "B1-P016", "skill": "Q = mL", "more": ["B1-P050", "B1-P056", "B1-P059", "B1-P014", "B1-P015", "B1-P041", "B1-P090"]},
+    {"main": "B1-P073", "skill": "Heating and cooling curves", "more": ["B1-P065", "B1-P070", "B1-P067", "B1-P068", "B1-P066", "B1-P074"]},
+    {"main": "B1-P018", "skill": "Heating and melting together", "more": ["B1-P052", "B1-P053", "B1-P017", "B1-P063", "B1-P019", "B1-P020", "B1-P055", "B1-P061"]},
+    {"main": "B1-P021", "skill": "How conduction works", "more": ["B1-P036"]},
+    {"main": "B1-P024", "skill": "Rate of conduction", "more": ["B1-P022", "B1-P023", "B1-P039", "B1-P089"]},
+    {"main": "B1-P038", "skill": "Convection, conduction or radiation?", "more": ["B1-P037", "B1-P026"]},
+    {"main": "B1-P028", "skill": "Black body", "more": ["B1-P027"]},
+    {"main": "B1-P032", "skill": "Stefan–Boltzmann law", "more": ["B1-P030", "B1-P031", "B1-P035"]},
+    {"main": "B1-P092", "skill": "Emissivity", "more": ["B1-P087", "B1-P088"]},
+    {"main": "B1-P072", "skill": "Wien's law and radiation curves", "more": ["B1-P029", "B1-P033", "B1-P071"]},
+    {"main": "B1-P085", "skill": "Luminosity and apparent brightness", "more": ["B1-P086", "B1-P034"]}
   ],
   "Quantum & nuclear": [
     {"main": "AE-P002", "skill": "The gold foil experiment", "more": ["AE-P001", "AE-P077"]},

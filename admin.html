@@ -16,7 +16,7 @@ th{cursor:pointer;background:#ece8dc}tr.u:hover{background:#f3f7f4;cursor:pointe
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="course.js?v=20261225f"></script><script src="route.js?v=20261225f"></script>
+<script src="course.js?v=20261226a"></script><script src="numbers.js?v=20261226b"></script><script src="route.js?v=20261226c"></script>
 </head><body>
 <div id="chats"></div>
 <h1>Kedr — ученики</h1><div id="app"><button id="in">Войти (Google)</button></div>
@@ -34,7 +34,7 @@ const order = [];
 K.theory.forEach(t => { order.push(t.id); const mine = K.problems.filter(p => home(p).card === t.id);
   (t.anchors||[]).forEach(a => mine.filter(p => home(p).anchor === a.id).sort((x,y)=>ladder(x.id,y.id)).forEach(p => order.push(p.id)));
   mine.filter(p => home(p).anchor === '__syn').sort((x,y)=>ladder(x.id,y.id)).forEach(p => order.push(p.id)); });
-const LBL = {}; K.theory.forEach(t => { const n = /^T\d+$/.test(t.id) ? parseInt(t.id.slice(1), 10) : t.id; let k = 0; const late = new Set(window.KEDR_LATE || []); [0, 1].forEach(z => order.forEach(id => { if (P[id] && home(P[id]).card === t.id && +late.has(id) === z) LBL[id] = n + '.' + (++k); })); });
+const LBL = KEDR_LABELS(K, order, id => P[id] && home(P[id]).card);   // numbers.js
 const lbl = id => P[id] ? (LBL[id] || id) : T[id] ? 'Теория ' + (T[id].title || '') : id;
 const name = id => P[id] ? (P[id].concept || '') : '';
 const d = ts => ts && ts.toDate ? ts.toDate().toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'}) : '—';

@@ -393,7 +393,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script src="course.js?v=20261226a"></script>
 <script src="cards/ru/T04_problems.js?v=20261130b"></script>
 <script src="learn.js?v=20261222m"></script>
-<script src="route.js?v=20261226a"></script>
+<script src="numbers.js?v=20261226b"></script>
+<script src="route.js?v=20261226c"></script>
 <script src="home.js?v=20261225e"></script>
 <script src="feedback.js?v=20261225a"></script>
 <script src="kedr-lang.js?v=20261225e"></script>
@@ -460,8 +461,8 @@ K.theory.forEach(t => {
 K.problems.forEach(p => { if (!order.includes(p.id)) order.push(p.id); });
 /* Card numbers for students (Pavel, 04.11.2026): "1.4" = theory card T01, 4th problem of its ladder on the map.
    Internal ids (P108) stay in the database and in file names; #1.4 in the address also works. */
-const LBL = {}; K.theory.forEach(t => { const n = /^T\d+$/.test(t.id) ? parseInt(t.id.slice(1), 10) : /^E\d$/.test(t.id) ? 'Э' + t.id.slice(1) : t.id; let k = 0; const late = new Set(window.KEDR_LATE || []);   // 25.12.2026: новые задачи получают следующие свободные номера, старые номера не сдвигаются
-  [0, 1].forEach(z => order.forEach(id => { if (P[id] && home(P[id]).card === t.id && +late.has(id) === z) LBL[id] = n + '.' + (++k); })); });
+const LBL = KEDR_LABELS(K, order, id => P[id] && home(P[id]).card);   // 26.12.2026: номера закреплены в numbers.js и не сдвигаются
+Object.keys(LBL).forEach(id => { LBL[id] = LBL[id].replace(/^E(?=\d\.\d+$)/, 'Э'); });   // ЕГЭ: E1.3 → Э1.3
 const lbl = id => LBL[id] || id;
 const BYLBL = {}; Object.keys(LBL).forEach(id => BYLBL[LBL[id]] = id);
 
@@ -499,7 +500,7 @@ function renderMap(){
   $('#unitTabs').innerHTML = UNITS.length > 1 ? UNITS.map(u => `<a class="${u === unit ? 'on' : ''} ege-ok" data-u="${esc(u)}">${esc(u)}</a>`).join('') : '';
   if (K.problems.some(p => p.source === 'booklet' && TH.some(t => t.id === home(p).card))) $('#unitTabs').insertAdjacentHTML('beforeend', '<span class="booklet-legend"><i></i>school booklet</span>');
   $('#unitTabs').querySelectorAll('a').forEach(a => a.onclick = () => { setUnit(a.dataset.u); $('#crumbs').innerHTML = '<b>' + esc(a.dataset.u) + '</b>'; renderMap(); });
-  cols.style.setProperty('--n', TH.length); cols.classList.toggle('wrap', TH.length > 6);   // 25.12: в большом разделе карточки идут рядами
+  cols.style.setProperty('--n', TH.length); cols.classList.toggle('wrap', TH.length > 5);   // 25.12: в большом разделе карточки идут рядами
   const RU = ROUTE[unit], byRoute = RU && !mapAll, rb = $('#routeBar');
   if (RU) { const k = RU.filter(g => solved[g.main]).length, N = Object.keys(RT).filter(id => RT[id].unit === unit).length;
     rb.innerHTML = `<div class="rt-sw" role="group" aria-label="What to show"><button class="${byRoute ? 'on' : ''}" data-m="0">Route · ${RU.length}</button><button class="${byRoute ? '' : 'on'}" data-m="1">All problems · ${N}</button></div>
