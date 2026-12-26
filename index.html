@@ -390,10 +390,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="kedr-auth.js?v=20261222k"></script>
 <script src="forester-chat.js?v=20261222h"></script>
-<script src="course.js?v=20261225f"></script>
+<script src="course.js?v=20261226a"></script>
 <script src="cards/ru/T04_problems.js?v=20261130b"></script>
 <script src="learn.js?v=20261222m"></script>
-<script src="route.js?v=20261225f"></script>
+<script src="route.js?v=20261226a"></script>
 <script src="home.js?v=20261225e"></script>
 <script src="feedback.js?v=20261225a"></script>
 <script src="kedr-lang.js?v=20261225e"></script>
@@ -741,7 +741,9 @@ const UNIT_NUM = /^(m|km|cm|mm|rad|rev|м|км|см|мм|рад|об)$/, UNIT_DE
 function fracs(h){
   const tok = '(\\([^()]*\\)[²³]?|(?:[A-Za-z0-9πωθυαβεℰλΦρ√²³ₓ_·Δ|\'А-яЁё]|[.,](?=[0-9]))+)';   // 24.11: υ, кириллица в индексах и десятичная запятая (ЕГЭ)
   const re = new RegExp(tok + '\\s?/\\s?' + tok, 'g');
-  return String(h).replace(re, (all, a, b) => {
+  // 26.12.2026: ln 2/λ — это (ln 2)/λ, а λ/sin θ — это λ/(sin θ); раньше функция отрывалась от своего аргумента
+  h = String(h).replace(/\bln 2(?=\s?\/)/g, '(ln 2)').replace(/\b(sin|cos|tan) ([A-Za-zα-ωφ0-9.]+°?)(?=\s?\/)/g, '($1 $2)').replace(/\/\s?(sin|cos|tan) ([A-Za-zα-ωφ0-9.]*[A-Za-zα-ωφ0-9]°?)/g, '/($1 $2)');
+  return h.replace(re, (all, a, b) => {
     if (UNIT_NUM.test(a) && UNIT_DEN.test(b)) return all;
     const strip = x => /^\(.*\)$/.test(x) ? x.slice(1, -1) : x;
     const nd = /^\d+$/.test(a) && /^(\d+)·(.*)$/.exec(b);   // 3/2·nRΔT → (3/2)·nRΔT, not 3 over 2·nRΔT (17.11.2026)
